@@ -33,7 +33,8 @@ JUnit cross-check: `tests=157, failures=0, errors=0, skipped=0`.
 | `test_prompting.py` | 11 | chat/raw encoding, `BatchEncoding` normalisation, fingerprint stability and sensitivity, save/load, edited-file detection |
 | `test_bundle.py` | 4 | `.wsmc` round-trip preserves weights and prompt fingerprint, corrupted member rejected by hash, missing prompt contract refused at export, unlisted member rejected |
 
-Without `transformers` installed, `test_hf_backend.py` skips and the suite reports **140 passed, 13 skipped** — the
+Without `transformers` installed, `test_hf_backend.py` skips and the suite reports **140 passed, 13 skipped** (a core
+install additionally skips the 4 bundle tests if `safetensors` is absent) — the
 framework itself has no HF dependency.
 
 ---

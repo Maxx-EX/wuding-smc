@@ -8,6 +8,8 @@ import zipfile
 import pytest
 import torch
 
+pytest.importorskip("safetensors", reason="bundle tests write real safetensors files")
+
 from wuding_smc.bundle import (
     BundleError,
     describe,

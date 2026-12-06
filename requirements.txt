@@ -3,3 +3,4 @@ torch>=2.2
 numpy>=1.24
 pyyaml>=6.0
 sympy>=1.12
+safetensors>=0.4          # .wsmc bundles and the safetensors export path
