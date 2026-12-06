@@ -21,7 +21,7 @@ while [ $# -gt 0 ]; do
         --full)  MODE="full" ;;
         --no-install) DO_INSTALL=0 ;;
         --venv)  USE_VENV=1 ;;
-        -h|--help) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help) awk 'NR>1 && /^#/ {sub(/^# ?/, ""); print; next} NR>1 && !/^#/ {exit}' "$0"; exit 0 ;;
         *) echo "unknown option: $1 (try --help)" >&2; exit 2 ;;
     esac
     shift
