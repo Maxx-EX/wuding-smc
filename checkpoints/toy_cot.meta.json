@@ -1,0 +1,31 @@
+{
+  "model": "ToyGPT (reference backbone, CPU)",
+  "params": 808576,
+  "config": {
+    "vocab_size": 39,
+    "n_layer": 4,
+    "n_head": 4,
+    "n_embd": 128,
+    "block_size": 96,
+    "dropout": 0.0,
+    "tie_weights": true
+  },
+  "steps": 900,
+  "batch_size": 32,
+  "lr": 0.003,
+  "eos_char": "'\\x03'",
+  "data": {
+    "generator": "wuding_smc.data.synthetic_cot.make_examples",
+    "n_examples": 2400,
+    "data_seed": 11,
+    "ops": [
+      "+",
+      "-"
+    ],
+    "provenance": "synthetic harness fixture \u2014 NOT a benchmark dataset"
+  },
+  "loss_first": 3.7248876094818115,
+  "loss_last": 0.12143635749816895,
+  "loss_ma20_last": 0.12166663445532322,
+  "wall_clock_s": 137.4
+}

@@ -1,0 +1,40 @@
+# MMLU STEM subject split
+# Consumed by SPEC §5.5. This list is normative: results tables must cite this
+# file's revision hash, otherwise cross-paper comparison is impossible.
+#
+# Definition: the 18-subject STEM group as used by lm-evaluation-harness.
+# The version below is the reference version whose group definition this list
+# reproduces; the harness prints it in every table header. Confirm it against the
+# environment lockfile before citing a table externally.
+
+version: 1.0.0
+source: "lm-evaluation-harness stem group (18 subjects)"
+lm_eval_version: "0.4.8"
+
+subjects:
+  - abstract_algebra
+  - anatomy
+  - astronomy
+  - college_biology
+  - college_chemistry
+  - college_computer_science
+  - college_mathematics
+  - college_physics
+  - computer_security
+  - conceptual_physics
+  - electrical_engineering
+  - elementary_mathematics
+  - high_school_biology
+  - high_school_chemistry
+  - high_school_computer_science
+  - high_school_mathematics
+  - high_school_physics
+  - high_school_statistics
+
+count: 18
+
+eval:
+  split: test
+  num_fewshot: 5        # MMLU convention; every reported table states the shot count used
+  prompt_format: "model chat template (@apply_chat_template), completion parsed from the
+    letter token A-D"

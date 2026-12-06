@@ -1,0 +1,87 @@
+# Wuding-SMC decoding configuration
+# Consumed by SPEC §2.5, §3, §4, §5.3, §6, §7, §8, §9.4, §12.5
+# Every results table citing this file must print its revision hash.
+# Changing any value invalidates cached results that depend on it.
+
+version: 1.0.0
+
+phase: 1                      # 1 | 2a | 2b | 3 — selects which mechanism is permitted (SPEC §1)
+                              #  1  : NQPD only, psi == 1, no verifier-driven selection
+                              #  2a : NQPD + rule post-hoc (psi == 1); reported as "NQPD + rule post-hoc"
+                              #  2b : twisted potential permitted, ONLY after the §8.3 gate passes
+                              #  3  : learned evaluator / lazy KV / custom tokenizer research
+
+generation:
+  max_new_tokens: 512         # L_max; first knob used for compute matching (§5.3 rule 2)
+  temperature: 1.0            # must be identical for SC and SMC (§5.3 rule 3)
+  top_k: null                 # null = disabled
+  top_p: 1.0                  # 1.0 = disabled
+  stop_on_eos: true
+  # NOTE: log-prob is recomputed in FP32 over the retained support (§2.4):
+  #       retained support = full vocab when top_k is null and top_p == 1.0,
+  #       the top-k set, or the nucleus — all three go through one code path.
+
+resampling:                   # SPEC §2.5 — normative
+  method: systematic          # systematic | multinomial (multinomial = labeled ablation only)
+  ess_threshold_tau: 0.5      # resample iff ESS < tau * N
+  post_resample_reset: uniform   # w <- 1/N, log w <- -log N (FP32)
+  enabled_when_n_equals_1: false # unconditionally disabled at N=1 (§5.2)
+
+particles:
+  n: 8                        # N is a design variable; never adjusted for compute matching (§5.3)
+  # ablation grid for Phase 1/2a, not a free knob at report time
+  ablation_n: [1, 4, 8, 16]
+
+precision:
+  forward: fp16               # fp16 | bf16 | fp32 (CPU execution is forced to fp32)
+  logits_out: fp16
+  weight_accumulation: fp32   # non-negotiable (§2.4)
+  logprob_recompute: fp32
+
+kv_cache:                     # SPEC §6
+  mode: full_copy             # full_copy | lazy_copy
+  lazy_copy_triggers:         # any one enables lazy_copy (§6.2)
+    model_params_min: 7.0e9
+    context_len_min: 2048
+    n_particles_min: 32
+
+weights:                      # SPEC §2.1 / §2.2 — what the incremental weight actually is
+  mode: likelihood            # likelihood: increment = log p(x_t)  (SPEC §2.1 as written)
+                              # ratio:      increment = log p(x_t) - log q(x_t)  (target/proposal)
+  proposal: model             # model: q = the tempered/truncated model (bootstrap-style)
+                              # uniform_support: q = uniform over the retained support
+  # NOTE: with proposal=model the literal §2.1 update tilts the *weighted* particle measure to
+  # p^2; the population itself is still an unbiased sample from p, and the N-particle vote is
+  # unaffected. docs/COMPLIANCE.md quantifies this and gives the unbiased profile
+  # (proposal: uniform_support + mode: ratio) that reproduces p exactly.
+
+potential:                    # SPEC §2.2 / §2.3 / §8.3 — Phase 2b only
+  kind: identity              # identity (psi == 1, phases 1 and 2a) | rule_relaxation | hidden_consistency
+  beta: 1.0                   # strength of the twisted potential (only used when kind != identity)
+  delta_clip: 2.0             # |log Delta-psi| clipped per particle per step (numerical control, §2.3)
+  signal_source_declared: false  # must be true before any psi != 1 benchmark (§8.3 gate)
+
+streaming:                    # SPEC §4
+  enabled: true
+  policy: free                # free (research harness default) | rollback_notice | output_lock
+  log_divergence: true
+
+diversity:                    # SPEC §3
+  post_hoc_filter: false      # OFF by default; enabling yields the labeled "nqpd+diversity" variant
+  metric: ngram               # ngram | hidden_cosine  (fixed per experiment, never mixed, §3.4)
+  ngram_n: 3
+  similarity_threshold: 0.9   # candidates more similar than this to an accepted one are filtered out
+
+router:                       # SPEC §9.4
+  mode: max_weight            # max_weight | prob_weighted_sample | top_k | weighted_fusion
+  top_k: 8                    # used only when mode == top_k
+
+diagnostics:                  # SPEC §5.1 / §12.5 — mandatory curves, cheap to record
+  record_ess_curve: true
+  record_trigger_rate: true
+  record_diversity_trend: true
+  record_latency: true
+  ess_half_marker: 0.5        # N/2 crossing marker for Gate 1
+
+verifier:                     # SPEC §8.4 — weights live in verifier.yaml, referenced here only
+  config: configs/verifier.yaml

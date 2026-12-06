@@ -1,0 +1,1000 @@
+{"id": "probe-0001", "prompt": "Mia has 40 marbles and buys 4 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0002", "prompt": "A crate holds 22 bottles. 19 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0003", "prompt": "Each box contains 26 pens. How many pens are in 9 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0004", "prompt": "Compute 31 + 11 * 2 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0005", "prompt": "Evaluate (31 - 17) / 12 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0006", "prompt": "What is the remainder when 22 * 6 is divided by 8?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0007", "prompt": "Solve for x: 34x + 11 = 8.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0008", "prompt": "Factor the expression x^2 + 15x + 8.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0009", "prompt": "A rectangle has sides 6 and 10. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0010", "prompt": "A bag holds 26 red and 13 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0011", "prompt": "Write a Python function that returns the sum of the first 2 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0012", "prompt": "Given a list of 16 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0013", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0014", "prompt": "Show that 34 is not divisible by 19, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0015", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0016", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0017", "prompt": "State the time complexity of binary search on a sorted array of length 6.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0018", "prompt": "List 9 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0019", "prompt": "Convert 21/17 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0020", "prompt": "Express 30 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0021", "prompt": "Explain step by step why the derivative of x^3 is 3x^2.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0022", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0023", "prompt": "Summarise in 19 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0024", "prompt": "Give a 32-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0025", "prompt": "Mia has 8 marbles and buys 13 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0026", "prompt": "A crate holds 5 bottles. 6 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0027", "prompt": "Each box contains 5 pens. How many pens are in 5 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0028", "prompt": "Compute 10 + 2 * 9 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0029", "prompt": "Evaluate (30 - 9) / 4 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0030", "prompt": "What is the remainder when 28 * 9 is divided by 8?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0031", "prompt": "Solve for x: 23x + 17 = 3.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0032", "prompt": "Factor the expression x^2 + 13x + 17.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0033", "prompt": "A rectangle has sides 25 and 19. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0034", "prompt": "A bag holds 2 red and 8 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0035", "prompt": "Write a Python function that returns the sum of the first 26 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0036", "prompt": "Given a list of 29 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0037", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0038", "prompt": "Show that 9 is not divisible by 3, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0039", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0040", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0041", "prompt": "State the time complexity of binary search on a sorted array of length 27.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0042", "prompt": "List 31 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0043", "prompt": "Convert 30/14 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0044", "prompt": "Express 2 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0045", "prompt": "Explain step by step why the derivative of x^23 is 23x^22.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0046", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0047", "prompt": "Summarise in 36 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0048", "prompt": "Give a 32-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0049", "prompt": "Mia has 32 marbles and buys 5 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0050", "prompt": "A crate holds 39 bottles. 6 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0051", "prompt": "Each box contains 5 pens. How many pens are in 18 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0052", "prompt": "Compute 36 + 17 * 8 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0053", "prompt": "Evaluate (15 - 5) / 11 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0054", "prompt": "What is the remainder when 7 * 4 is divided by 7?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0055", "prompt": "Solve for x: 6x + 5 = 6.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0056", "prompt": "Factor the expression x^2 + 17x + 6.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0057", "prompt": "A rectangle has sides 19 and 7. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0058", "prompt": "A bag holds 14 red and 12 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0059", "prompt": "Write a Python function that returns the sum of the first 5 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0060", "prompt": "Given a list of 39 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0061", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0062", "prompt": "Show that 38 is not divisible by 5, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0063", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0064", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0065", "prompt": "State the time complexity of binary search on a sorted array of length 33.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0066", "prompt": "List 24 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0067", "prompt": "Convert 11/20 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0068", "prompt": "Express 6 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0069", "prompt": "Explain step by step why the derivative of x^22 is 22x^21.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0070", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0071", "prompt": "Summarise in 39 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0072", "prompt": "Give a 8-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0073", "prompt": "Mia has 34 marbles and buys 8 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0074", "prompt": "A crate holds 23 bottles. 11 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0075", "prompt": "Each box contains 22 pens. How many pens are in 14 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0076", "prompt": "Compute 6 + 12 * 4 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0077", "prompt": "Evaluate (8 - 3) / 3 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0078", "prompt": "What is the remainder when 19 * 19 is divided by 5?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0079", "prompt": "Solve for x: 35x + 9 = 6.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0080", "prompt": "Factor the expression x^2 + 24x + 9.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0081", "prompt": "A rectangle has sides 2 and 8. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0082", "prompt": "A bag holds 24 red and 20 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0083", "prompt": "Write a Python function that returns the sum of the first 5 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0084", "prompt": "Given a list of 34 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0085", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0086", "prompt": "Show that 34 is not divisible by 5, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0087", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0088", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0089", "prompt": "State the time complexity of binary search on a sorted array of length 34.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0090", "prompt": "List 15 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0091", "prompt": "Convert 34/4 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0092", "prompt": "Express 17 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0093", "prompt": "Explain step by step why the derivative of x^12 is 12x^11.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0094", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0095", "prompt": "Summarise in 18 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0096", "prompt": "Give a 24-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0097", "prompt": "Mia has 27 marbles and buys 8 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0098", "prompt": "A crate holds 17 bottles. 17 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0099", "prompt": "Each box contains 11 pens. How many pens are in 16 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0100", "prompt": "Compute 21 + 14 * 10 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0101", "prompt": "Evaluate (23 - 17) / 6 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0102", "prompt": "What is the remainder when 4 * 3 is divided by 7?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0103", "prompt": "Solve for x: 32x + 20 = 12.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0104", "prompt": "Factor the expression x^2 + 31x + 4.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0105", "prompt": "A rectangle has sides 4 and 5. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0106", "prompt": "A bag holds 7 red and 14 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0107", "prompt": "Write a Python function that returns the sum of the first 22 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0108", "prompt": "Given a list of 2 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0109", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0110", "prompt": "Show that 9 is not divisible by 15, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0111", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0112", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0113", "prompt": "State the time complexity of binary search on a sorted array of length 9.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0114", "prompt": "List 5 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0115", "prompt": "Convert 39/4 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0116", "prompt": "Express 2 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0117", "prompt": "Explain step by step why the derivative of x^24 is 24x^23.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0118", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0119", "prompt": "Summarise in 23 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0120", "prompt": "Give a 23-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0121", "prompt": "Mia has 39 marbles and buys 5 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0122", "prompt": "A crate holds 40 bottles. 3 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0123", "prompt": "Each box contains 13 pens. How many pens are in 6 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0124", "prompt": "Compute 36 + 9 * 7 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0125", "prompt": "Evaluate (11 - 17) / 7 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0126", "prompt": "What is the remainder when 25 * 4 is divided by 11?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0127", "prompt": "Solve for x: 21x + 6 = 10.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0128", "prompt": "Factor the expression x^2 + 37x + 5.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0129", "prompt": "A rectangle has sides 33 and 16. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0130", "prompt": "A bag holds 15 red and 3 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0131", "prompt": "Write a Python function that returns the sum of the first 16 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0132", "prompt": "Given a list of 31 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0133", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0134", "prompt": "Show that 3 is not divisible by 15, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0135", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0136", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0137", "prompt": "State the time complexity of binary search on a sorted array of length 28.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0138", "prompt": "List 2 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0139", "prompt": "Convert 33/15 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0140", "prompt": "Express 33 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0141", "prompt": "Explain step by step why the derivative of x^32 is 32x^31.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0142", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0143", "prompt": "Summarise in 33 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0144", "prompt": "Give a 12-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0145", "prompt": "Mia has 21 marbles and buys 14 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0146", "prompt": "A crate holds 22 bottles. 14 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0147", "prompt": "Each box contains 12 pens. How many pens are in 4 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0148", "prompt": "Compute 28 + 17 * 12 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0149", "prompt": "Evaluate (20 - 20) / 5 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0150", "prompt": "What is the remainder when 20 * 16 is divided by 6?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0151", "prompt": "Solve for x: 4x + 16 = 9.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0152", "prompt": "Factor the expression x^2 + 37x + 10.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0153", "prompt": "A rectangle has sides 33 and 7. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0154", "prompt": "A bag holds 16 red and 19 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0155", "prompt": "Write a Python function that returns the sum of the first 4 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0156", "prompt": "Given a list of 39 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0157", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0158", "prompt": "Show that 6 is not divisible by 16, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0159", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0160", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0161", "prompt": "State the time complexity of binary search on a sorted array of length 25.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0162", "prompt": "List 31 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0163", "prompt": "Convert 8/7 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0164", "prompt": "Express 28 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0165", "prompt": "Explain step by step why the derivative of x^5 is 5x^4.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0166", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0167", "prompt": "Summarise in 28 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0168", "prompt": "Give a 26-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0169", "prompt": "Mia has 19 marbles and buys 20 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0170", "prompt": "A crate holds 24 bottles. 2 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0171", "prompt": "Each box contains 21 pens. How many pens are in 9 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0172", "prompt": "Compute 22 + 6 * 6 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0173", "prompt": "Evaluate (23 - 15) / 6 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0174", "prompt": "What is the remainder when 26 * 6 is divided by 12?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0175", "prompt": "Solve for x: 31x + 3 = 7.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0176", "prompt": "Factor the expression x^2 + 27x + 10.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0177", "prompt": "A rectangle has sides 14 and 3. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0178", "prompt": "A bag holds 40 red and 20 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0179", "prompt": "Write a Python function that returns the sum of the first 31 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0180", "prompt": "Given a list of 39 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0181", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0182", "prompt": "Show that 38 is not divisible by 11, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0183", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0184", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0185", "prompt": "State the time complexity of binary search on a sorted array of length 2.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0186", "prompt": "List 19 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0187", "prompt": "Convert 23/7 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0188", "prompt": "Express 8 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0189", "prompt": "Explain step by step why the derivative of x^2 is 2x^1.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0190", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0191", "prompt": "Summarise in 22 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0192", "prompt": "Give a 5-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0193", "prompt": "Mia has 11 marbles and buys 6 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0194", "prompt": "A crate holds 4 bottles. 2 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0195", "prompt": "Each box contains 7 pens. How many pens are in 12 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0196", "prompt": "Compute 30 + 19 * 2 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0197", "prompt": "Evaluate (17 - 19) / 4 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0198", "prompt": "What is the remainder when 22 * 5 is divided by 7?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0199", "prompt": "Solve for x: 25x + 20 = 4.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0200", "prompt": "Factor the expression x^2 + 13x + 7.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0201", "prompt": "A rectangle has sides 4 and 19. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0202", "prompt": "A bag holds 32 red and 5 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0203", "prompt": "Write a Python function that returns the sum of the first 9 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0204", "prompt": "Given a list of 40 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0205", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0206", "prompt": "Show that 13 is not divisible by 8, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0207", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0208", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0209", "prompt": "State the time complexity of binary search on a sorted array of length 9.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0210", "prompt": "List 6 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0211", "prompt": "Convert 12/11 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0212", "prompt": "Express 40 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0213", "prompt": "Explain step by step why the derivative of x^13 is 13x^12.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0214", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0215", "prompt": "Summarise in 10 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0216", "prompt": "Give a 36-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0217", "prompt": "Mia has 9 marbles and buys 15 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0218", "prompt": "A crate holds 40 bottles. 2 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0219", "prompt": "Each box contains 16 pens. How many pens are in 6 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0220", "prompt": "Compute 26 + 17 * 6 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0221", "prompt": "Evaluate (13 - 16) / 5 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0222", "prompt": "What is the remainder when 39 * 5 is divided by 12?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0223", "prompt": "Solve for x: 37x + 14 = 10.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0224", "prompt": "Factor the expression x^2 + 38x + 9.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0225", "prompt": "A rectangle has sides 36 and 2. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0226", "prompt": "A bag holds 15 red and 4 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0227", "prompt": "Write a Python function that returns the sum of the first 10 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0228", "prompt": "Given a list of 18 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0229", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0230", "prompt": "Show that 27 is not divisible by 8, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0231", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0232", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0233", "prompt": "State the time complexity of binary search on a sorted array of length 39.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0234", "prompt": "List 39 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0235", "prompt": "Convert 26/19 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0236", "prompt": "Express 15 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0237", "prompt": "Explain step by step why the derivative of x^10 is 10x^9.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0238", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0239", "prompt": "Summarise in 40 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0240", "prompt": "Give a 18-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0241", "prompt": "Mia has 16 marbles and buys 19 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0242", "prompt": "A crate holds 30 bottles. 14 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0243", "prompt": "Each box contains 18 pens. How many pens are in 17 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0244", "prompt": "Compute 6 + 12 * 7 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0245", "prompt": "Evaluate (30 - 6) / 12 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0246", "prompt": "What is the remainder when 7 * 9 is divided by 10?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0247", "prompt": "Solve for x: 40x + 9 = 2.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0248", "prompt": "Factor the expression x^2 + 18x + 12.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0249", "prompt": "A rectangle has sides 14 and 15. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0250", "prompt": "A bag holds 30 red and 14 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0251", "prompt": "Write a Python function that returns the sum of the first 24 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0252", "prompt": "Given a list of 25 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0253", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0254", "prompt": "Show that 16 is not divisible by 6, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0255", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0256", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0257", "prompt": "State the time complexity of binary search on a sorted array of length 18.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0258", "prompt": "List 31 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0259", "prompt": "Convert 38/15 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0260", "prompt": "Express 37 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0261", "prompt": "Explain step by step why the derivative of x^27 is 27x^26.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0262", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0263", "prompt": "Summarise in 8 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0264", "prompt": "Give a 16-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0265", "prompt": "Mia has 30 marbles and buys 2 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0266", "prompt": "A crate holds 15 bottles. 12 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0267", "prompt": "Each box contains 19 pens. How many pens are in 9 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0268", "prompt": "Compute 10 + 15 * 12 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0269", "prompt": "Evaluate (7 - 14) / 5 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0270", "prompt": "What is the remainder when 23 * 17 is divided by 10?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0271", "prompt": "Solve for x: 2x + 6 = 8.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0272", "prompt": "Factor the expression x^2 + 6x + 15.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0273", "prompt": "A rectangle has sides 20 and 14. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0274", "prompt": "A bag holds 22 red and 16 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0275", "prompt": "Write a Python function that returns the sum of the first 23 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0276", "prompt": "Given a list of 13 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0277", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0278", "prompt": "Show that 28 is not divisible by 17, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0279", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0280", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0281", "prompt": "State the time complexity of binary search on a sorted array of length 26.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0282", "prompt": "List 16 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0283", "prompt": "Convert 31/5 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0284", "prompt": "Express 15 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0285", "prompt": "Explain step by step why the derivative of x^32 is 32x^31.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0286", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0287", "prompt": "Summarise in 16 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0288", "prompt": "Give a 39-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0289", "prompt": "Mia has 36 marbles and buys 19 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0290", "prompt": "A crate holds 38 bottles. 9 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0291", "prompt": "Each box contains 20 pens. How many pens are in 20 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0292", "prompt": "Compute 2 + 12 * 6 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0293", "prompt": "Evaluate (35 - 20) / 5 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0294", "prompt": "What is the remainder when 31 * 16 is divided by 10?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0295", "prompt": "Solve for x: 31x + 11 = 3.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0296", "prompt": "Factor the expression x^2 + 3x + 4.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0297", "prompt": "A rectangle has sides 4 and 16. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0298", "prompt": "A bag holds 11 red and 16 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0299", "prompt": "Write a Python function that returns the sum of the first 25 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0300", "prompt": "Given a list of 31 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0301", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0302", "prompt": "Show that 32 is not divisible by 4, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0303", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0304", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0305", "prompt": "State the time complexity of binary search on a sorted array of length 15.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0306", "prompt": "List 27 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0307", "prompt": "Convert 40/13 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0308", "prompt": "Express 13 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0309", "prompt": "Explain step by step why the derivative of x^34 is 34x^33.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0310", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0311", "prompt": "Summarise in 18 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0312", "prompt": "Give a 33-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0313", "prompt": "Mia has 3 marbles and buys 8 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0314", "prompt": "A crate holds 14 bottles. 17 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0315", "prompt": "Each box contains 25 pens. How many pens are in 12 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0316", "prompt": "Compute 10 + 19 * 11 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0317", "prompt": "Evaluate (21 - 14) / 8 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0318", "prompt": "What is the remainder when 2 * 14 is divided by 11?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0319", "prompt": "Solve for x: 11x + 17 = 12.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0320", "prompt": "Factor the expression x^2 + 27x + 18.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0321", "prompt": "A rectangle has sides 26 and 4. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0322", "prompt": "A bag holds 34 red and 6 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0323", "prompt": "Write a Python function that returns the sum of the first 13 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0324", "prompt": "Given a list of 39 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0325", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0326", "prompt": "Show that 2 is not divisible by 3, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0327", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0328", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0329", "prompt": "State the time complexity of binary search on a sorted array of length 5.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0330", "prompt": "List 9 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0331", "prompt": "Convert 8/9 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0332", "prompt": "Express 11 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0333", "prompt": "Explain step by step why the derivative of x^39 is 39x^38.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0334", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0335", "prompt": "Summarise in 25 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0336", "prompt": "Give a 13-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0337", "prompt": "Mia has 34 marbles and buys 15 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0338", "prompt": "A crate holds 9 bottles. 9 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0339", "prompt": "Each box contains 9 pens. How many pens are in 5 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0340", "prompt": "Compute 24 + 6 * 12 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0341", "prompt": "Evaluate (31 - 2) / 11 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0342", "prompt": "What is the remainder when 15 * 9 is divided by 3?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0343", "prompt": "Solve for x: 8x + 13 = 7.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0344", "prompt": "Factor the expression x^2 + 3x + 5.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0345", "prompt": "A rectangle has sides 25 and 16. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0346", "prompt": "A bag holds 7 red and 10 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0347", "prompt": "Write a Python function that returns the sum of the first 33 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0348", "prompt": "Given a list of 35 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0349", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0350", "prompt": "Show that 27 is not divisible by 7, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0351", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0352", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0353", "prompt": "State the time complexity of binary search on a sorted array of length 26.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0354", "prompt": "List 18 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0355", "prompt": "Convert 24/19 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0356", "prompt": "Express 9 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0357", "prompt": "Explain step by step why the derivative of x^18 is 18x^17.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0358", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0359", "prompt": "Summarise in 9 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0360", "prompt": "Give a 7-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0361", "prompt": "Mia has 10 marbles and buys 11 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0362", "prompt": "A crate holds 29 bottles. 4 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0363", "prompt": "Each box contains 34 pens. How many pens are in 15 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0364", "prompt": "Compute 14 + 13 * 10 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0365", "prompt": "Evaluate (34 - 20) / 2 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0366", "prompt": "What is the remainder when 20 * 19 is divided by 12?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0367", "prompt": "Solve for x: 25x + 3 = 7.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0368", "prompt": "Factor the expression x^2 + 33x + 10.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0369", "prompt": "A rectangle has sides 8 and 2. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0370", "prompt": "A bag holds 18 red and 11 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0371", "prompt": "Write a Python function that returns the sum of the first 4 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0372", "prompt": "Given a list of 40 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0373", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0374", "prompt": "Show that 23 is not divisible by 12, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0375", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0376", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0377", "prompt": "State the time complexity of binary search on a sorted array of length 22.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0378", "prompt": "List 15 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0379", "prompt": "Convert 26/15 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0380", "prompt": "Express 25 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0381", "prompt": "Explain step by step why the derivative of x^16 is 16x^15.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0382", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0383", "prompt": "Summarise in 29 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0384", "prompt": "Give a 17-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0385", "prompt": "Mia has 12 marbles and buys 9 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0386", "prompt": "A crate holds 24 bottles. 15 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0387", "prompt": "Each box contains 28 pens. How many pens are in 3 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0388", "prompt": "Compute 3 + 14 * 4 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0389", "prompt": "Evaluate (38 - 20) / 9 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0390", "prompt": "What is the remainder when 11 * 17 is divided by 11?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0391", "prompt": "Solve for x: 3x + 18 = 12.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0392", "prompt": "Factor the expression x^2 + 21x + 20.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0393", "prompt": "A rectangle has sides 40 and 7. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0394", "prompt": "A bag holds 13 red and 4 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0395", "prompt": "Write a Python function that returns the sum of the first 17 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0396", "prompt": "Given a list of 9 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0397", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0398", "prompt": "Show that 7 is not divisible by 15, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0399", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0400", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0401", "prompt": "State the time complexity of binary search on a sorted array of length 12.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0402", "prompt": "List 26 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0403", "prompt": "Convert 36/3 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0404", "prompt": "Express 24 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0405", "prompt": "Explain step by step why the derivative of x^22 is 22x^21.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0406", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0407", "prompt": "Summarise in 27 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0408", "prompt": "Give a 33-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0409", "prompt": "Mia has 34 marbles and buys 16 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0410", "prompt": "A crate holds 36 bottles. 17 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0411", "prompt": "Each box contains 18 pens. How many pens are in 11 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0412", "prompt": "Compute 16 + 20 * 2 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0413", "prompt": "Evaluate (5 - 14) / 10 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0414", "prompt": "What is the remainder when 32 * 11 is divided by 9?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0415", "prompt": "Solve for x: 38x + 19 = 4.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0416", "prompt": "Factor the expression x^2 + 35x + 14.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0417", "prompt": "A rectangle has sides 21 and 16. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0418", "prompt": "A bag holds 37 red and 2 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0419", "prompt": "Write a Python function that returns the sum of the first 11 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0420", "prompt": "Given a list of 5 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0421", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0422", "prompt": "Show that 15 is not divisible by 20, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0423", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0424", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0425", "prompt": "State the time complexity of binary search on a sorted array of length 18.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0426", "prompt": "List 11 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0427", "prompt": "Convert 19/16 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0428", "prompt": "Express 4 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0429", "prompt": "Explain step by step why the derivative of x^12 is 12x^11.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0430", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0431", "prompt": "Summarise in 34 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0432", "prompt": "Give a 4-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0433", "prompt": "Mia has 27 marbles and buys 2 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0434", "prompt": "A crate holds 11 bottles. 12 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0435", "prompt": "Each box contains 35 pens. How many pens are in 6 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0436", "prompt": "Compute 5 + 18 * 2 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0437", "prompt": "Evaluate (5 - 14) / 6 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0438", "prompt": "What is the remainder when 29 * 10 is divided by 8?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0439", "prompt": "Solve for x: 5x + 20 = 3.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0440", "prompt": "Factor the expression x^2 + 13x + 6.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0441", "prompt": "A rectangle has sides 2 and 8. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0442", "prompt": "A bag holds 38 red and 6 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0443", "prompt": "Write a Python function that returns the sum of the first 27 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0444", "prompt": "Given a list of 21 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0445", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0446", "prompt": "Show that 26 is not divisible by 14, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0447", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0448", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0449", "prompt": "State the time complexity of binary search on a sorted array of length 27.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0450", "prompt": "List 14 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0451", "prompt": "Convert 27/3 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0452", "prompt": "Express 36 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0453", "prompt": "Explain step by step why the derivative of x^19 is 19x^18.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0454", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0455", "prompt": "Summarise in 13 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0456", "prompt": "Give a 8-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0457", "prompt": "Mia has 22 marbles and buys 7 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0458", "prompt": "A crate holds 8 bottles. 17 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0459", "prompt": "Each box contains 10 pens. How many pens are in 13 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0460", "prompt": "Compute 22 + 8 * 6 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0461", "prompt": "Evaluate (36 - 5) / 7 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0462", "prompt": "What is the remainder when 5 * 12 is divided by 3?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0463", "prompt": "Solve for x: 14x + 11 = 10.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0464", "prompt": "Factor the expression x^2 + 26x + 4.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0465", "prompt": "A rectangle has sides 17 and 7. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0466", "prompt": "A bag holds 8 red and 11 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0467", "prompt": "Write a Python function that returns the sum of the first 7 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0468", "prompt": "Given a list of 30 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0469", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0470", "prompt": "Show that 11 is not divisible by 6, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0471", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0472", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0473", "prompt": "State the time complexity of binary search on a sorted array of length 18.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0474", "prompt": "List 9 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0475", "prompt": "Convert 26/17 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0476", "prompt": "Express 31 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0477", "prompt": "Explain step by step why the derivative of x^12 is 12x^11.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0478", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0479", "prompt": "Summarise in 36 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0480", "prompt": "Give a 5-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0481", "prompt": "Mia has 16 marbles and buys 10 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0482", "prompt": "A crate holds 2 bottles. 12 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0483", "prompt": "Each box contains 4 pens. How many pens are in 6 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0484", "prompt": "Compute 36 + 5 * 5 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0485", "prompt": "Evaluate (9 - 19) / 4 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0486", "prompt": "What is the remainder when 40 * 15 is divided by 6?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0487", "prompt": "Solve for x: 28x + 11 = 3.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0488", "prompt": "Factor the expression x^2 + 5x + 9.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0489", "prompt": "A rectangle has sides 5 and 3. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0490", "prompt": "A bag holds 30 red and 19 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0491", "prompt": "Write a Python function that returns the sum of the first 38 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0492", "prompt": "Given a list of 16 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0493", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0494", "prompt": "Show that 18 is not divisible by 6, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0495", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0496", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0497", "prompt": "State the time complexity of binary search on a sorted array of length 15.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0498", "prompt": "List 2 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0499", "prompt": "Convert 24/16 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0500", "prompt": "Express 16 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0501", "prompt": "Explain step by step why the derivative of x^10 is 10x^9.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0502", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0503", "prompt": "Summarise in 38 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0504", "prompt": "Give a 35-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0505", "prompt": "Mia has 20 marbles and buys 18 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0506", "prompt": "A crate holds 13 bottles. 10 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0507", "prompt": "Each box contains 35 pens. How many pens are in 7 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0508", "prompt": "Compute 34 + 18 * 3 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0509", "prompt": "Evaluate (8 - 15) / 12 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0510", "prompt": "What is the remainder when 13 * 20 is divided by 11?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0511", "prompt": "Solve for x: 33x + 11 = 3.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0512", "prompt": "Factor the expression x^2 + 29x + 16.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0513", "prompt": "A rectangle has sides 5 and 2. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0514", "prompt": "A bag holds 9 red and 10 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0515", "prompt": "Write a Python function that returns the sum of the first 25 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0516", "prompt": "Given a list of 20 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0517", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0518", "prompt": "Show that 36 is not divisible by 14, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0519", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0520", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0521", "prompt": "State the time complexity of binary search on a sorted array of length 28.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0522", "prompt": "List 9 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0523", "prompt": "Convert 14/15 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0524", "prompt": "Express 36 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0525", "prompt": "Explain step by step why the derivative of x^36 is 36x^35.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0526", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0527", "prompt": "Summarise in 12 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0528", "prompt": "Give a 17-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0529", "prompt": "Mia has 16 marbles and buys 17 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0530", "prompt": "A crate holds 3 bottles. 2 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0531", "prompt": "Each box contains 23 pens. How many pens are in 6 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0532", "prompt": "Compute 18 + 16 * 4 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0533", "prompt": "Evaluate (14 - 18) / 10 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0534", "prompt": "What is the remainder when 3 * 6 is divided by 11?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0535", "prompt": "Solve for x: 8x + 18 = 5.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0536", "prompt": "Factor the expression x^2 + 26x + 7.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0537", "prompt": "A rectangle has sides 32 and 18. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0538", "prompt": "A bag holds 13 red and 4 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0539", "prompt": "Write a Python function that returns the sum of the first 27 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0540", "prompt": "Given a list of 34 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0541", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0542", "prompt": "Show that 6 is not divisible by 10, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0543", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0544", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0545", "prompt": "State the time complexity of binary search on a sorted array of length 20.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0546", "prompt": "List 32 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0547", "prompt": "Convert 3/18 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0548", "prompt": "Express 29 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0549", "prompt": "Explain step by step why the derivative of x^37 is 37x^36.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0550", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0551", "prompt": "Summarise in 16 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0552", "prompt": "Give a 25-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0553", "prompt": "Mia has 37 marbles and buys 11 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0554", "prompt": "A crate holds 25 bottles. 10 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0555", "prompt": "Each box contains 4 pens. How many pens are in 6 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0556", "prompt": "Compute 18 + 11 * 11 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0557", "prompt": "Evaluate (12 - 14) / 12 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0558", "prompt": "What is the remainder when 25 * 15 is divided by 12?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0559", "prompt": "Solve for x: 4x + 17 = 4.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0560", "prompt": "Factor the expression x^2 + 26x + 5.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0561", "prompt": "A rectangle has sides 25 and 12. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0562", "prompt": "A bag holds 34 red and 7 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0563", "prompt": "Write a Python function that returns the sum of the first 31 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0564", "prompt": "Given a list of 24 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0565", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0566", "prompt": "Show that 19 is not divisible by 19, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0567", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0568", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0569", "prompt": "State the time complexity of binary search on a sorted array of length 37.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0570", "prompt": "List 20 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0571", "prompt": "Convert 13/3 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0572", "prompt": "Express 29 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0573", "prompt": "Explain step by step why the derivative of x^15 is 15x^14.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0574", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0575", "prompt": "Summarise in 24 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0576", "prompt": "Give a 28-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0577", "prompt": "Mia has 39 marbles and buys 3 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0578", "prompt": "A crate holds 36 bottles. 13 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0579", "prompt": "Each box contains 2 pens. How many pens are in 11 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0580", "prompt": "Compute 27 + 4 * 12 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0581", "prompt": "Evaluate (30 - 16) / 4 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0582", "prompt": "What is the remainder when 14 * 14 is divided by 3?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0583", "prompt": "Solve for x: 21x + 6 = 8.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0584", "prompt": "Factor the expression x^2 + 6x + 5.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0585", "prompt": "A rectangle has sides 29 and 19. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0586", "prompt": "A bag holds 19 red and 4 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0587", "prompt": "Write a Python function that returns the sum of the first 29 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0588", "prompt": "Given a list of 4 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0589", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0590", "prompt": "Show that 22 is not divisible by 6, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0591", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0592", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0593", "prompt": "State the time complexity of binary search on a sorted array of length 15.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0594", "prompt": "List 28 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0595", "prompt": "Convert 12/6 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0596", "prompt": "Express 20 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0597", "prompt": "Explain step by step why the derivative of x^38 is 38x^37.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0598", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0599", "prompt": "Summarise in 4 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0600", "prompt": "Give a 4-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0601", "prompt": "Mia has 4 marbles and buys 17 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0602", "prompt": "A crate holds 19 bottles. 12 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0603", "prompt": "Each box contains 27 pens. How many pens are in 9 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0604", "prompt": "Compute 7 + 17 * 2 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0605", "prompt": "Evaluate (22 - 17) / 12 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0606", "prompt": "What is the remainder when 39 * 19 is divided by 9?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0607", "prompt": "Solve for x: 11x + 11 = 5.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0608", "prompt": "Factor the expression x^2 + 5x + 20.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0609", "prompt": "A rectangle has sides 30 and 8. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0610", "prompt": "A bag holds 40 red and 17 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0611", "prompt": "Write a Python function that returns the sum of the first 20 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0612", "prompt": "Given a list of 12 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0613", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0614", "prompt": "Show that 19 is not divisible by 9, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0615", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0616", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0617", "prompt": "State the time complexity of binary search on a sorted array of length 27.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0618", "prompt": "List 25 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0619", "prompt": "Convert 17/10 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0620", "prompt": "Express 37 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0621", "prompt": "Explain step by step why the derivative of x^31 is 31x^30.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0622", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0623", "prompt": "Summarise in 14 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0624", "prompt": "Give a 18-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0625", "prompt": "Mia has 5 marbles and buys 2 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0626", "prompt": "A crate holds 4 bottles. 5 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0627", "prompt": "Each box contains 15 pens. How many pens are in 7 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0628", "prompt": "Compute 12 + 9 * 9 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0629", "prompt": "Evaluate (34 - 16) / 5 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0630", "prompt": "What is the remainder when 34 * 11 is divided by 2?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0631", "prompt": "Solve for x: 38x + 20 = 8.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0632", "prompt": "Factor the expression x^2 + 20x + 3.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0633", "prompt": "A rectangle has sides 29 and 12. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0634", "prompt": "A bag holds 16 red and 5 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0635", "prompt": "Write a Python function that returns the sum of the first 24 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0636", "prompt": "Given a list of 24 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0637", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0638", "prompt": "Show that 28 is not divisible by 19, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0639", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0640", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0641", "prompt": "State the time complexity of binary search on a sorted array of length 24.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0642", "prompt": "List 7 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0643", "prompt": "Convert 19/7 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0644", "prompt": "Express 34 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0645", "prompt": "Explain step by step why the derivative of x^3 is 3x^2.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0646", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0647", "prompt": "Summarise in 28 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0648", "prompt": "Give a 27-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0649", "prompt": "Mia has 20 marbles and buys 14 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0650", "prompt": "A crate holds 30 bottles. 15 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0651", "prompt": "Each box contains 29 pens. How many pens are in 14 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0652", "prompt": "Compute 16 + 8 * 3 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0653", "prompt": "Evaluate (23 - 2) / 9 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0654", "prompt": "What is the remainder when 33 * 2 is divided by 2?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0655", "prompt": "Solve for x: 7x + 8 = 4.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0656", "prompt": "Factor the expression x^2 + 30x + 2.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0657", "prompt": "A rectangle has sides 8 and 19. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0658", "prompt": "A bag holds 18 red and 9 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0659", "prompt": "Write a Python function that returns the sum of the first 12 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0660", "prompt": "Given a list of 12 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0661", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0662", "prompt": "Show that 18 is not divisible by 16, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0663", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0664", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0665", "prompt": "State the time complexity of binary search on a sorted array of length 36.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0666", "prompt": "List 9 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0667", "prompt": "Convert 29/3 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0668", "prompt": "Express 3 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0669", "prompt": "Explain step by step why the derivative of x^10 is 10x^9.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0670", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0671", "prompt": "Summarise in 13 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0672", "prompt": "Give a 20-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0673", "prompt": "Mia has 8 marbles and buys 16 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0674", "prompt": "A crate holds 20 bottles. 11 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0675", "prompt": "Each box contains 33 pens. How many pens are in 2 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0676", "prompt": "Compute 14 + 18 * 9 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0677", "prompt": "Evaluate (15 - 10) / 2 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0678", "prompt": "What is the remainder when 12 * 18 is divided by 7?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0679", "prompt": "Solve for x: 34x + 12 = 12.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0680", "prompt": "Factor the expression x^2 + 13x + 5.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0681", "prompt": "A rectangle has sides 27 and 14. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0682", "prompt": "A bag holds 14 red and 15 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0683", "prompt": "Write a Python function that returns the sum of the first 36 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0684", "prompt": "Given a list of 10 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0685", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0686", "prompt": "Show that 24 is not divisible by 19, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0687", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0688", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0689", "prompt": "State the time complexity of binary search on a sorted array of length 22.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0690", "prompt": "List 14 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0691", "prompt": "Convert 25/8 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0692", "prompt": "Express 15 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0693", "prompt": "Explain step by step why the derivative of x^26 is 26x^25.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0694", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0695", "prompt": "Summarise in 23 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0696", "prompt": "Give a 13-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0697", "prompt": "Mia has 22 marbles and buys 7 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0698", "prompt": "A crate holds 22 bottles. 14 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0699", "prompt": "Each box contains 12 pens. How many pens are in 15 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0700", "prompt": "Compute 39 + 18 * 7 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0701", "prompt": "Evaluate (30 - 5) / 2 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0702", "prompt": "What is the remainder when 35 * 7 is divided by 5?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0703", "prompt": "Solve for x: 22x + 18 = 10.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0704", "prompt": "Factor the expression x^2 + 10x + 12.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0705", "prompt": "A rectangle has sides 31 and 5. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0706", "prompt": "A bag holds 3 red and 17 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0707", "prompt": "Write a Python function that returns the sum of the first 7 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0708", "prompt": "Given a list of 37 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0709", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0710", "prompt": "Show that 2 is not divisible by 15, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0711", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0712", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0713", "prompt": "State the time complexity of binary search on a sorted array of length 20.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0714", "prompt": "List 35 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0715", "prompt": "Convert 33/15 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0716", "prompt": "Express 22 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0717", "prompt": "Explain step by step why the derivative of x^18 is 18x^17.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0718", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0719", "prompt": "Summarise in 16 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0720", "prompt": "Give a 21-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0721", "prompt": "Mia has 33 marbles and buys 12 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0722", "prompt": "A crate holds 14 bottles. 20 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0723", "prompt": "Each box contains 5 pens. How many pens are in 15 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0724", "prompt": "Compute 30 + 16 * 5 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0725", "prompt": "Evaluate (38 - 17) / 4 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0726", "prompt": "What is the remainder when 2 * 4 is divided by 7?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0727", "prompt": "Solve for x: 20x + 8 = 9.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0728", "prompt": "Factor the expression x^2 + 29x + 3.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0729", "prompt": "A rectangle has sides 7 and 6. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0730", "prompt": "A bag holds 10 red and 13 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0731", "prompt": "Write a Python function that returns the sum of the first 31 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0732", "prompt": "Given a list of 37 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0733", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0734", "prompt": "Show that 5 is not divisible by 18, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0735", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0736", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0737", "prompt": "State the time complexity of binary search on a sorted array of length 30.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0738", "prompt": "List 26 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0739", "prompt": "Convert 3/11 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0740", "prompt": "Express 16 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0741", "prompt": "Explain step by step why the derivative of x^20 is 20x^19.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0742", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0743", "prompt": "Summarise in 23 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0744", "prompt": "Give a 8-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0745", "prompt": "Mia has 14 marbles and buys 7 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0746", "prompt": "A crate holds 30 bottles. 7 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0747", "prompt": "Each box contains 23 pens. How many pens are in 3 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0748", "prompt": "Compute 2 + 4 * 2 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0749", "prompt": "Evaluate (18 - 4) / 5 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0750", "prompt": "What is the remainder when 6 * 13 is divided by 10?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0751", "prompt": "Solve for x: 20x + 2 = 9.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0752", "prompt": "Factor the expression x^2 + 34x + 16.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0753", "prompt": "A rectangle has sides 23 and 6. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0754", "prompt": "A bag holds 36 red and 12 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0755", "prompt": "Write a Python function that returns the sum of the first 9 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0756", "prompt": "Given a list of 28 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0757", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0758", "prompt": "Show that 16 is not divisible by 8, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0759", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0760", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0761", "prompt": "State the time complexity of binary search on a sorted array of length 5.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0762", "prompt": "List 8 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0763", "prompt": "Convert 7/2 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0764", "prompt": "Express 3 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0765", "prompt": "Explain step by step why the derivative of x^34 is 34x^33.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0766", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0767", "prompt": "Summarise in 39 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0768", "prompt": "Give a 17-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0769", "prompt": "Mia has 23 marbles and buys 6 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0770", "prompt": "A crate holds 39 bottles. 3 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0771", "prompt": "Each box contains 8 pens. How many pens are in 11 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0772", "prompt": "Compute 18 + 5 * 4 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0773", "prompt": "Evaluate (17 - 13) / 3 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0774", "prompt": "What is the remainder when 38 * 19 is divided by 4?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0775", "prompt": "Solve for x: 29x + 14 = 7.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0776", "prompt": "Factor the expression x^2 + 24x + 19.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0777", "prompt": "A rectangle has sides 9 and 11. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0778", "prompt": "A bag holds 40 red and 15 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0779", "prompt": "Write a Python function that returns the sum of the first 24 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0780", "prompt": "Given a list of 11 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0781", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0782", "prompt": "Show that 36 is not divisible by 15, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0783", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0784", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0785", "prompt": "State the time complexity of binary search on a sorted array of length 3.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0786", "prompt": "List 39 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0787", "prompt": "Convert 7/15 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0788", "prompt": "Express 40 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0789", "prompt": "Explain step by step why the derivative of x^18 is 18x^17.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0790", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0791", "prompt": "Summarise in 34 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0792", "prompt": "Give a 7-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0793", "prompt": "Mia has 31 marbles and buys 16 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0794", "prompt": "A crate holds 8 bottles. 8 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0795", "prompt": "Each box contains 31 pens. How many pens are in 14 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0796", "prompt": "Compute 10 + 9 * 11 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0797", "prompt": "Evaluate (38 - 10) / 3 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0798", "prompt": "What is the remainder when 3 * 17 is divided by 7?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0799", "prompt": "Solve for x: 32x + 10 = 12.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0800", "prompt": "Factor the expression x^2 + 35x + 3.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0801", "prompt": "A rectangle has sides 38 and 18. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0802", "prompt": "A bag holds 7 red and 12 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0803", "prompt": "Write a Python function that returns the sum of the first 25 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0804", "prompt": "Given a list of 17 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0805", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0806", "prompt": "Show that 34 is not divisible by 12, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0807", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0808", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0809", "prompt": "State the time complexity of binary search on a sorted array of length 6.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0810", "prompt": "List 38 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0811", "prompt": "Convert 24/14 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0812", "prompt": "Express 6 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0813", "prompt": "Explain step by step why the derivative of x^15 is 15x^14.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0814", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0815", "prompt": "Summarise in 11 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0816", "prompt": "Give a 26-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0817", "prompt": "Mia has 22 marbles and buys 12 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0818", "prompt": "A crate holds 39 bottles. 16 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0819", "prompt": "Each box contains 14 pens. How many pens are in 3 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0820", "prompt": "Compute 7 + 9 * 4 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0821", "prompt": "Evaluate (5 - 18) / 2 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0822", "prompt": "What is the remainder when 10 * 14 is divided by 10?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0823", "prompt": "Solve for x: 15x + 16 = 8.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0824", "prompt": "Factor the expression x^2 + 30x + 2.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0825", "prompt": "A rectangle has sides 5 and 7. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0826", "prompt": "A bag holds 38 red and 3 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0827", "prompt": "Write a Python function that returns the sum of the first 38 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0828", "prompt": "Given a list of 11 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0829", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0830", "prompt": "Show that 8 is not divisible by 16, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0831", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0832", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0833", "prompt": "State the time complexity of binary search on a sorted array of length 35.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0834", "prompt": "List 2 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0835", "prompt": "Convert 40/12 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0836", "prompt": "Express 37 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0837", "prompt": "Explain step by step why the derivative of x^3 is 3x^2.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0838", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0839", "prompt": "Summarise in 24 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0840", "prompt": "Give a 16-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0841", "prompt": "Mia has 2 marbles and buys 7 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0842", "prompt": "A crate holds 21 bottles. 2 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0843", "prompt": "Each box contains 29 pens. How many pens are in 7 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0844", "prompt": "Compute 17 + 17 * 8 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0845", "prompt": "Evaluate (27 - 18) / 2 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0846", "prompt": "What is the remainder when 38 * 8 is divided by 4?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0847", "prompt": "Solve for x: 7x + 8 = 9.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0848", "prompt": "Factor the expression x^2 + 32x + 6.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0849", "prompt": "A rectangle has sides 15 and 9. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0850", "prompt": "A bag holds 9 red and 11 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0851", "prompt": "Write a Python function that returns the sum of the first 13 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0852", "prompt": "Given a list of 29 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0853", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0854", "prompt": "Show that 15 is not divisible by 10, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0855", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0856", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0857", "prompt": "State the time complexity of binary search on a sorted array of length 12.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0858", "prompt": "List 22 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0859", "prompt": "Convert 15/4 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0860", "prompt": "Express 30 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0861", "prompt": "Explain step by step why the derivative of x^16 is 16x^15.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0862", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0863", "prompt": "Summarise in 9 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0864", "prompt": "Give a 10-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0865", "prompt": "Mia has 22 marbles and buys 2 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0866", "prompt": "A crate holds 6 bottles. 3 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0867", "prompt": "Each box contains 26 pens. How many pens are in 10 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0868", "prompt": "Compute 18 + 4 * 4 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0869", "prompt": "Evaluate (10 - 19) / 6 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0870", "prompt": "What is the remainder when 37 * 9 is divided by 8?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0871", "prompt": "Solve for x: 35x + 15 = 5.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0872", "prompt": "Factor the expression x^2 + 10x + 10.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0873", "prompt": "A rectangle has sides 25 and 19. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0874", "prompt": "A bag holds 39 red and 11 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0875", "prompt": "Write a Python function that returns the sum of the first 37 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0876", "prompt": "Given a list of 12 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0877", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0878", "prompt": "Show that 14 is not divisible by 12, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0879", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0880", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0881", "prompt": "State the time complexity of binary search on a sorted array of length 16.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0882", "prompt": "List 24 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0883", "prompt": "Convert 27/4 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0884", "prompt": "Express 20 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0885", "prompt": "Explain step by step why the derivative of x^40 is 40x^39.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0886", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0887", "prompt": "Summarise in 37 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0888", "prompt": "Give a 21-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0889", "prompt": "Mia has 35 marbles and buys 6 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0890", "prompt": "A crate holds 38 bottles. 7 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0891", "prompt": "Each box contains 34 pens. How many pens are in 15 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0892", "prompt": "Compute 7 + 6 * 3 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0893", "prompt": "Evaluate (10 - 7) / 7 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0894", "prompt": "What is the remainder when 24 * 14 is divided by 9?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0895", "prompt": "Solve for x: 21x + 19 = 10.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0896", "prompt": "Factor the expression x^2 + 15x + 10.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0897", "prompt": "A rectangle has sides 9 and 20. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0898", "prompt": "A bag holds 5 red and 18 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0899", "prompt": "Write a Python function that returns the sum of the first 18 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0900", "prompt": "Given a list of 35 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0901", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0902", "prompt": "Show that 37 is not divisible by 12, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0903", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0904", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0905", "prompt": "State the time complexity of binary search on a sorted array of length 6.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0906", "prompt": "List 30 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0907", "prompt": "Convert 17/7 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0908", "prompt": "Express 4 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0909", "prompt": "Explain step by step why the derivative of x^9 is 9x^8.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0910", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0911", "prompt": "Summarise in 9 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0912", "prompt": "Give a 8-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0913", "prompt": "Mia has 13 marbles and buys 13 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0914", "prompt": "A crate holds 19 bottles. 2 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0915", "prompt": "Each box contains 11 pens. How many pens are in 4 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0916", "prompt": "Compute 35 + 9 * 11 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0917", "prompt": "Evaluate (13 - 19) / 10 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0918", "prompt": "What is the remainder when 4 * 16 is divided by 9?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0919", "prompt": "Solve for x: 35x + 11 = 3.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0920", "prompt": "Factor the expression x^2 + 39x + 5.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0921", "prompt": "A rectangle has sides 25 and 17. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0922", "prompt": "A bag holds 20 red and 16 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0923", "prompt": "Write a Python function that returns the sum of the first 10 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0924", "prompt": "Given a list of 15 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0925", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0926", "prompt": "Show that 26 is not divisible by 3, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0927", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0928", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0929", "prompt": "State the time complexity of binary search on a sorted array of length 21.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0930", "prompt": "List 19 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0931", "prompt": "Convert 32/18 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0932", "prompt": "Express 15 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0933", "prompt": "Explain step by step why the derivative of x^6 is 6x^5.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0934", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0935", "prompt": "Summarise in 23 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0936", "prompt": "Give a 24-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0937", "prompt": "Mia has 7 marbles and buys 12 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0938", "prompt": "A crate holds 33 bottles. 14 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0939", "prompt": "Each box contains 10 pens. How many pens are in 15 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0940", "prompt": "Compute 40 + 19 * 9 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0941", "prompt": "Evaluate (32 - 7) / 3 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0942", "prompt": "What is the remainder when 13 * 19 is divided by 7?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0943", "prompt": "Solve for x: 39x + 13 = 7.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0944", "prompt": "Factor the expression x^2 + 16x + 9.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0945", "prompt": "A rectangle has sides 31 and 7. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0946", "prompt": "A bag holds 39 red and 10 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0947", "prompt": "Write a Python function that returns the sum of the first 15 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0948", "prompt": "Given a list of 27 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0949", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0950", "prompt": "Show that 12 is not divisible by 6, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0951", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0952", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0953", "prompt": "State the time complexity of binary search on a sorted array of length 27.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0954", "prompt": "List 35 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0955", "prompt": "Convert 32/8 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0956", "prompt": "Express 34 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0957", "prompt": "Explain step by step why the derivative of x^23 is 23x^22.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0958", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0959", "prompt": "Summarise in 19 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0960", "prompt": "Give a 26-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0961", "prompt": "Mia has 5 marbles and buys 9 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0962", "prompt": "A crate holds 38 bottles. 10 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0963", "prompt": "Each box contains 8 pens. How many pens are in 10 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0964", "prompt": "Compute 18 + 8 * 11 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0965", "prompt": "Evaluate (33 - 2) / 11 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0966", "prompt": "What is the remainder when 13 * 14 is divided by 2?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0967", "prompt": "Solve for x: 23x + 9 = 11.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0968", "prompt": "Factor the expression x^2 + 8x + 9.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0969", "prompt": "A rectangle has sides 13 and 4. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0970", "prompt": "A bag holds 7 red and 2 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0971", "prompt": "Write a Python function that returns the sum of the first 37 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0972", "prompt": "Given a list of 35 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0973", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0974", "prompt": "Show that 40 is not divisible by 5, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0975", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0976", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0977", "prompt": "State the time complexity of binary search on a sorted array of length 16.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-0978", "prompt": "List 30 distinct prime numbers in increasing order.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0979", "prompt": "Convert 16/17 to a decimal with three significant digits.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0980", "prompt": "Express 17 percent as a reduced fraction.", "source": "wuding-smc/format", "family": "format", "seed": 20261206}
+{"id": "probe-0981", "prompt": "Explain step by step why the derivative of x^23 is 23x^22.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0982", "prompt": "Derive the quadratic formula from ax^2 + bx + c = 0, step by step.", "source": "wuding-smc/long_form", "family": "long_form", "seed": 20261206}
+{"id": "probe-0983", "prompt": "Summarise in 13 numbered steps how to verify a numerical answer.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0984", "prompt": "Give a 25-step procedure to sanity-check a unit conversion.", "source": "wuding-smc/instruction", "family": "instruction", "seed": 20261206}
+{"id": "probe-0985", "prompt": "Mia has 20 marbles and buys 19 more. How many marbles does she have now?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0986", "prompt": "A crate holds 35 bottles. 9 bottles are removed. How many remain?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0987", "prompt": "Each box contains 22 pens. How many pens are in 18 boxes?", "source": "wuding-smc/word_problem", "family": "word_problem", "seed": 20261206}
+{"id": "probe-0988", "prompt": "Compute 28 + 16 * 7 and give the exact integer.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0989", "prompt": "Evaluate (15 - 16) / 12 as a fraction in lowest terms.", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0990", "prompt": "What is the remainder when 19 * 11 is divided by 11?", "source": "wuding-smc/arithmetic", "family": "arithmetic", "seed": 20261206}
+{"id": "probe-0991", "prompt": "Solve for x: 6x + 13 = 4.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0992", "prompt": "Factor the expression x^2 + 17x + 3.", "source": "wuding-smc/algebra", "family": "algebra", "seed": 20261206}
+{"id": "probe-0993", "prompt": "A rectangle has sides 18 and 9. Give its perimeter and area.", "source": "wuding-smc/geometry", "family": "geometry", "seed": 20261206}
+{"id": "probe-0994", "prompt": "A bag holds 21 red and 3 blue balls. What is P(red) as a fraction?", "source": "wuding-smc/probability", "family": "probability", "seed": 20261206}
+{"id": "probe-0995", "prompt": "Write a Python function that returns the sum of the first 24 positive integers.", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0996", "prompt": "Given a list of 19 integers, describe how to find the maximum in O(n).", "source": "wuding-smc/code", "family": "code", "seed": 20261206}
+{"id": "probe-0997", "prompt": "Prove that the sum of two odd integers is even, in at most four steps.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0998", "prompt": "Show that 16 is not divisible by 17, justifying each step.", "source": "wuding-smc/proof", "family": "proof", "seed": 20261206}
+{"id": "probe-0999", "prompt": "Name the SI unit of electrical resistance and state its symbol.", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}
+{"id": "probe-1000", "prompt": "Which planet has the shortest orbital period in the Solar System?", "source": "wuding-smc/factual", "family": "factual", "seed": 20261206}

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wuding-smc"
+version = "1.1.0"
+description = "SMC (particle) decoding framework for autoregressive LLMs — reference implementation of Wuding-SMC v1.0-final (package v1.1.0)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary — Wu Ding Studio / Null Sector" }
+authors = [{ name = "Wu Ding Studio / Null Sector" }]
+keywords = ["smc", "sequential-monte-carlo", "particle-filter", "llm", "decoding", "inference"]
+
+dependencies = [
+    "torch>=2.2",
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+    "sympy>=1.12",
+]
+
+[project.optional-dependencies]
+hf = ["transformers>=4.44", "peft>=0.12", "bitsandbytes>=0.43", "accelerate>=0.33"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+wuding-smc-demo = "scripts.smoke_demo:main"
+
+[tool.setuptools]
+packages = ["wuding_smc", "wuding_smc.backends", "wuding_smc.data", "wuding_smc.eval"]
+
+[tool.setuptools.package-data]
+wuding_smc = ["../configs/*.yaml", "../configs/*.jsonl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"

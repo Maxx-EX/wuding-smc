@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+results/*.tmp
+
+# regenerable by `make train-tiny` (~15 min on CPU)
+checkpoints/tiny_hf_cpu/
+checkpoints/tiny_tok/
+
+# export products
+dist/
+*.gguf
+*.wsmc
+*.export.json

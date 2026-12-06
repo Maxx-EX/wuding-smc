@@ -1,0 +1,30 @@
+# Seed configuration
+# Consumed by SPEC §5.1. All stochastic runs use this list.
+# Results tables must state the seed count actually used.
+
+version: 1.0.0
+
+# SPEC §5.1 requires 5-10 seeds. 8 is the default; report the exact count used.
+n_seeds: 8
+
+seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+
+# Sampling seeds are per-run, not per-token: one seed controls an entire
+# generation trial, so re-running seed k reproduces the whole trial.
+seed_granularity: per_run
+
+# Multi-process / multi-GPU determinism pins. Applied by wuding_smc.utils.set_seed.
+determinism:
+  torch_deterministic: true
+  cudnn_benchmark: false
+  python_hash_seed: 0
+  numpy_seed_derivation: "seed"        # numpy seeded with the run seed directly
+  torch_generator: "per_trial"         # one torch.Generator per trial, never the global RNG
+
+# Reduced grid used by the bundled harness self-test (toy backbone, CPU).
+# These are NOT benchmark settings; any table produced with them is labeled `internal`.
+reduced:
+  n_seeds: 3
+  seeds: [0, 1, 2]
+  max_new_tokens: 128
+  n_particles: 8

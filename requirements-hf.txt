@@ -1,0 +1,7 @@
+# Only needed for training/evaluating a real backbone (--backend hf, training/train_hf_qlora.py)
+# Not installed or verified on the machine that built this package.
+-r requirements.txt
+transformers>=4.44
+peft>=0.12
+bitsandbytes>=0.43
+accelerate>=0.33

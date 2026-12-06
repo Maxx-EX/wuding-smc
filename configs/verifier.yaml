@@ -1,0 +1,52 @@
+# Trajectory verifier rule configuration
+# Consumed by SPEC §8.4. Frozen for the duration of any reported experiment.
+# Any change invalidates cached results that depend on it.
+
+version: 1.0.0
+
+# Family A — format rules, additive weighted sum.
+# Score = sum(weight_i * bool_i). Weights must sum to 1.0.
+family_a:
+  step_numbering_continuity:
+    weight: 0.2
+    description: "Numbered derivation steps form a contiguous sequence with no skips or repeats"
+  delimiter_balance:
+    weight: 0.2
+    description: "Brackets, braces, and math delimiters are balanced"
+  answer_marker_present:
+    weight: 0.4
+    description: "A declared final-answer marker exists and is well-formed"
+    marker_pattern: '\\boxed\{[^{}]*\}'
+  clean_termination:
+    weight: 0.2
+    description: "No truncated sentence, no dangling operator or connective at sequence end"
+
+# Family B — arithmetic verification, one-vote veto.
+# Any hard_error forces trajectory score to minimum, regardless of family_a.
+# advisory flags are recorded but do not veto.
+family_b:
+  equation_consistency:
+    severity: hard_error
+    description: "Each standalone equation has numerically consistent left and right sides"
+    evaluator: sympy
+    evaluator_version_pin: "1.14.0"
+  chained_equality_propagation:
+    severity: hard_error
+    description: "A value carried across consecutive steps is preserved"
+  unit_magnitude_sanity:
+    severity: advisory
+    description: "Flags gross magnitude or unit errors; non-blocking"
+    magnitude_abs_limit: 1.0e12
+
+# Score interpretation — SPEC §8.4
+scoring:
+  aggregation: "family_a_weighted_sum, vetoed to minimum by any family_b hard_error"
+  usage: ranking        # ranking only. No absolute threshold exists.
+  selection_rule: "highest score; ties broken by particle weight, then by particle index"
+  family_a_range: [0.0, 1.0]
+  veto_floor: -1.0      # defined minimum of the score domain; strictly below any Family A score
+  numeric_tolerance: 1.0e-9
+
+# NOTE: external process reward models are excluded from Phase 2a and 2b (§8.4).
+# If a PRM is introduced later, source / version / license / training-data lineage must be
+# declared and results reported both with and without it.
