@@ -215,6 +215,52 @@ show: 4-bit loading and the training loop itself.
 
 ---
 
+## On a V100 (or any pre-Ampere card)
+
+A V100 is sm70: 16 GB, fp16 tensor cores, **no bf16**, and bitsandbytes' NF4 kernels do not work.
+That is not a footnote — it changes three defaults, all handled in code now:
+
+| | Ampere and later | V100 / T4 (sm75) / sm70 |
+|---|---|---|
+| precision | bf16 autocast | **fp16 autocast** (`torch.cuda.is_bf16_supported()` decides) |
+| quantization | 4-bit NF4 QLoRA | **none** — `--mode auto` resolves to `lora` when capability < 7.5 |
+| master weights | bf16 | **fp32**, with `GradScaler` — bare fp16 without a scaler underflows |
+| eval 4-bit | `--load-in-4bit auto` → on | `auto` → **off** (`run_phase1.py` checks capability) |
+
+If `--mode qlora` is forced on such a card, the load either raises or mis-quantizes; the script
+prints the reason and retries as AMP LoRA rather than dying with a bitsandbytes stack trace.
+
+Memory for a 1.5B model at `--max-len 512`, `--batch-size 2`: fp32 weights 6.0 GB, activations
+~1.5 GB, logits 0.3 GB, CUDA context ~0.8 GB → **~9 GB of 16 GB**. Batch 4 fits an A100/4090 but
+not a 16 GB V100 together with the 151k-vocab logits.
+
+### A 4-hour quota changes the plan, not the loop
+
+Free tiers (AI Studio, Colab) cut the session at 2–4 h regardless of `nohup`. Measure one epoch,
+then size `--steps` to fit inside a session:
+
+```bash
+# 1) 20-minute smoke on your data and your GPU — before spending quota
+python3 training/train_hf_qlora.py --model Qwen/Qwen2.5-1.5B-Instruct \
+    --data data/cot_train.jsonl --out /tmp/smoke --mode lora \
+    --steps 30 --batch-size 2 --grad-accum 4 --max-len 512 --limit-rows 400
+
+# 2) the real run: ~1 epoch of 20k rows ≈ 600 optimizer steps ≈ 1.2 h on a V100 16 GB
+python3 training/train_hf_qlora.py --model Qwen/Qwen2.5-1.5B-Instruct \
+    --data data/cot_train.jsonl --out checkpoints/qwen15_cot --mode lora \
+    --steps 600 --batch-size 2 --grad-accum 16 --lr 2e-4 --max-len 512 \
+    --save-every 100 --probe-rows 8 --probe-every 50 --verify-save
+
+# 3) if the session dies at step 400, continue from the last checkpoint dir
+python3 training/train_hf_qlora.py ... --resume-from checkpoints/qwen15_cot/step400
+```
+
+`--save-every 100` writes `step100/`, `step200/` … each a peft adapter plus the same
+`prompt_format.json`; `--resume-from` loads it through `PeftModel.from_pretrained` (not a
+hand-rolled state-dict load, whose key-prefix mismatch is silent). The resumed run gets a fresh
+cosine schedule over its own `--steps`, which is a warm restart, not a continuation of the old
+schedule — for a 600-step budget the difference is one extra peak-lr segment.
+
 ## Why not train a bigger model here?
 
 Hardware. The build host is 2 vCPU / 3 GB with no GPU. A 1B model at 4-bit does not fit in RAM alongside the

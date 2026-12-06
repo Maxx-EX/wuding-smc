@@ -115,6 +115,11 @@ evaluation by a chat template. The checker reports which rows, how many, and at 
 Step 3 records `prompt_format.json` (mode, system message, chat-template hash, fingerprint). Step 4 reads it back
 from the checkpoint directory and **refuses to run** on a mismatch — no silent off-distribution evaluation.
 
+On a **V100 / T4 (pre-Ampere)**: no bf16 and no working 4-bit. `--mode auto` resolves to fp32 weights + fp16
+autocast + `GradScaler` (a 1.5B model at `max-len 512`, `batch 2` needs ~9 GB of 16 GB), and `--load-in-4bit auto`
+stays off. Each `stepN/` checkpoint can be continued with `--resume-from stepN` when a 4-hour quota cuts the
+session. Numbers and the sizing table: `docs/TRAINING.md` §"On a V100".
+
 ---
 
 ## Layout

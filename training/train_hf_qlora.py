@@ -89,14 +89,43 @@ def build_example(tokenizer, fmt, row: dict, max_len: int) -> dict:
 def resolve_mode(requested: str, torch) -> str:
     if requested != "auto":
         return requested
-    if torch.cuda.is_available():
-        try:
-            import bitsandbytes  # noqa: F401
-            return "qlora"
-        except Exception:
-            print("note: bitsandbytes unavailable -> falling back to fp16 LoRA", file=sys.stderr)
-            return "lora"
-    return "lora"
+    if not torch.cuda.is_available():
+        return "lora"
+    try:
+        import bitsandbytes  # noqa: F401
+    except Exception:
+        print("note: bitsandbytes unavailable -> AMP LoRA (no quantization)", file=sys.stderr)
+        return "lora"
+    major, minor = cuda_capability(torch)
+    if (major, minor) < (7, 5):
+        print(f"note: compute capability {major}.{minor} (V100 class) has no working NF4 kernels "
+              "in bitsandbytes -> AMP LoRA (no quantization)", file=sys.stderr)
+        return "lora"
+    return "qlora"
+
+
+def cuda_capability(torch) -> tuple[int, int]:
+    if not torch.cuda.is_available():
+        return (0, 0)
+    major, minor = torch.cuda.get_device_capability()
+    return int(major), int(minor)
+
+
+def autocast_dtype(torch):
+    """The half-precision dtype this GPU can actually compute in.
+
+    Volta (V100, sm70) and Turing (T4) have fp16 tensor cores but **no bf16**; Ampere and later
+    have both. `torch.autocast("cuda", dtype=...)` raises on the wrong choice, and bitsandbytes
+    silently degrades, so the dtype is decided once, here, from the device.
+    """
+    if not torch.cuda.is_available():
+        return None
+    try:
+        if torch.cuda.is_bf16_supported():
+            return torch.bfloat16
+    except Exception:  # pragma: no cover - very old torch
+        pass
+    return torch.float16
 
 
 def build_model(args, tokenizer, torch, mode: str):
@@ -126,12 +155,14 @@ def build_model(args, tokenizer, torch, mode: str):
         kwargs["quantization_config"] = BitsAndBytesConfig(
             load_in_4bit=True,
             bnb_4bit_quant_type="nf4",
-            bnb_4bit_compute_dtype=torch.bfloat16,
+            bnb_4bit_compute_dtype=autocast_dtype(torch) or torch.float16,
             bnb_4bit_use_double_quant=True,
         )
         kwargs["device_map"] = "auto"
     else:
-        dtype = torch.float16 if torch.cuda.is_available() else torch.float32
+        # fp32 weights + autocast: on a V100 there is no bf16 and bare fp16 training without a
+        # loss scaler underflows, so the master weights stay fp32 and only the matmuls are half.
+        dtype = torch.float32
         try:
             kwargs["dtype"] = dtype
         except Exception:  # pragma: no cover - very old transformers
@@ -175,6 +206,8 @@ def main() -> int:
                     help="system message for chat mode; omit to use wuding_smc.prompting.DEFAULT_SYSTEM")
     ap.add_argument("--verify-save", action="store_true",
                     help="reload the written checkpoint and compare its probe loss with the trained one")
+    ap.add_argument("--resume-from", default=None,
+                    help="a saved stepN/ adapter dir to continue from (4-hour GPU quotas end sessions)")
     ap.add_argument("--no-merge", action="store_true",
                     help="keep the adapter separate instead of merging it into the base")
     args = ap.parse_args()
@@ -213,7 +246,16 @@ def main() -> int:
            .with_tokenizer_probe(tokenizer))
     print("prompt format:", fmt.describe())
 
-    model = build_model(args, tokenizer, torch, mode)
+    try:
+        model = build_model(args, tokenizer, torch, mode)
+    except Exception as exc:
+        if mode != "qlora":
+            raise
+        print(f"qlora load failed ({type(exc).__name__}: {exc})\n"
+              "  -> retrying as AMP LoRA (fp32 weights, half-precision matmuls, no 4-bit)",
+              file=sys.stderr)
+        mode = "lora"
+        model = build_model(args, tokenizer, torch, mode)
     device = torch.device(args.device)
     if args.from_scratch != "none" or mode != "qlora":
         model.to(device)
@@ -223,14 +265,28 @@ def main() -> int:
 
         if mode == "qlora":
             model = prepare_model_for_kbit_training(model)
-        model = get_peft_model(model, LoraConfig(
-            r=args.lora_r,
-            lora_alpha=args.lora_alpha,
-            lora_dropout=args.lora_dropout,
-            bias="none",
-            task_type="CAUSAL_LM",
-            target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
-        ))
+        if args.resume_from:
+            # `PeftModel.from_pretrained` handles the adapter key prefixes and the config that the
+            # checkpoint carries; a hand-rolled `load_state_dict` mismatch here is invisible until
+            # the loss curve looks wrong, so use peft's own loader.
+            from peft import PeftModel
+
+            src = Path(args.resume_from)
+            if not (src / "adapter_config.json").exists():
+                print(f"--resume-from: {src} is not an adapter dir (no adapter_config.json).\n"
+                      "  pass a stepN/ directory written by this script", file=sys.stderr)
+                return 2
+            model = PeftModel.from_pretrained(model, str(src), is_trainable=True)
+            print(f"resumed adapter from {src}")
+        else:
+            model = get_peft_model(model, LoraConfig(
+                r=args.lora_r,
+                lora_alpha=args.lora_alpha,
+                lora_dropout=args.lora_dropout,
+                bias="none",
+                task_type="CAUSAL_LM",
+                target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+            ))
         model.print_trainable_parameters()
 
     rows = load_rows(data_path)
@@ -260,6 +316,16 @@ def main() -> int:
     opt_steps = max(1, args.steps // max(1, args.grad_accum))
     sched = get_cosine_schedule_with_warmup(
         opt, num_warmup_steps=max(1, opt_steps // 20), num_training_steps=opt_steps)
+
+    # Mixed precision only for the unquantized paths: a 4-bit base already runs its matmuls in
+    # the compute dtype, and wrapping it again in autocast is a known source of dtype clashes.
+    amp = autocast_dtype(torch) if (mode in ("lora", "full") and device.type == "cuda") else None
+    try:
+        scaler = torch.amp.GradScaler("cuda", enabled=amp is not None)
+    except (AttributeError, TypeError):  # pragma: no cover - torch < 2.3
+        scaler = torch.cuda.amp.GradScaler(enabled=amp is not None)
+    if amp is not None:
+        print(f"mixed precision: autocast {str(amp).split('.')[-1]} + gradient scaling")
     print(f"schedule: {opt_steps} optimizer steps (grad_accum {args.grad_accum}), "
           f"peak lr {args.lr:g}")
 
@@ -275,7 +341,7 @@ def main() -> int:
         lab = torch.tensor([ex["labels"] + [-100] * (width - len(ex["labels"])) for ex in probe])
         was_training = model.training
         model.eval()
-        with torch.no_grad():
+        with torch.no_grad(), torch.autocast("cuda", dtype=amp, enabled=amp is not None):
             value = float(model(input_ids=ids.to(device), labels=lab.to(device)).loss.item())
         model.train(was_training)
         return value
@@ -303,8 +369,12 @@ def main() -> int:
             "labels": torch.tensor(labels, device=device),
             "attention_mask": torch.tensor(mask, device=device),
         }
-        loss = model(**tensors).loss / args.grad_accum
-        loss.backward()
+        with torch.autocast("cuda", dtype=amp, enabled=amp is not None):
+            loss = model(**tensors).loss / args.grad_accum
+        if scaler.is_enabled():
+            scaler.scale(loss).backward()
+        else:
+            loss.backward()
         step_loss = float(loss.item()) * args.grad_accum
         running.append(step_loss)
         if first_loss is None:
@@ -312,8 +382,14 @@ def main() -> int:
         last_loss = step_loss
 
         if step % args.grad_accum == 0:
-            torch.nn.utils.clip_grad_norm_(trainable, 1.0)
-            opt.step()
+            if scaler.is_enabled():
+                scaler.unscale_(opt)
+                torch.nn.utils.clip_grad_norm_(trainable, 1.0)
+                scaler.step(opt)
+                scaler.update()
+            else:
+                torch.nn.utils.clip_grad_norm_(trainable, 1.0)
+                opt.step()
             sched.step()
             opt.zero_grad(set_to_none=True)
 

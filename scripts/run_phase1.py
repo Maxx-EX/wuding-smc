@@ -71,7 +71,8 @@ def main() -> int:
     ap.add_argument("--out", default=str(ROOT / "results" / "phase1_report.md"))
     ap.add_argument("--json", default=str(ROOT / "results" / "phase1.json"))
     ap.add_argument("--load-in-4bit", choices=("auto", "on", "off"), default="auto",
-                    help="auto = 4-bit only when CUDA is available (bitsandbytes needs it)")
+                    help="auto = 4-bit only when CUDA is available and the GPU is Ampere+ "
+                         "(4-bit does not work on V100/sm70)")
     ap.add_argument("--backend", choices=("toy", "hf"), default="toy",
                     help="toy = bundled CPU checkpoint; hf = a real checkpoint via transformers")
     ap.add_argument("--model-id", default="Qwen/Qwen2.5-1.5B-Instruct",
@@ -95,8 +96,11 @@ def main() -> int:
 
         import torch
 
+        # 4-bit needs Ampere+ in practice; a V100 (sm70) will either raise or silently
+        # mis-quantize, so `auto` also requires a usable compute capability.
+        _cc = torch.cuda.get_device_capability() if torch.cuda.is_available() else (0, 0)
         want_4bit = args.load_in_4bit == "on" or (
-            args.load_in_4bit == "auto" and torch.cuda.is_available()
+            args.load_in_4bit == "auto" and torch.cuda.is_available() and tuple(_cc) >= (7, 5)
         )
         hf = load_hf_backend(args.model_id, load_in_4bit=want_4bit)
         if args.prompt_format == "auto":
