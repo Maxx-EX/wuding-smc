@@ -1,15 +1,15 @@
 # §12.5 Go / No-Go gates
 
 Configuration: `configs: decoding@a3c78ca505ec verifier@86f71f068311 mmlu_stem@2054ac313dc1 distortion_probe@35bfbaae63d7 seeds@c51da9b47186
-seeds: N=3  temperature=1.0  L_max=64  N_particles=8`
+seeds: N=1  temperature=1.0  L_max=64  N_particles=8`
 
-Source run: 24 fixture items × seeds [0, 1, 2] × N=8, L_max=64.
+Source run: 24 fixture items × seeds [0] × N=8, L_max=64.
 
 ## Gate 1 — does the harness work?
 
-- Production runs (T=1.0, N=8, 72 SMC runs): **FAIL** (0/72 runs pass)
+- Production runs (T=1.0, N=8, 24 SMC runs): **FAIL** (0/24 runs pass)
   - trigger rate range 0.000–0.000 (criterion [0.05, 0.50])
-  - min ESS across runs 4.46 / 8 (criterion: must dip below 4.0 and recover)
+  - min ESS across runs 5.34 / 8 (criterion: must dip below 4.0 and recover)
 
 - Diagnostics-only dynamics profile (T=2.5, same N): **PASS** (6/6 prompts)
   - `Q: What is 12 - 4?`: rate 0.100 (6/60), ESS min 1.09, dipped=True, recovered=True
@@ -23,11 +23,11 @@ Source run: 24 fixture items × seeds [0, 1, 2] × N=8, L_max=64.
 
 ## Gate 2 — is SMC pruning worth anything?
 
-- SMC-vote pass@1: 75.00 ± 11.02
-- Self-consistency pass@1: 79.17 ± 7.22
-- Gain: -4.17 pp (1 std ≈ 11.02 pp)
-- Bootstrap 95% CI: SMC [65.3%, 84.7%], SC [69.4%, 88.9%], overlap=True
-- Compute matching: gap 0.13% → MATCHED
+- SMC-vote pass@1: 70.83 ± 0.00
+- Self-consistency pass@1: 83.33 ± 0.00
+- Gain: -12.50 pp (1 std ≈ 0.00 pp)
+- Bootstrap 95% CI: SMC [54.2%, 87.5%], SC [66.7%, 95.8%], overlap=True
+- Compute matching: gap 0.36% → MATCHED
 
 **Verdict: NO-GO: SMC-vote does not beat self-consistency at matched budget (negative result, Phase 2b not entered)**
 

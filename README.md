@@ -1,5 +1,9 @@
 # Wuding-SMC
 
+[![CI](https://github.com/Maxx-EX/wuding-smc/actions/workflows/ci.yml/badge.svg)](https://github.com/Maxx-EX/wuding-smc/actions/workflows/ci.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![python: 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+
 **SMC (Sequential Monte Carlo) decoding framework for autoregressive LLMs — reference implementation of the
 `Wuding-SMC_Formal_Specification` v1.0-final.**
 
@@ -14,7 +18,7 @@ Three layers ship together:
 |---|---|---|
 | `wuding_smc/` | The decoding framework: NQPD (ψ≡1), twisted PRMC hooks (ψ≠1, Phase 2b), verifier, metrics, distortion probe, gates | **157 tests green** |
 | `checkpoints/toy_cot.pt` | 0.81M-parameter character-level GPT trained on synthetic arithmetic CoT, so the whole pipeline runs on CPU today | Trained: loss 3.68 → 0.12 |
-| `training/train_hf_qlora.py` + `HFBackend` | QLoRA entry point for a real 1B backbone, plus the adapter the decoder drives it through | **Adapter verified** on a tiny Qwen2 (12 tests); **training script not run** — no GPU here |
+| `training/train_hf_qlora.py` + `HFBackend` | QLoRA / LoRA / full entry point for a real 1B backbone, plus the adapter the decoder drives it through | **Executed on CPU**: 1.03M Qwen2, 1,600 steps, 23/24 held-out; the 4-bit 1B path still needs your GPU |
 
 > **Read this before you train:** the specification defines how to *decode* a model, not a model. So you get the
 > decoder, a real reference backbone small enough to verify on CPU, and a QLoRA path for the 1B model you will train.
@@ -24,6 +28,22 @@ Three layers ship together:
 ---
 
 ## Quick start
+
+One command, from a fresh clone, on any machine with Python >= 3.10:
+
+```bash
+git clone https://github.com/Maxx-EX/wuding-smc && cd wuding-smc
+./run.sh                 # deps -> 157 tests -> demo -> grid -> gates -> package (~2 min)
+./run.sh --quick         # just deps + tests + demo (~30 s)
+./run.sh --full          # also rebuild the 1M CPU training run and score it (~10 min)
+./run.sh --venv          # do it inside ./.venv
+```
+
+`run.sh` installs only what is missing, writes one log per step to `logs/`, prints a
+timed summary, and exits non-zero on the first failure with the failing log tail already
+on screen. `--no-install` refuses to touch pip and fails loudly instead.
+
+The same thing step by step:
 
 ```bash
 cd wuding-smc
@@ -41,7 +61,7 @@ make eval-tiny     # decode that checkpoint through SMC on a held-out set -> res
 ```
 
 `make train-tiny` exists so the training chain is not a promise: it builds a small BPE tokenizer over the
-synthetic corpus, fine-tunes a randomly-initialised Qwen2 (310k parameters) for 1200 steps on 2 vCPU, merges the
+synthetic corpus, trains a randomly-initialised Qwen2 (1,028,608 parameters) for 1,600 steps on 2 vCPU, merges the
 weights and writes the same `prompt_format.json` a real run writes. `make eval-tiny` then loads that directory with
 `--backend hf` and runs the SMC decoder, the verifier and the metrics over it — the same code, one GPU step short.
 
@@ -281,6 +301,24 @@ path = extract_bundle("dist/tiny_hf_cpu.wsmc")                     # -> temp dir
 ---
 
 ## Reference
+
+## License
+
+MIT — see [LICENSE](LICENSE). The specification text in `SPEC.md` is included so the implementation can be read
+against it; the code is what this repository licenses.
+
+## Citing
+
+```bibtex
+@software{wuding_smc_2026,
+  title  = {Wuding-SMC: sequential Monte Carlo decoding for autoregressive LLMs},
+  author = {Wu Ding Studio / Null Sector},
+  year   = {2026},
+  url    = {https://github.com/Maxx-EX/wuding-smc}
+}
+```
+
+---
 
 Wu Ding Studio / Null Sector · implementation of `Wuding-SMC_Formal_Specification` v1.0-final.
 Test evidence: `docs/TEST_REPORT.md`. Spec deviations and justifications: `docs/COMPLIANCE.md`.

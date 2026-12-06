@@ -8,10 +8,13 @@ SEEDS ?= 3
 PARTICLES ?= 8
 LMAX ?= 64
 
-.PHONY: help install install-hf test demo phase1 gates check-data verify package clean train-toy train-hf eval-hf train-tiny eval-tiny export
+.PHONY: help oneclick install install-hf test demo phase1 gates check-data verify package clean train-toy train-hf eval-hf train-tiny eval-tiny export
 
 help:
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'
+
+oneclick:  ## everything from a fresh clone: deps -> tests -> demo -> grid -> gates -> package
+	./run.sh
 
 install:  ## core dependencies (CPU)
 	$(PY) -m pip install -r requirements.txt
@@ -45,14 +48,15 @@ train-tiny:  ## CPU smoke of the full training path: tokenizer -> fine-tune -> m
 	$(PY) training/train_hf_qlora.py --model checkpoints/tiny_tok --from-scratch qwen2 \
 		--tiny-hidden 128 --tiny-layers 4 --data data/cot_train.jsonl --out checkpoints/tiny_hf_cpu \
 		--steps 1600 --batch-size 24 --grad-accum 1 --lr 3e-3 --max-len 192 --mode full \
-		--limit-rows 1200 --probe-every 200
+		--limit-rows 1200 --probe-every 200 --seed 11 --verify-save
 
 export:  ## safetensors + gguf + .wsmc bundle from a trained checkpoint
 	$(PY) scripts/export_model.py --model checkpoints/tiny_hf_cpu --out dist --format all
 
 eval-tiny:  ## decode the CPU-trained checkpoint through SMC (no GPU, no download)
 	$(PY) scripts/run_phase1.py --backend hf --model-id checkpoints/tiny_hf_cpu \
-		--dataset jsonl --data-path data/cot_eval.jsonl --limit 8 --seeds 1 --max-new-tokens 48 \
+		--dataset jsonl --data-path data/cot_eval.jsonl --limit 24 --items 24 --seeds 1 \
+		--max-new-tokens 48 \
 		--out results/phase1_hf.md --json results/phase1_hf.json
 
 train-toy:  ## retrain the reference backbone (~140 s on 2 vCPU)
