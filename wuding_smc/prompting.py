@@ -59,6 +59,35 @@ class PromptFormat:
             extra=dict(self.extra),
         )
 
+    def with_tokenizer_probe(self, tokenizer: Any, text: str = "Step 1: 19 - 9 = 10") -> "PromptFormat":
+        """Record how this tokenizer encodes a fixed string.
+
+        Why: `AutoTokenizer.from_pretrained(dir)` picks its wrapper class from the model config as
+        well as the tokenizer files, so the *same* `tokenizer.json` can tokenize differently in two
+        directories (a qwen2 config selects `Qwen2Tokenizer` with its own splitting regex; without
+        it the generic backend is used). That changes every training id. Recording the ids at
+        training time and re-checking them at load time is the only reliable guard.
+        """
+        ids = tokenizer(text, add_special_tokens=False)["input_ids"]
+        extra = dict(self.extra) | {"tokenizer_probe": {"text": text, "ids": [int(i) for i in ids]}}
+        return PromptFormat(self.mode, self.system, self.template_name, self.chat_template_sha,
+                            self.eos_token, extra)
+
+    def check_tokenizer(self, tokenizer: Any) -> None:
+        """Raise if this tokenizer does not reproduce the ids recorded at training time."""
+        probe = self.extra.get("tokenizer_probe")
+        if not probe:
+            return
+        got = [int(i) for i in tokenizer(probe["text"], add_special_tokens=False)["input_ids"]]
+        want = [int(i) for i in probe["ids"]]
+        if got != want:
+            raise ValueError(
+                "tokenizer mismatch: this tokenizer encodes "
+                f"{probe['text']!r} as {got}, but training recorded {want}. The wrapper class "
+                f"({type(tokenizer).__name__}) or the tokenizer files differ from training; the "
+                "model would be evaluated on tokens it never saw."
+            )
+
     # -- encoding ----------------------------------------------------------------------
     def encode(self, tokenizer: Any, question: str, system: str | None = None) -> list[int]:
         """Token ids for the prompt, ending where the model should start the completion."""

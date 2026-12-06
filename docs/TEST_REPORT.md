@@ -10,10 +10,10 @@ randomly-initialised tiny Qwen2 — no weights downloaded).
 
 ```
 $ python3 -m pytest tests -q
-151 passed in 18.9s
+157 passed in 20.4s
 ```
 
-JUnit cross-check: `tests=151, failures=0, errors=0, skipped=0`.
+JUnit cross-check: `tests=157, failures=0, errors=0, skipped=0`.
 
 | file | tests | what it locks down |
 |---|---:|---|
@@ -29,10 +29,11 @@ JUnit cross-check: `tests=151, failures=0, errors=0, skipped=0`.
 | `test_toy_model.py` | 8 | incremental step ≡ full recompute, reorder duplication, truncate, KV byte scaling, save/load, loss drop over 13 steps |
 | `test_distortion.py` | 9 | identity KL ≈ 0, twist KL > 0, β monotonicity, gate verdicts, ψ=1 column rule |
 | `test_end_to_end.py` | 6 | trained checkpoint answers `8 - 3`, harness over 4 methods, verifier scores attached, Gate 1 structure, SMC costs > 2× greedy, fixture determinism |
-| `test_hf_backend.py` | 12 | **real `transformers` cache**: prefill/step equivalence, particle duplication and permutation, truncate, KV bytes vs analytic formula, O(1) clone, unsupported-cache error, full `SMCDecoder` run |
-| `test_prompting.py` | 10 | chat/raw encoding, `BatchEncoding` normalisation, fingerprint stability and sensitivity, save/load, edited-file detection |
+| `test_hf_backend.py` | 13 | **real `transformers` cache**: prefill/step equivalence, particle duplication and permutation, truncate, KV bytes vs analytic formula, O(1) clone, unsupported-cache error, full `SMCDecoder` run, greedy **step ≡ `generate(attention_mask=…)`** |
+| `test_prompting.py` | 11 | chat/raw encoding, `BatchEncoding` normalisation, fingerprint stability and sensitivity, save/load, edited-file detection |
+| `test_bundle.py` | 4 | `.wsmc` round-trip preserves weights and prompt fingerprint, corrupted member rejected by hash, missing prompt contract refused at export, unlisted member rejected |
 
-Without `transformers` installed, `test_hf_backend.py` skips and the suite reports **139 passed, 12 skipped** — the
+Without `transformers` installed, `test_hf_backend.py` skips and the suite reports **140 passed, 13 skipped** — the
 framework itself has no HF dependency.
 
 ---

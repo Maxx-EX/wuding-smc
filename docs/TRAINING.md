@@ -89,7 +89,29 @@ What those two commands prove, precisely:
 - `scripts/run_phase1.py --backend hf` loads that directory, drives `HFBackend` with the real `DynamicCache`, and
   produces a full report with the bootstrap footer and §12.5 gate section.
 
-{{TRACK_A_HALF_NUMBERS}}
+Track A½ actually executed (`checkpoints/tiny_hf_cpu`, CPU only, no GPU):
+
+| | |
+|---|---|
+| parameters | 1,028,608 (Qwen2, hidden 128, 4 layers, 4 heads / 2 KV heads, vocab 339) |
+| corpus | 1,200 rows from `data/cot_train.jsonl`, prompt tokens masked, max_len 192 |
+| schedule | 1,600 optimizer steps, batch 24, no grad-accum, lr 3e-3 cosine (80 warmup, horizon 1,600), seed 11 |
+| wall clock | ~6 min on 2 vCPU |
+| train loss | 5.85889 (step 0) → 0.01459 (step 1,599) |
+| fixed probe (100 rows, post-update) | 5.87 → **0.0064** |
+| reload check (`--verify-save`) | probe 0.0064 → reloaded 0.0064 |
+| tokenizer check | `Qwen2Tokenizer reproduces training ids` |
+| held-out greedy, 24 rows never trained on | **23 / 24 = 95.8 %** |
+
+The held-out number is the one to read carefully. It is **not** arithmetic ability: the eval set is the same
+`(a op b)` template with different operands, drawn from a disjoint seed, and the model has learned the template
+plus the addition/subtraction tables it saw. What it does prove is that the whole chain — tokenizer, prompt
+format, training loop, save, reload, `HFBackend` incremental decode, scoring — is consistent end to end, because
+a link broken anywhere in that chain shows up as text that is not even the right shape. Every earlier failure
+in this section did exactly that.
+
+Numbers from the same script on a real backbone will differ in every row; the rows themselves are the checklist.
+
 
 Why the probe batch matters: during the first attempt at this run, the *training* loss fell to 0.003 while the saved
 model could not answer a single training example (reloaded loss 8.3). Batch loss was hiding a model that had learned
@@ -158,17 +180,33 @@ are byte-for-byte the same code path that the CPU tests exercise.
 | throughput | ~1.2 s/step at batch 4 on a 4090-class card (estimate, not measured here) |
 | loss mask | completion only (prompt tokens set to -100) |
 
-### Three things that will bite you
+### Five things that will bite you
 
 1. `bitsandbytes` without a CUDA build fails at `prepare_model_for_kbit_training`, not at import.
 2. Qwen2.5 has no pad token; the script sets `pad_token = eos_token`. Without it, batch > 1 raises.
 3. Do not pack sequences. `\boxed{}` targets must stay per-example or the model learns to answer the previous
    question — the failure looks like "it always answers the first part of the batch".
+4. **The tokenizer wrapper class, not just the tokenizer file.** `AutoTokenizer.from_pretrained(dir)` resolves its
+   class from `config.json`'s `model_type` as well as from `tokenizer.json`. A `model_type: qwen2` directory selects
+   `Qwen2Tokenizer`, which has its own splitting regex; the same `tokenizer.json` in a directory *without* a config
+   loads as the generic backend and produces different ids for the same text. This was found here: a checkpoint's
+   tokenizer encoded `"Step 1: 19 - 9 = 10"` as 14 ids where training had produced 8, and the reloaded model scored
+   a loss of 9.3 on its own training rows. The script now records a tokenizer probe inside `prompt_format.json` and
+   re-checks it after saving and at load time (`PromptFormat.check_tokenizer`), so this class of drift fails loudly.
+5. **`model.generate()` without `attention_mask` silently changes the answer.** On `transformers` 5.26 a one-row
+   `generate(input_ids)` call passed no mask, and `Qwen2ForCausalLM` then produced a different continuation than the
+   same weights did through prefill-plus-incremental-step: `"4 - 2"` answered `5` instead of `2`, and one run scored
+   8 % where the framework scored 96 % on the same checkpoint. Passing `attention_mask=torch.ones_like(input_ids)`
+   restores the correct output. Nothing in this framework calls `generate()` — `HFBackend` and every baseline drive
+   `prefill`/`step` — but your own evaluation scripts probably do. `tests/test_hf_backend.py` pins the equivalence
+   between the two paths so the adapter cannot drift into the broken one.
 
 ### Honest status of this script and its adapter
 
-The **training script** has never been run: this build host has no GPU and no `bitsandbytes`. It compiles, and every
-format it writes is checked by `scripts/check_training_data.py`, but treat it as a reviewed starting point.
+The **training loop is executed** on CPU (Track A½): the data path, prompt contract, masked loss, scheduler,
+probe evaluation, merge-and-save and tokenizer round-trip check all run, and `--verify-save` reloads the written
+checkpoint and compares its loss with the trained one. What is *not* executed is 4-bit quantization and a 1B-scale
+run — no GPU, no `bitsandbytes` on this host.
 
 The **adapter it feeds** (`HFBackend`) *is* verified — 12 tests drive a real `transformers` `DynamicCache` through
 prefill, particle duplication, permutation, truncation, KV accounting and a full `SMCDecoder` loop on a tiny randomly

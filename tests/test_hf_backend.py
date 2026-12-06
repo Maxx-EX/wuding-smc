@@ -194,3 +194,31 @@ def test_smc_decoder_runs_on_a_real_transformers_model(backend, registry):
     probs = torch.softmax(out.log_weights.float(), dim=-1)
     assert abs(float(probs.sum()) - 1.0) < 1e-5
     assert all(isinstance(t, str) for t in out.particle_texts(backend.decode))
+
+def test_incremental_decode_matches_generate_with_an_attention_mask(backend, tiny_model):
+    """`transformers.generate()` is a second implementation of the same decoding; keep them equal.
+
+    This test exists because they are *not* always equal. On transformers 5.26, `generate(input_ids)`
+    without an `attention_mask` produced a different continuation than prefill-plus-step on the same
+    weights (a real checkpoint answered `4 - 2` as `5`), and an evaluation run built on it reported 8 %
+    where the framework reported 96 %. With the mask passed, the two paths agree; the assertion below
+    fails the day that stops being true, before an evaluation number goes out.
+    """
+    ids = [5, 9, 17, 23, 11]
+    steps = 6
+
+    # path 1: what the framework does
+    logits = backend.prefill(torch.tensor([ids]))
+    picked: list[int] = []
+    for _ in range(steps):
+        tok = int(torch.argmax(logits.logits.flatten()))
+        picked.append(tok)
+        logits = backend.step(torch.tensor([tok]))
+
+    # path 2: `generate`, with the mask it needs
+    x = torch.tensor([ids])
+    with torch.inference_mode():
+        out = tiny_model.generate(x, attention_mask=torch.ones_like(x),
+                                  max_new_tokens=steps, do_sample=False,
+                                  pad_token_id=StubTokenizer.eos_token_id)
+    assert picked == out[0][len(ids):].tolist()

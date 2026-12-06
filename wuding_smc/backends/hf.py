@@ -98,6 +98,15 @@ class HFBackend:
         if self.tokenizer is not None and self.tokenizer.pad_token_id is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
 
+        # A prompt format recorded at training time also records how that tokenizer encoded a
+        # fixed string. Re-checking it here is what stops a checkpoint from being decoded with a
+        # tokenizer whose wrapper class (and therefore splitting) changed between training and use.
+        if self.prompt_format is not None and self.tokenizer is not None:
+            try:
+                self.prompt_format.check_tokenizer(self.tokenizer)
+            except ValueError as exc:
+                raise RuntimeError(str(exc)) from exc
+
         cfg = self.model.config
         self.vocab_size = int(cfg.vocab_size)
         self.hidden_size = int(cfg.hidden_size)
@@ -109,6 +118,25 @@ class HFBackend:
         self.pad_token_id = getattr(self.tokenizer, "pad_token_id", None)
         self._cache: Any = None
         self._len = 0
+
+    @classmethod
+    def from_bundle(cls, path: str, **kwargs: Any) -> "HFBackend":
+        """Load a `.wsmc` bundle: verify, extract to a temp dir, read the recorded prompt format.
+
+        The prompt format is taken from the bundle rather than from the caller, so a bundle cannot
+        be evaluated under a prompt it was not trained with — the failure mode the format exists
+        to prevent.
+        """
+        import atexit
+        import shutil
+
+        from ..bundle import extract_bundle
+        from ..prompting import PromptFormat
+
+        directory = extract_bundle(path)
+        atexit.register(shutil.rmtree, directory, True)
+        kwargs.setdefault("prompt_format", PromptFormat.load(directory, strict=True))
+        return cls(str(directory), **kwargs)
 
     # -- construction -----------------------------------------------------------------
     def _load(self, model_id: str, dtype: str, load_in_4bit: bool, attn_implementation: str | None):

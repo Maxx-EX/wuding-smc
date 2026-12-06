@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 SPECIALS = ["<|im_start|>", "<|im_end|>", "<|endoftext|>"]
@@ -66,6 +67,11 @@ def main() -> int:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     fast.save_pretrained(out)
+    # `AutoTokenizer` resolves the wrapper class from a config.json `model_type` as well as from
+    # the tokenizer files. Writing the same model_type here means the tokenizer resolves to the
+    # same class in this directory and in the checkpoint directory — otherwise Qwen2Tokenizer's
+    # own splitting regex would produce different ids in one of the two places.
+    (out / "config.json").write_text(json.dumps({"model_type": "qwen2"}, indent=2), encoding="utf-8")
     print(f"tokenizer with vocab {len(fast)} saved to {out}")
     print("chat template:", CHAT_TEMPLATE.replace("\n", "\\n"))
 
@@ -75,6 +81,22 @@ def main() -> int:
         add_generation_prompt=True, tokenize=True, return_dict=False,
     )
     print(f"probe prompt -> {len(probe)} tokens:", fast.decode(probe)[:120].replace("\n", " | "))
+
+    # What matters is not how the freshly-built object tokenizes, but what the *directory*
+    # resolves to — that is the class training and evaluation will both load.
+    from transformers import AutoTokenizer
+
+    first = AutoTokenizer.from_pretrained(str(out))
+    second = AutoTokenizer.from_pretrained(str(out))
+    probe_text = "Step 1: 19 - 9 = 10"
+    a = first(probe_text, add_special_tokens=False)["input_ids"]
+    b = second(probe_text, add_special_tokens=False)["input_ids"]
+    if a != b:
+        print(f"ERROR: two loads of {out} disagree: {a} != {b}", file=sys.stderr)
+        return 1
+    print(f"directory resolves to {type(first).__name__}; deterministic ids {a}")
+    print("note: a qwen2 config.json selects Qwen2Tokenizer, which splits differently from the "
+          "generic backend — training and evaluation now agree on that class")
     return 0
 
 

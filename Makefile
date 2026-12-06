@@ -8,7 +8,7 @@ SEEDS ?= 3
 PARTICLES ?= 8
 LMAX ?= 64
 
-.PHONY: help install install-hf test demo phase1 gates check-data verify package clean train-toy train-hf eval-hf train-tiny eval-tiny
+.PHONY: help install install-hf test demo phase1 gates check-data verify package clean train-toy train-hf eval-hf train-tiny eval-tiny export
 
 help:
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'
@@ -43,8 +43,12 @@ package:  ## zip + manifest + wheel, then verified in a clean-room extract
 train-tiny:  ## CPU smoke of the full training path: tokenizer -> fine-tune -> merge -> save
 	$(PY) scripts/make_tiny_hf_fixture.py --out checkpoints/tiny_tok
 	$(PY) training/train_hf_qlora.py --model checkpoints/tiny_tok --from-scratch qwen2 \
-		--data data/cot_train.jsonl --out checkpoints/tiny_hf_cpu \
-		--steps 1200 --batch-size 16 --lr 3e-3 --max-len 192 --mode full --limit-rows 1200
+		--tiny-hidden 128 --tiny-layers 4 --data data/cot_train.jsonl --out checkpoints/tiny_hf_cpu \
+		--steps 1600 --batch-size 24 --grad-accum 1 --lr 3e-3 --max-len 192 --mode full \
+		--limit-rows 1200 --probe-every 200
+
+export:  ## safetensors + gguf + .wsmc bundle from a trained checkpoint
+	$(PY) scripts/export_model.py --model checkpoints/tiny_hf_cpu --out dist --format all
 
 eval-tiny:  ## decode the CPU-trained checkpoint through SMC (no GPU, no download)
 	$(PY) scripts/run_phase1.py --backend hf --model-id checkpoints/tiny_hf_cpu \

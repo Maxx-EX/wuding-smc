@@ -234,7 +234,7 @@ def main() -> int:
         "l_max": report.l_max,
         "n_particles": report.n_particles,
         "temperature": report.temperature,
-        "dataset": "synthetic_cot fixture (+,-)",
+        "dataset": dataset_label,
         "accuracy": {k: list(v) for k, v in report.accuracy_by_method().items()},
         "vote_accuracy": {k: list(v) for k, v in report.vote_accuracy_by_method().items()},
         "forward_tokens": report.forward_tokens_by_method(),

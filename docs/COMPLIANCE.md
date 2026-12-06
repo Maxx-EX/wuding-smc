@@ -239,3 +239,26 @@ release therefore asserts "this zip is complete", not "this directory works".
 | Phase 2b results | not entered | Gate 2 is NO-GO at this scale (see `results/gates.md`) |
 | Learned trajectory evaluator (Phase 3) | not implemented | out of scope for a decoding framework delivery |
 | CUDA kernels | not implemented | no §10.2 trigger |
+
+## 19. Two evaluation traps found on the last pass
+
+**`generate()` is a second decoder, and on `transformers` 5.26 it needs a mask.** A one-row
+`model.generate(input_ids)` call without `attention_mask` returned a different continuation than
+`HFBackend.prefill` + `step` on identical weights: `Qwen2ForCausalLM` answered `4 - 2` as `5` instead of `2`, and an
+eval sweep built on it reported 8 % where the framework reported 95.8 % on the same checkpoint. Passing
+`attention_mask=torch.ones_like(input_ids)` makes the two agree. The framework never calls `generate()`; the
+equivalence is now pinned by `tests/test_hf_backend.py::test_incremental_decode_matches_generate_with_an_attention_mask`
+so the adapter cannot silently drift into the unmasked path, and the trap is documented in `docs/TRAINING.md`.
+
+**The report's dataset label had two sources.** `run_phase1.py` wrote `dataset_label` into the table footer but
+hard-coded `"synthetic_cot fixture (+,-)"` into the JSON, so `results/phase1_hf.json` claimed a fixture while the
+markdown claimed `data/cot_eval.jsonl`. Both now come from `_load_items()`; a report whose provenance disagrees
+with itself is worse than no report, because the number looks auditable.
+
+## 20. Exports are the model owner's step, not this repository's
+
+`scripts/export_model.py` converts a trained checkpoint to `.safetensors`, `.gguf` and `.wsmc`, and each path is
+read back and verified after writing. It is a tool, not a deliverable: **producing an exported artifact is part of
+your training run**, so this repo ships the converter and the format documentation rather than a converted model.
+The one format this project owns is `.wsmc`, and the only thing it adds over the others is the prompt contract
+(mode, system message, chat-template hash, tokenizer probe ids) travelling with the weights.

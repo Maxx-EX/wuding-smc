@@ -290,7 +290,7 @@ def run_benchmark(
                     vote_prediction=vote_pred, vote_correct=vote_ok,
                 ))
 
-    notes = [f"dataset: {dataset_label}", f"items: {len(items)}", f"seeds: {seeds}"]
+    notes = [f"{dataset_label}", f"items: {len(items)}", f"seeds: {seeds}"]
     return BenchmarkReport(rows=rows, diagnostics=diagnostics, methods=list(methods),
                            seeds=seeds, n_items=len(items), l_max=l_max,
                            n_particles=n_particles, temperature=temperature,

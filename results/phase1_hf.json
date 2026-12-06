@@ -1,0 +1,2444 @@
+{
+  "generated_at": "2026-12-06T11:59:52",
+  "elapsed_s": 40.2,
+  "hashes": {
+    "verifier": "86f71f068311",
+    "mmlu_stem": "2054ac313dc1",
+    "distortion_probe": "35bfbaae63d7",
+    "decoding": "a3c78ca505ec",
+    "seeds": "c51da9b47186"
+  },
+  "header": "configs: decoding@a3c78ca505ec verifier@86f71f068311 mmlu_stem@2054ac313dc1 distortion_probe@35bfbaae63d7 seeds@c51da9b47186\nseeds: N=1  temperature=1.0  L_max=48  N_particles=8",
+  "n_items": 24,
+  "seeds": [
+    0
+  ],
+  "l_max": 48,
+  "n_particles": 8,
+  "temperature": 1.0,
+  "dataset": "local jsonl data/cot_eval.jsonl (n=24, limit=24)",
+  "accuracy": {
+    "smc": [
+      1.0,
+      0.0
+    ],
+    "sc": [
+      0.9166666666666666,
+      0.0
+    ],
+    "greedy": [
+      0.9583333333333334,
+      0.0
+    ],
+    "beam": [
+      0.9583333333333334,
+      0.0
+    ],
+    "n1": [
+      0.6666666666666666,
+      0.0
+    ]
+  },
+  "vote_accuracy": {
+    "smc": [
+      0.9583333333333334,
+      0.0
+    ],
+    "sc": [
+      0.9166666666666666,
+      0.0
+    ],
+    "greedy": [
+      0.9583333333333334,
+      0.0
+    ],
+    "beam": [
+      0.9583333333333334,
+      0.0
+    ],
+    "n1": [
+      0.6666666666666666,
+      0.0
+    ]
+  },
+  "forward_tokens": {
+    "smc": {
+      "mean": 1125.4166666666667,
+      "median": 1120.0,
+      "p05": 1104.0,
+      "p95": 1144.0
+    },
+    "sc": {
+      "mean": 1125.3333333333333,
+      "median": 1120.0,
+      "p05": 1104.0,
+      "p95": 1144.0
+    },
+    "greedy": {
+      "mean": 140.66666666666666,
+      "median": 140.0,
+      "p05": 138.0,
+      "p95": 143.0
+    },
+    "beam": {
+      "mean": 1180.0,
+      "median": 1144.0,
+      "p05": 1104.0,
+      "p95": 1264.0
+    },
+    "n1": {
+      "mean": 140.66666666666666,
+      "median": 140.0,
+      "p05": 138.0,
+      "p95": 143.0
+    }
+  },
+  "compute_match": {
+    "smc_vs_sc": {
+      "matched": true,
+      "relative_gap": 7.404664938924983e-05,
+      "tol": 0.1,
+      "mean_a": 1125.4166666666667,
+      "mean_b": 1125.3333333333333
+    },
+    "smc_vs_greedy": {
+      "matched": false,
+      "relative_gap": 0.8750092558311737,
+      "tol": 0.1,
+      "mean_a": 1125.4166666666667,
+      "mean_b": 140.66666666666666
+    }
+  },
+  "vote_sanity_check": {
+    "within_combined_ci": true,
+    "delta": 0.04166666666666674,
+    "verdict": "expected (particle correlation)",
+    "suspects": []
+  },
+  "bootstrap": {
+    "smc": {
+      "mean": 0.9583333333333334,
+      "lo": 0.875,
+      "hi": 1.0,
+      "n": 24,
+      "n_boot": 2000,
+      "alpha": 0.05
+    },
+    "sc": {
+      "mean": 0.9166666666666666,
+      "lo": 0.7916666666666666,
+      "hi": 1.0,
+      "n": 24,
+      "n_boot": 2000,
+      "alpha": 0.05
+    },
+    "greedy": {
+      "mean": 0.9583333333333334,
+      "lo": 0.875,
+      "hi": 1.0,
+      "n": 24,
+      "n_boot": 2000,
+      "alpha": 0.05
+    },
+    "beam": {
+      "mean": 0.9583333333333334,
+      "lo": 0.875,
+      "hi": 1.0,
+      "n": 24,
+      "n_boot": 2000,
+      "alpha": 0.05
+    },
+    "n1": {
+      "mean": 0.6666666666666666,
+      "lo": 0.4583333333333333,
+      "hi": 0.8333333333333334,
+      "n": 24,
+      "n_boot": 2000,
+      "alpha": 0.05
+    }
+  },
+  "gate1": [
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 29,
+      "ess_min": 8.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 8.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 29,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 30,
+      "ess_min": 8.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 8.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 30,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 29,
+      "ess_min": 8.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 8.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 29,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 33,
+      "ess_min": 6.216169357299805,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 6.22",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 33,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 33,
+      "ess_min": 4.897344589233398,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 4.90",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 33,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 32,
+      "ess_min": 6.083093166351318,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 6.08",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 32,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 29,
+      "ess_min": 8.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 8.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 29,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 30,
+      "ess_min": 7.000060081481934,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 7.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 29,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 33,
+      "ess_min": 8.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 8.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 33,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 33,
+      "ess_min": 7.111739635467529,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 7.11",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 33,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 30,
+      "ess_min": 8.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 8.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 30,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 30,
+      "ess_min": 7.0003509521484375,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 7.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 29,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 29,
+      "ess_min": 8.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 8.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 29,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 33,
+      "ess_min": 8.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 8.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 33,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 29,
+      "ess_min": 7.205265522003174,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 7.21",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 29,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 33,
+      "ess_min": 7.150324821472168,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 7.15",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 33,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 30,
+      "ess_min": 6.1368727684021,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 6.14",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 30,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 33,
+      "ess_min": 4.586354732513428,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 4.59",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 33,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 33,
+      "ess_min": 8.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 8.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 33,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 29,
+      "ess_min": 8.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 8.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 29,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 33,
+      "ess_min": 8.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 8.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 33,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 33,
+      "ess_min": 7.112873077392578,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 7.11",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 33,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 33,
+      "ess_min": 7.819108963012695,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 7.82",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 33,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 29,
+      "ess_min": 8.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (4.0); min ESS = 8.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 29,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "item_id": "syn-00000",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "2",
+      "gold": "2",
+      "correct": true,
+      "forward_tokens": 1104,
+      "text": "Step 1: 4 - 2 = 2\nStep 2: the answer is 2\n\\boxed{2}",
+      "diagnostics": {},
+      "vote_prediction": "2",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00000",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "2",
+      "gold": "2",
+      "correct": true,
+      "forward_tokens": 1104,
+      "text": "Step 1: 4 - 2 = 2\nStep 2: the answer is 2\n\\boxed{2}",
+      "diagnostics": {},
+      "vote_prediction": "2",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00000",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "2",
+      "gold": "2",
+      "correct": true,
+      "forward_tokens": 138,
+      "text": "Step 1: 4 - 2 = 2\nStep 2: the answer is 2\n\\boxed{2}",
+      "diagnostics": {},
+      "vote_prediction": "2",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00000",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "2",
+      "gold": "2",
+      "correct": true,
+      "forward_tokens": 1256,
+      "text": "Step 1: 4 - 2 = 2\nStep 2: the answer is 2\n\\boxed{2}",
+      "diagnostics": {},
+      "vote_prediction": "2",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00000",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "2",
+      "gold": "2",
+      "correct": true,
+      "forward_tokens": 138,
+      "text": "Step 1: 4 - 2 = 2\nStep 2: the answer is 2\n\\boxed{2}",
+      "diagnostics": {},
+      "vote_prediction": "2",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00001",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "7",
+      "gold": "7",
+      "correct": true,
+      "forward_tokens": 1120,
+      "text": "Step 1: 15 - 8 = 7\nStep 2: the answer is 7\n\\boxed{7}",
+      "diagnostics": {},
+      "vote_prediction": "7",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00001",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "7",
+      "gold": "7",
+      "correct": true,
+      "forward_tokens": 1120,
+      "text": "Step 1: 15 - 8 = 8\nStep 2: the answer is 8\n\\boxed{8}",
+      "diagnostics": {},
+      "vote_prediction": "7",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00001",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "7",
+      "gold": "7",
+      "correct": true,
+      "forward_tokens": 140,
+      "text": "Step 1: 15 - 8 = 7\nStep 2: the answer is 7\n\\boxed{7}",
+      "diagnostics": {},
+      "vote_prediction": "7",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00001",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "7",
+      "gold": "7",
+      "correct": true,
+      "forward_tokens": 1264,
+      "text": "Step 1: 15 - 8 = 7\nStep 2: the answer is 7\n\\boxed{7}",
+      "diagnostics": {},
+      "vote_prediction": "7",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00001",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "8",
+      "gold": "7",
+      "correct": false,
+      "forward_tokens": 140,
+      "text": "Step 1: 15 - 8 = 8\nStep 2: the answer is 8\n\\boxed{8}",
+      "diagnostics": {},
+      "vote_prediction": "8",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00002",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "1",
+      "gold": "1",
+      "correct": true,
+      "forward_tokens": 1104,
+      "text": "Step 1: 6 - 5 = 1\nStep 2: the answer is 1\n\\boxed{1}",
+      "diagnostics": {},
+      "vote_prediction": "1",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00002",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "1",
+      "gold": "1",
+      "correct": true,
+      "forward_tokens": 1104,
+      "text": "Step 1: 6 - 5 = 1\nStep 2: the answer is 1\n\\boxed{1}",
+      "diagnostics": {},
+      "vote_prediction": "1",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00002",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "1",
+      "gold": "1",
+      "correct": true,
+      "forward_tokens": 138,
+      "text": "Step 1: 6 - 5 = 1\nStep 2: the answer is 1\n\\boxed{1}",
+      "diagnostics": {},
+      "vote_prediction": "1",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00002",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "1",
+      "gold": "1",
+      "correct": true,
+      "forward_tokens": 1256,
+      "text": "Step 1: 6 - 5 = 1\nStep 2: the answer is 1\n\\boxed{1}",
+      "diagnostics": {},
+      "vote_prediction": "1",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00002",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "1",
+      "gold": "1",
+      "correct": true,
+      "forward_tokens": 138,
+      "text": "Step 1: 6 - 5 = 1\nStep 2: the answer is 1\n\\boxed{1}",
+      "diagnostics": {},
+      "vote_prediction": "1",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00003",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "14",
+      "gold": "14",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 16 - 2 = 14\nStep 2: the answer is 14\n\\boxed{14}",
+      "diagnostics": {},
+      "vote_prediction": "14",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00003",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "14",
+      "gold": "14",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 16 - 2 = 15\nStep 2: the answer is 15\n\\boxed{15}",
+      "diagnostics": {},
+      "vote_prediction": "14",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00003",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "14",
+      "gold": "14",
+      "correct": true,
+      "forward_tokens": 143,
+      "text": "Step 1: 16 - 2 = 14\nStep 2: the answer is 14\n\\boxed{14}",
+      "diagnostics": {},
+      "vote_prediction": "14",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00003",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "14",
+      "gold": "14",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 16 - 2 = 14\nStep 2: the answer is 14\n\\boxed{14}",
+      "diagnostics": {},
+      "vote_prediction": "14",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00003",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "15",
+      "gold": "14",
+      "correct": false,
+      "forward_tokens": 143,
+      "text": "Step 1: 16 - 2 = 15\nStep 2: the answer is 15\n\\boxed{15}",
+      "diagnostics": {},
+      "vote_prediction": "15",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00004",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "18",
+      "gold": "18",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 16 + 2 = 18\nStep 2: the answer is 18\n\\boxed{18}",
+      "diagnostics": {},
+      "vote_prediction": "18",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00004",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "18",
+      "correct": false,
+      "forward_tokens": 1144,
+      "text": "Step 1: 16 + 2 = 17\nStep 2: the answer is 17\n\\boxed{17}",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00004",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "18",
+      "gold": "18",
+      "correct": true,
+      "forward_tokens": 143,
+      "text": "Step 1: 16 + 2 = 18\nStep 2: the answer is 18\n\\boxed{18}",
+      "diagnostics": {},
+      "vote_prediction": "18",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00004",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "18",
+      "gold": "18",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 16 + 2 = 18\nStep 2: the answer is 18\n\\boxed{18}",
+      "diagnostics": {},
+      "vote_prediction": "18",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00004",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "18",
+      "correct": false,
+      "forward_tokens": 143,
+      "text": "Step 1: 16 + 2 = 17\nStep 2: the answer is 17\n\\boxed{17}",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00005",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "13",
+      "gold": "13",
+      "correct": true,
+      "forward_tokens": 1128,
+      "text": "Step 1: 4 + 9 = 13\nStep 2: the answer is 13\n\\boxed{13}",
+      "diagnostics": {},
+      "vote_prediction": "13",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00005",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "13",
+      "gold": "13",
+      "correct": true,
+      "forward_tokens": 1128,
+      "text": "Step 1: 4 + 9 = 12\nStep 2: the answer is 12\n\\boxed{12}",
+      "diagnostics": {},
+      "vote_prediction": "13",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00005",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "13",
+      "gold": "13",
+      "correct": true,
+      "forward_tokens": 141,
+      "text": "Step 1: 4 + 9 = 13\nStep 2: the answer is 13\n\\boxed{13}",
+      "diagnostics": {},
+      "vote_prediction": "13",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00005",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "13",
+      "gold": "13",
+      "correct": true,
+      "forward_tokens": 1128,
+      "text": "Step 1: 4 + 9 = 13\nStep 2: the answer is 13\n\\boxed{13}",
+      "diagnostics": {},
+      "vote_prediction": "13",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00005",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "12",
+      "gold": "13",
+      "correct": false,
+      "forward_tokens": 141,
+      "text": "Step 1: 4 + 9 = 12\nStep 2: the answer is 12\n\\boxed{12}",
+      "diagnostics": {},
+      "vote_prediction": "12",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00006",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "6",
+      "gold": "6",
+      "correct": true,
+      "forward_tokens": 1104,
+      "text": "Step 1: 8 - 2 = 6\nStep 2: the answer is 6\n\\boxed{6}",
+      "diagnostics": {},
+      "vote_prediction": "6",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00006",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "6",
+      "gold": "6",
+      "correct": true,
+      "forward_tokens": 1104,
+      "text": "Step 1: 8 - 2 = 6\nStep 2: the answer is 6\n\\boxed{6}",
+      "diagnostics": {},
+      "vote_prediction": "6",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00006",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "6",
+      "gold": "6",
+      "correct": true,
+      "forward_tokens": 138,
+      "text": "Step 1: 8 - 2 = 6\nStep 2: the answer is 6\n\\boxed{6}",
+      "diagnostics": {},
+      "vote_prediction": "6",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00006",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "6",
+      "gold": "6",
+      "correct": true,
+      "forward_tokens": 1256,
+      "text": "Step 1: 8 - 2 = 6\nStep 2: the answer is 6\n\\boxed{6}",
+      "diagnostics": {},
+      "vote_prediction": "6",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00006",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "6",
+      "gold": "6",
+      "correct": true,
+      "forward_tokens": 138,
+      "text": "Step 1: 8 - 2 = 6\nStep 2: the answer is 6\n\\boxed{6}",
+      "diagnostics": {},
+      "vote_prediction": "6",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00007",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "2",
+      "gold": "2",
+      "correct": true,
+      "forward_tokens": 1105,
+      "text": "Step 1: 5 - 3 = 2\nStep 2: the answer is 2\n\\boxed{2}",
+      "diagnostics": {},
+      "vote_prediction": "2",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00007",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "2",
+      "gold": "2",
+      "correct": true,
+      "forward_tokens": 1104,
+      "text": "Step 1: 5 - 3 = 2\nStep 2: the answer is 2\n\\boxed{2}",
+      "diagnostics": {},
+      "vote_prediction": "2",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00007",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "2",
+      "gold": "2",
+      "correct": true,
+      "forward_tokens": 138,
+      "text": "Step 1: 5 - 3 = 2\nStep 2: the answer is 2\n\\boxed{2}",
+      "diagnostics": {},
+      "vote_prediction": "2",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00007",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "2",
+      "gold": "2",
+      "correct": true,
+      "forward_tokens": 1256,
+      "text": "Step 1: 5 - 3 = 2\nStep 2: the answer is 2\n\\boxed{2}",
+      "diagnostics": {},
+      "vote_prediction": "2",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00007",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "2",
+      "gold": "2",
+      "correct": true,
+      "forward_tokens": 138,
+      "text": "Step 1: 5 - 3 = 2\nStep 2: the answer is 2\n\\boxed{2}",
+      "diagnostics": {},
+      "vote_prediction": "2",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00008",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "17",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 13 + 4 = 17\nStep 2: the answer is 17\n\\boxed{17}",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00008",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "17",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 13 + 4 = 17\nStep 2: the answer is 17\n\\boxed{17}",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00008",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "17",
+      "correct": true,
+      "forward_tokens": 143,
+      "text": "Step 1: 13 + 4 = 17\nStep 2: the answer is 17\n\\boxed{17}",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00008",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "17",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 13 + 4 = 17\nStep 2: the answer is 17\n\\boxed{17}",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00008",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "17",
+      "correct": true,
+      "forward_tokens": 143,
+      "text": "Step 1: 13 + 4 = 17\nStep 2: the answer is 17\n\\boxed{17}",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00009",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "20",
+      "gold": "20",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 13 + 7 = 20\nStep 2: the answer is 20\n\\boxed{20}",
+      "diagnostics": {},
+      "vote_prediction": "20",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00009",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "20",
+      "gold": "20",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 13 + 7 = 20\nStep 2: the answer is 20\n\\boxed{20}",
+      "diagnostics": {},
+      "vote_prediction": "20",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00009",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "20",
+      "gold": "20",
+      "correct": true,
+      "forward_tokens": 143,
+      "text": "Step 1: 13 + 7 = 20\nStep 2: the answer is 20\n\\boxed{20}",
+      "diagnostics": {},
+      "vote_prediction": "20",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00009",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "20",
+      "gold": "20",
+      "correct": true,
+      "forward_tokens": 1264,
+      "text": "Step 1: 13 + 7 = 20\nStep 2: the answer is 20\n\\boxed{20}",
+      "diagnostics": {},
+      "vote_prediction": "20",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00009",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "20",
+      "gold": "20",
+      "correct": true,
+      "forward_tokens": 143,
+      "text": "Step 1: 13 + 7 = 20\nStep 2: the answer is 20\n\\boxed{20}",
+      "diagnostics": {},
+      "vote_prediction": "20",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00010",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "9",
+      "gold": "9",
+      "correct": true,
+      "forward_tokens": 1120,
+      "text": "Step 1: 12 - 3 = 9\nStep 2: the answer is 9\n\\boxed{9}",
+      "diagnostics": {},
+      "vote_prediction": "9",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00010",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "9",
+      "gold": "9",
+      "correct": true,
+      "forward_tokens": 1120,
+      "text": "Step 1: 12 - 3 = 9\nStep 2: the answer is 9\n\\boxed{9}",
+      "diagnostics": {},
+      "vote_prediction": "9",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00010",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "9",
+      "gold": "9",
+      "correct": true,
+      "forward_tokens": 140,
+      "text": "Step 1: 12 - 3 = 9\nStep 2: the answer is 9\n\\boxed{9}",
+      "diagnostics": {},
+      "vote_prediction": "9",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00010",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "9",
+      "gold": "9",
+      "correct": true,
+      "forward_tokens": 1264,
+      "text": "Step 1: 12 - 3 = 9\nStep 2: the answer is 9\n\\boxed{9}",
+      "diagnostics": {},
+      "vote_prediction": "9",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00010",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "9",
+      "gold": "9",
+      "correct": true,
+      "forward_tokens": 140,
+      "text": "Step 1: 12 - 3 = 9\nStep 2: the answer is 9\n\\boxed{9}",
+      "diagnostics": {},
+      "vote_prediction": "9",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00011",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "2",
+      "gold": "2",
+      "correct": true,
+      "forward_tokens": 1105,
+      "text": "Step 1: 9 - 7 = 2\nStep 2: the answer is 2\n\\boxed{2}",
+      "diagnostics": {},
+      "vote_prediction": "2",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00011",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "2",
+      "gold": "2",
+      "correct": true,
+      "forward_tokens": 1104,
+      "text": "Step 1: 9 - 7 = 2\nStep 2: the answer is 2\n\\boxed{2}",
+      "diagnostics": {},
+      "vote_prediction": "2",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00011",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "2",
+      "gold": "2",
+      "correct": true,
+      "forward_tokens": 138,
+      "text": "Step 1: 9 - 7 = 2\nStep 2: the answer is 2\n\\boxed{2}",
+      "diagnostics": {},
+      "vote_prediction": "2",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00011",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "2",
+      "gold": "2",
+      "correct": true,
+      "forward_tokens": 1104,
+      "text": "Step 1: 9 - 7 = 2\nStep 2: the answer is 2\n\\boxed{2}",
+      "diagnostics": {},
+      "vote_prediction": "2",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00011",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "2",
+      "gold": "2",
+      "correct": true,
+      "forward_tokens": 138,
+      "text": "Step 1: 9 - 7 = 2\nStep 2: the answer is 2\n\\boxed{2}",
+      "diagnostics": {},
+      "vote_prediction": "2",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00012",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "3",
+      "gold": "3",
+      "correct": true,
+      "forward_tokens": 1104,
+      "text": "Step 1: 7 - 4 = 3\nStep 2: the answer is 3\n\\boxed{3}",
+      "diagnostics": {},
+      "vote_prediction": "3",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00012",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "3",
+      "gold": "3",
+      "correct": true,
+      "forward_tokens": 1104,
+      "text": "Step 1: 7 - 4 = 3\nStep 2: the answer is 3\n\\boxed{3}",
+      "diagnostics": {},
+      "vote_prediction": "3",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00012",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "3",
+      "gold": "3",
+      "correct": true,
+      "forward_tokens": 138,
+      "text": "Step 1: 7 - 4 = 3\nStep 2: the answer is 3\n\\boxed{3}",
+      "diagnostics": {},
+      "vote_prediction": "3",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00012",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "3",
+      "gold": "3",
+      "correct": true,
+      "forward_tokens": 1104,
+      "text": "Step 1: 7 - 4 = 3\nStep 2: the answer is 3\n\\boxed{3}",
+      "diagnostics": {},
+      "vote_prediction": "3",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00012",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "3",
+      "gold": "3",
+      "correct": true,
+      "forward_tokens": 138,
+      "text": "Step 1: 7 - 4 = 3\nStep 2: the answer is 3\n\\boxed{3}",
+      "diagnostics": {},
+      "vote_prediction": "3",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00013",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "26",
+      "gold": "26",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 19 + 7 = 26\nStep 2: the answer is 26\n\\boxed{26}",
+      "diagnostics": {},
+      "vote_prediction": "26",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00013",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "26",
+      "gold": "26",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 19 + 7 = 27\nStep 2: the answer is 27\n\\boxed{27}",
+      "diagnostics": {},
+      "vote_prediction": "26",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00013",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "26",
+      "gold": "26",
+      "correct": true,
+      "forward_tokens": 143,
+      "text": "Step 1: 19 + 7 = 26\nStep 2: the answer is 26\n\\boxed{26}",
+      "diagnostics": {},
+      "vote_prediction": "26",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00013",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "26",
+      "gold": "26",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 19 + 7 = 26\nStep 2: the answer is 26\n\\boxed{26}",
+      "diagnostics": {},
+      "vote_prediction": "26",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00013",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "27",
+      "gold": "26",
+      "correct": false,
+      "forward_tokens": 143,
+      "text": "Step 1: 19 + 7 = 27\nStep 2: the answer is 27\n\\boxed{27}",
+      "diagnostics": {},
+      "vote_prediction": "27",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00014",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "8",
+      "gold": "8",
+      "correct": true,
+      "forward_tokens": 1104,
+      "text": "Step 1: 5 + 3 = 8\nStep 2: the answer is 8\n\\boxed{8}",
+      "diagnostics": {},
+      "vote_prediction": "8",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00014",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "8",
+      "gold": "8",
+      "correct": true,
+      "forward_tokens": 1104,
+      "text": "Step 1: 5 + 3 = 8\nStep 2: the answer is 8\n\\boxed{8}",
+      "diagnostics": {},
+      "vote_prediction": "8",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00014",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "8",
+      "gold": "8",
+      "correct": true,
+      "forward_tokens": 138,
+      "text": "Step 1: 5 + 3 = 8\nStep 2: the answer is 8\n\\boxed{8}",
+      "diagnostics": {},
+      "vote_prediction": "8",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00014",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "8",
+      "gold": "8",
+      "correct": true,
+      "forward_tokens": 1104,
+      "text": "Step 1: 5 + 3 = 8\nStep 2: the answer is 8\n\\boxed{8}",
+      "diagnostics": {},
+      "vote_prediction": "8",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00014",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "8",
+      "gold": "8",
+      "correct": true,
+      "forward_tokens": 138,
+      "text": "Step 1: 5 + 3 = 8\nStep 2: the answer is 8\n\\boxed{8}",
+      "diagnostics": {},
+      "vote_prediction": "8",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00015",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "17",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 15 + 2 = 17\nStep 2: the answer is 17\n\\boxed{17}",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00015",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "17",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 15 + 2 = 17\nStep 2: the answer is 17\n\\boxed{17}",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00015",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "17",
+      "correct": true,
+      "forward_tokens": 143,
+      "text": "Step 1: 15 + 2 = 17\nStep 2: the answer is 17\n\\boxed{17}",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00015",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "17",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 15 + 2 = 17\nStep 2: the answer is 17\n\\boxed{17}",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00015",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "17",
+      "correct": true,
+      "forward_tokens": 143,
+      "text": "Step 1: 15 + 2 = 17\nStep 2: the answer is 17\n\\boxed{17}",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00016",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "3",
+      "gold": "3",
+      "correct": true,
+      "forward_tokens": 1120,
+      "text": "Step 1: 10 - 7 = 3\nStep 2: the answer is 3\n\\boxed{3}",
+      "diagnostics": {},
+      "vote_prediction": "3",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00016",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "3",
+      "gold": "3",
+      "correct": true,
+      "forward_tokens": 1120,
+      "text": "Step 1: 10 - 7 = 2\nStep 2: the answer is 2\n\\boxed{2}",
+      "diagnostics": {},
+      "vote_prediction": "3",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00016",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "3",
+      "gold": "3",
+      "correct": true,
+      "forward_tokens": 140,
+      "text": "Step 1: 10 - 7 = 3\nStep 2: the answer is 3\n\\boxed{3}",
+      "diagnostics": {},
+      "vote_prediction": "3",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00016",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "3",
+      "gold": "3",
+      "correct": true,
+      "forward_tokens": 1264,
+      "text": "Step 1: 10 - 7 = 3\nStep 2: the answer is 3\n\\boxed{3}",
+      "diagnostics": {},
+      "vote_prediction": "3",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00016",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "2",
+      "gold": "3",
+      "correct": false,
+      "forward_tokens": 140,
+      "text": "Step 1: 10 - 7 = 2\nStep 2: the answer is 2\n\\boxed{2}",
+      "diagnostics": {},
+      "vote_prediction": "2",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00017",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "19",
+      "gold": "19",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 13 + 6 = 19\nStep 2: the answer is 19\n\\boxed{19}",
+      "diagnostics": {},
+      "vote_prediction": "19",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00017",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "19",
+      "gold": "19",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 13 + 6 = 20\nStep 2: the answer is 20\n\\boxed{20}",
+      "diagnostics": {},
+      "vote_prediction": "19",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00017",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "19",
+      "gold": "19",
+      "correct": true,
+      "forward_tokens": 143,
+      "text": "Step 1: 13 + 6 = 19\nStep 2: the answer is 19\n\\boxed{19}",
+      "diagnostics": {},
+      "vote_prediction": "19",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00017",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "19",
+      "gold": "19",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 13 + 6 = 19\nStep 2: the answer is 19\n\\boxed{19}",
+      "diagnostics": {},
+      "vote_prediction": "19",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00017",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "20",
+      "gold": "19",
+      "correct": false,
+      "forward_tokens": 143,
+      "text": "Step 1: 13 + 6 = 20\nStep 2: the answer is 20\n\\boxed{20}",
+      "diagnostics": {},
+      "vote_prediction": "20",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00018",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "11",
+      "gold": "11",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 16 - 5 = 11\nStep 2: the answer is 11\n\\boxed{11}",
+      "diagnostics": {},
+      "vote_prediction": "11",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00018",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "11",
+      "gold": "11",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 16 - 5 = 11\nStep 2: the answer is 11\n\\boxed{11}",
+      "diagnostics": {},
+      "vote_prediction": "11",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00018",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "11",
+      "gold": "11",
+      "correct": true,
+      "forward_tokens": 143,
+      "text": "Step 1: 16 - 5 = 11\nStep 2: the answer is 11\n\\boxed{11}",
+      "diagnostics": {},
+      "vote_prediction": "11",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00018",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "11",
+      "gold": "11",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 16 - 5 = 11\nStep 2: the answer is 11\n\\boxed{11}",
+      "diagnostics": {},
+      "vote_prediction": "11",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00018",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "11",
+      "gold": "11",
+      "correct": true,
+      "forward_tokens": 143,
+      "text": "Step 1: 16 - 5 = 11\nStep 2: the answer is 11\n\\boxed{11}",
+      "diagnostics": {},
+      "vote_prediction": "11",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00019",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "3",
+      "gold": "3",
+      "correct": true,
+      "forward_tokens": 1104,
+      "text": "Step 1: 6 - 3 = 3\nStep 2: the answer is 3\n\\boxed{3}",
+      "diagnostics": {},
+      "vote_prediction": "3",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00019",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "3",
+      "gold": "3",
+      "correct": true,
+      "forward_tokens": 1104,
+      "text": "Step 1: 6 - 3 = 3\nStep 2: the answer is 3\n\\boxed{3}",
+      "diagnostics": {},
+      "vote_prediction": "3",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00019",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "3",
+      "gold": "3",
+      "correct": true,
+      "forward_tokens": 138,
+      "text": "Step 1: 6 - 3 = 3\nStep 2: the answer is 3\n\\boxed{3}",
+      "diagnostics": {},
+      "vote_prediction": "3",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00019",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "3",
+      "gold": "3",
+      "correct": true,
+      "forward_tokens": 1104,
+      "text": "Step 1: 6 - 3 = 3\nStep 2: the answer is 3\n\\boxed{3}",
+      "diagnostics": {},
+      "vote_prediction": "3",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00019",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "3",
+      "gold": "3",
+      "correct": true,
+      "forward_tokens": 138,
+      "text": "Step 1: 6 - 3 = 3\nStep 2: the answer is 3\n\\boxed{3}",
+      "diagnostics": {},
+      "vote_prediction": "3",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00020",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "22",
+      "gold": "22",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 17 + 5 = 22\nStep 2: the answer is 22\n\\boxed{22}",
+      "diagnostics": {},
+      "vote_prediction": "22",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00020",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "22",
+      "gold": "22",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 17 + 5 = 22\nStep 2: the answer is 22\n\\boxed{22}",
+      "diagnostics": {},
+      "vote_prediction": "22",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00020",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "22",
+      "gold": "22",
+      "correct": true,
+      "forward_tokens": 143,
+      "text": "Step 1: 17 + 5 = 22\nStep 2: the answer is 22\n\\boxed{22}",
+      "diagnostics": {},
+      "vote_prediction": "22",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00020",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "22",
+      "gold": "22",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 17 + 5 = 22\nStep 2: the answer is 22\n\\boxed{22}",
+      "diagnostics": {},
+      "vote_prediction": "22",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00020",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "22",
+      "gold": "22",
+      "correct": true,
+      "forward_tokens": 143,
+      "text": "Step 1: 17 + 5 = 22\nStep 2: the answer is 22\n\\boxed{22}",
+      "diagnostics": {},
+      "vote_prediction": "22",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00021",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "15",
+      "gold": "15",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 19 - 4 = 15\nStep 2: the answer is 15\n\\boxed{15}",
+      "diagnostics": {},
+      "vote_prediction": "15",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00021",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "15",
+      "gold": "15",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 19 - 4 = 15\nStep 2: the answer is 15\n\\boxed{15}",
+      "diagnostics": {},
+      "vote_prediction": "15",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00021",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "15",
+      "gold": "15",
+      "correct": true,
+      "forward_tokens": 143,
+      "text": "Step 1: 19 - 4 = 15\nStep 2: the answer is 15\n\\boxed{15}",
+      "diagnostics": {},
+      "vote_prediction": "15",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00021",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "15",
+      "gold": "15",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 19 - 4 = 15\nStep 2: the answer is 15\n\\boxed{15}",
+      "diagnostics": {},
+      "vote_prediction": "15",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00021",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "15",
+      "gold": "15",
+      "correct": true,
+      "forward_tokens": 143,
+      "text": "Step 1: 19 - 4 = 15\nStep 2: the answer is 15\n\\boxed{15}",
+      "diagnostics": {},
+      "vote_prediction": "15",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00022",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "18",
+      "gold": "18",
+      "correct": true,
+      "forward_tokens": 1144,
+      "text": "Step 1: 14 + 4 = 18\nStep 2: the answer is 18\n\\boxed{18}",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00022",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "18",
+      "correct": false,
+      "forward_tokens": 1144,
+      "text": "Step 1: 14 + 4 = 17\nStep 2: the answer is 17\n\\boxed{17}",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00022",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "18",
+      "correct": false,
+      "forward_tokens": 143,
+      "text": "Step 1: 14 + 4 = 17\nStep 2: the answer is 17\n\\boxed{17}",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00022",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "18",
+      "correct": false,
+      "forward_tokens": 1144,
+      "text": "Step 1: 14 + 4 = 17\nStep 2: the answer is 17\n\\boxed{17}",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00022",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "18",
+      "correct": false,
+      "forward_tokens": 143,
+      "text": "Step 1: 14 + 4 = 17\nStep 2: the answer is 17\n\\boxed{17}",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00023",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "1",
+      "gold": "1",
+      "correct": true,
+      "forward_tokens": 1104,
+      "text": "Step 1: 3 - 2 = 1\nStep 2: the answer is 1\n\\boxed{1}",
+      "diagnostics": {},
+      "vote_prediction": "1",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00023",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "1",
+      "gold": "1",
+      "correct": true,
+      "forward_tokens": 1104,
+      "text": "Step 1: 3 - 2 = 1\nStep 2: the answer is 1\n\\boxed{1}",
+      "diagnostics": {},
+      "vote_prediction": "1",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00023",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "1",
+      "gold": "1",
+      "correct": true,
+      "forward_tokens": 138,
+      "text": "Step 1: 3 - 2 = 1\nStep 2: the answer is 1\n\\boxed{1}",
+      "diagnostics": {},
+      "vote_prediction": "1",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00023",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "1",
+      "gold": "1",
+      "correct": true,
+      "forward_tokens": 1256,
+      "text": "Step 1: 3 - 2 = 1\nStep 2: the answer is 1\n\\boxed{1}",
+      "diagnostics": {},
+      "vote_prediction": "1",
+      "vote_correct": true
+    },
+    {
+      "item_id": "syn-00023",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "1",
+      "gold": "1",
+      "correct": true,
+      "forward_tokens": 138,
+      "text": "Step 1: 3 - 2 = 1\nStep 2: the answer is 1\n\\boxed{1}",
+      "diagnostics": {},
+      "vote_prediction": "1",
+      "vote_correct": true
+    }
+  ]
+}

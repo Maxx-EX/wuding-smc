@@ -12,7 +12,7 @@ Three layers ship together:
 
 | Layer | What it is | Status |
 |---|---|---|
-| `wuding_smc/` | The decoding framework: NQPD (ψ≡1), twisted PRMC hooks (ψ≠1, Phase 2b), verifier, metrics, distortion probe, gates | **151 tests green** |
+| `wuding_smc/` | The decoding framework: NQPD (ψ≡1), twisted PRMC hooks (ψ≠1, Phase 2b), verifier, metrics, distortion probe, gates | **157 tests green** |
 | `checkpoints/toy_cot.pt` | 0.81M-parameter character-level GPT trained on synthetic arithmetic CoT, so the whole pipeline runs on CPU today | Trained: loss 3.68 → 0.12 |
 | `training/train_hf_qlora.py` + `HFBackend` | QLoRA entry point for a real 1B backbone, plus the adapter the decoder drives it through | **Adapter verified** on a tiny Qwen2 (12 tests); **training script not run** — no GPU here |
 
@@ -28,7 +28,7 @@ Three layers ship together:
 ```bash
 cd wuding-smc
 python3 -m pip install -r requirements.txt      # torch (CPU), numpy, pyyaml, sympy
-make test          # 151 passed (HF adapter tests skip if transformers is absent)
+make test          # 157 passed (HF adapter tests skip if transformers is absent)
 make demo          # one prompt through SMC, printing per-particle weights and diagnostics
 make phase1        # baseline grid -> results/phase1_report.md
 make gates         # §12.5 gates -> results/gates.md
@@ -135,7 +135,7 @@ wuding-smc/
 │   ├── run_phase1.py           # baseline grid; --dataset fixture|gsm8k|math500|humaneval|jsonl
 │   ├── run_gates.py            # §12.5 gate evaluation
 │   └── run_all.sh              # test → demo → phase1 → gates
-├── tests/                      # 151 tests, 14 files
+├── tests/                      # 157 tests, 15 files
 ├── checkpoints/                # toy_cot.pt + tokenizer + meta
 ├── results/                    # generated: phase1_report.md, phase1.json, gates.md
 └── docs/                       # COMPLIANCE / TRAINING / TEST_REPORT
@@ -222,7 +222,53 @@ What that says, without spinning it:
 - **Gate 1 fails at production temperature** and passes at `T=2.5` — explained in `results/gates.md`; it is a
   property of an 0.81M model whose particles barely diverge, not of the implementation.
 
+### The trained CPU backbone, scored end to end
+
+`checkpoints/tiny_hf_cpu` is a 1,028,608-parameter Qwen2 trained here (1,600 steps, ~6 min on 2 vCPU),
+evaluated on 24 held-out rows it never saw; `results/phase1_hf.md`:
+
+| method | pass@1 selected | pass@1 vote | fwd tokens |
+|---|---|---|---|
+| smc | 100.00 | 95.83 | 1125 |
+| sc | 91.67 | 91.67 | 1125 |
+| greedy | 95.83 | 95.83 | 141 |
+| beam | 95.83 | 95.83 | 1180 |
+| n1 | 66.67 | 66.67 | 141 |
+
+Read it as a **chain test, not a capability result**: the task is one template with unseen operands, so 96 %
+means tokenizer, prompt contract, training loop, save, reload and incremental decode all agree — a broken link
+anywhere produces text of the wrong shape, which is exactly what the earlier failures looked like. Gate 1 still
+fails (particles of a 1M model do not diverge), and SMC-vote still does not beat SC.
+
+Two traps this run exposed are written down in `docs/TRAINING.md` §"Five things that will bite you": the
+tokenizer *class* drift, and `transformers.generate()` without an `attention_mask` returning a different answer
+than prefill-plus-step on identical weights (8 % vs 96 % on the same checkpoint).
+
 ---
+
+## Model formats
+
+```bash
+python3 scripts/export_model.py --model checkpoints/tiny_hf_cpu --out dist --format all
+```
+
+| format | file | what it is | verified how |
+|---|---|---|---|
+| HF directory | `checkpoints/<name>/` | `config.json` + safetensors + tokenizer + `prompt_format.json` | this is what training writes and what `--backend hf` loads |
+| safetensors | `<name>.safetensors` | one merged weight file; a QLoRA adapter is merged in first | reloaded and compared tensor-by-tensor |
+| gguf | `<name>.gguf` | llama.cpp container, Qwen2 tensor names, BPE tokens + merges + chat template, F32 | re-opened, metadata and a probe tensor compared |
+| **`.wsmc`** | `<name>.wsmc` | this project's bundle: weights + config + tokenizer + prompt fingerprint in one hash-verified file | manifest re-hashed member by member |
+
+`.wsmc` is the format that carries the one thing the others lose: the **prompt contract**. A plain
+`.safetensors` file knows nothing about how text was turned into tokens, which is exactly the gap that lets a
+checkpoint train on chat-formatted prompts and get evaluated on raw ones. A bundle either verifies and describes
+itself, or refuses to load.
+
+```python
+from wuding_smc.bundle import verify_bundle, extract_bundle
+print(verify_bundle("dist/tiny_hf_cpu.wsmc").prompt_fingerprint)   # hash-checked, no weights written
+path = extract_bundle("dist/tiny_hf_cpu.wsmc")                     # -> temp dir for HFBackend
+```
 
 ## Non-goals
 

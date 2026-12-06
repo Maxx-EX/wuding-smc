@@ -115,3 +115,39 @@ def test_assert_compatible_rejects_a_different_format():
     trained.assert_compatible(trained)
     with pytest.raises(ValueError, match="prompt format mismatch"):
         trained.assert_compatible(evaluated)
+
+class _FakeTokenizer:
+    """Minimal stand-in: `check_tokenizer` only needs `__call__` to return ids."""
+
+    def __init__(self, ids):
+        self._ids = ids
+
+    def __call__(self, text, add_special_tokens=False):
+        return {"input_ids": list(self._ids)}
+
+
+def test_tokenizer_probe_catches_a_wrapper_class_change():
+    # Same text, different ids: exactly what happens when AutoTokenizer resolves to a different
+    # class (or a tokenizer file changed) between training and evaluation.
+    recorded = _FakeTokenizer([266, 259, 28, 310])
+    other = _FakeTokenizer([266, 223, 19, 28, 223, 19, 27, 268])
+
+    fmt = PromptFormat(mode="chat").with_tokenizer_probe(recorded)
+    fmt.check_tokenizer(recorded)                       # same ids -> passes silently
+    with pytest.raises(ValueError, match="tokenizer mismatch"):
+        fmt.check_tokenizer(other)
+
+    # The probe must survive persistence, otherwise the guard only works inside one process.
+    import json
+    import tempfile
+    from pathlib import Path
+
+    from wuding_smc.prompting import PromptFormat as PF
+
+    with tempfile.TemporaryDirectory() as d:
+        fmt.save(d)
+        reloaded = PF.load(Path(d), strict=True)
+        reloaded.check_tokenizer(recorded)
+        with pytest.raises(ValueError):
+            reloaded.check_tokenizer(other)
+        assert json.loads((Path(d) / "prompt_format.json").read_text())["fingerprint"] == fmt.fingerprint()

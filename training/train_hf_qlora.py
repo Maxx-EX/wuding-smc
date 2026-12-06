@@ -173,6 +173,8 @@ def main() -> int:
                     help="chat = tokenizer chat template (saved as prompt_format.json); raw = plain encode")
     ap.add_argument("--system", default=None,
                     help="system message for chat mode; omit to use wuding_smc.prompting.DEFAULT_SYSTEM")
+    ap.add_argument("--verify-save", action="store_true",
+                    help="reload the written checkpoint and compare its probe loss with the trained one")
     ap.add_argument("--no-merge", action="store_true",
                     help="keep the adapter separate instead of merging it into the base")
     args = ap.parse_args()
@@ -204,9 +206,11 @@ def main() -> int:
 
     from wuding_smc.prompting import PromptFormat
 
-    fmt = PromptFormat(mode=args.prompt_mode,
-                       system=args.system if args.system is not None else PromptFormat().system,
-                       eos_token=tokenizer.eos_token).bind_tokenizer(tokenizer)
+    fmt = (PromptFormat(mode=args.prompt_mode,
+                        system=args.system if args.system is not None else PromptFormat().system,
+                        eos_token=tokenizer.eos_token)
+           .bind_tokenizer(tokenizer)
+           .with_tokenizer_probe(tokenizer))
     print("prompt format:", fmt.describe())
 
     model = build_model(args, tokenizer, torch, mode)
@@ -343,6 +347,40 @@ def main() -> int:
     save_model.save_pretrained(out_dir)
     tokenizer.save_pretrained(out_dir)
     fmt.save(out_dir)
+
+    # The tokenizer written to disk is re-loaded through AutoTokenizer exactly as evaluation will
+    # do it. If the wrapper class or files resolve differently, the ids change and the model is
+    # silently evaluated out of distribution — this check makes that a loud failure instead.
+    from transformers import AutoTokenizer as _AutoTokenizer
+
+    reloaded_tok = _AutoTokenizer.from_pretrained(str(out_dir))
+    try:
+        fmt.check_tokenizer(reloaded_tok)
+    except ValueError as exc:
+        print(f"tokenizer check FAILED: {exc}", file=sys.stderr)
+        print("hint: keep a config.json beside the tokenizer when training from scratch, so both "
+              "sides resolve the same tokenizer class", file=sys.stderr)
+        return 3
+    print(f"tokenizer check: {type(reloaded_tok).__name__} reproduces training ids")
+
+    if args.verify_save:
+        # Reload what was just written and re-measure. Anything that only exists in the training
+        # process (a live optimizer, a tied-weight view, a non-default config field) shows up here
+        # as a loss that moved between save and load.
+        from transformers import AutoModelForCausalLM
+
+        reloaded = AutoModelForCausalLM.from_pretrained(str(out_dir), dtype=torch.float32)
+        reloaded.eval()
+        width = max(len(ex["input_ids"]) for ex in probe)
+        ids = torch.tensor([ex["input_ids"] + [tokenizer.pad_token_id] * (width - len(ex["input_ids"])) for ex in probe])
+        lab = torch.tensor([ex["labels"] + [-100] * (width - len(ex["labels"])) for ex in probe])
+        with torch.no_grad():
+            reloaded_loss = float(reloaded(input_ids=ids, labels=lab).loss.item())
+        print(f"verify_save: probe {final_probe:.4f} -> reloaded {reloaded_loss:.4f}")
+        if reloaded_loss > final_probe * 1.5 + 1e-3:
+            print("verify_save: FAILED — the saved checkpoint does not reproduce the trained model",
+                  file=sys.stderr)
+            return 1
 
     report = {
         "mode": mode,
