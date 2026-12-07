@@ -1,0 +1,14 @@
+# 7B in 4-bit on 24 GB. Gradient checkpointing is mandatory at batch 2 / seq 512.
+model: Qwen/Qwen2.5-7B-Instruct
+mode: qlora
+steps: 600
+batch-size: 2
+grad-accum: 16
+lr: 0.00015
+max-len: 512
+lora-r: 32
+lora-alpha: 64
+grad-checkpointing: true
+save-every: 100
+probe-rows: 4
+probe-every: 50

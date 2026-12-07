@@ -27,6 +27,20 @@ Three layers ship together:
 
 ---
 
+## Training a real backbone? One command
+
+```bash
+./train.sh --list      # small (1.5B) / medium (7B on 24 GB) / large (14B) / cpu
+./train.sh medium      # preflight -> train -> self-check -> evaluate -> export
+./train.sh medium --resume    # after a quota kills the session
+
+python3 scripts/fetch_model.py Qwen/Qwen2.5-7B-Instruct --out models/qwen7b   # modelscope -> hf-mirror
+```
+
+Presets are plain YAML in `configs/presets/`; any flag you add overrides them. On
+`CUDA out of memory` the script halves the batch and doubles accumulation and retries once,
+so the effective batch never changes.
+
 ## Quick start
 
 One command, from a fresh clone, on any machine with Python >= 3.10:

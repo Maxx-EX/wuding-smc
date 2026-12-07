@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-06T12:59:09",
-  "elapsed_s": 1.8,
+  "generated_at": "2026-12-07T22:31:31",
+  "elapsed_s": 205.7,
   "hashes": {
     "verifier": "86f71f068311",
     "mmlu_stem": "2054ac313dc1",
@@ -8,151 +8,151 @@
     "decoding": "a3c78ca505ec",
     "seeds": "c51da9b47186"
   },
-  "header": "configs: decoding@a3c78ca505ec verifier@86f71f068311 mmlu_stem@2054ac313dc1 distortion_probe@35bfbaae63d7 seeds@c51da9b47186\nseeds: N=1  temperature=1.0  L_max=64  N_particles=8",
-  "n_items": 2,
+  "header": "configs: decoding@a3c78ca505ec verifier@86f71f068311 mmlu_stem@2054ac313dc1 distortion_probe@35bfbaae63d7 seeds@c51da9b47186\nseeds: N=1  temperature=1.0  L_max=512  N_particles=8",
+  "n_items": 20,
   "seeds": [
     0
   ],
-  "l_max": 64,
+  "l_max": 512,
   "n_particles": 8,
   "temperature": 1.0,
-  "dataset": "synthetic_cot fixture (n=2, ops=+,-) — NOT a benchmark dataset",
+  "dataset": "local jsonl data/cot_eval.jsonl (n=20, limit=20)",
   "accuracy": {
     "smc": [
-      1.0,
+      0.05,
       0.0
     ],
     "sc": [
-      1.0,
+      0.0,
       0.0
     ],
     "greedy": [
-      0.5,
+      0.0,
       0.0
     ],
     "beam": [
-      0.5,
+      0.0,
       0.0
     ],
     "n1": [
-      1.0,
+      0.0,
       0.0
     ]
   },
   "vote_accuracy": {
     "smc": [
-      0.5,
+      0.05,
       0.0
     ],
     "sc": [
-      1.0,
+      0.0,
       0.0
     ],
     "greedy": [
-      0.5,
+      0.0,
       0.0
     ],
     "beam": [
-      0.5,
+      0.0,
       0.0
     ],
     "n1": [
-      1.0,
+      0.0,
       0.0
     ]
   },
   "forward_tokens": {
     "smc": {
-      "mean": 584.0,
-      "median": 584.0,
-      "p05": 584.0,
-      "p95": 584.0
+      "mean": 1555.4,
+      "median": 1559.0,
+      "p05": 1551.0,
+      "p95": 1559.0
     },
     "sc": {
-      "mean": 584.0,
-      "median": 584.0,
-      "p05": 584.0,
-      "p95": 584.0
+      "mean": 3219.4,
+      "median": 3223.0,
+      "p05": 3215.0,
+      "p95": 3223.0
     },
     "greedy": {
-      "mean": 73.0,
-      "median": 73.0,
-      "p05": 73.0,
-      "p95": 73.0
+      "mean": 621.55,
+      "median": 622.0,
+      "p05": 621.0,
+      "p95": 622.0
     },
     "beam": {
-      "mean": 628.0,
-      "median": 584.0,
-      "p05": 588.4,
-      "p95": 667.6
+      "mean": 4972.4,
+      "median": 4976.0,
+      "p05": 4968.0,
+      "p95": 4976.0
     },
     "n1": {
-      "mean": 73.0,
-      "median": 73.0,
-      "p05": 73.0,
-      "p95": 73.0
+      "mean": 621.55,
+      "median": 622.0,
+      "p05": 621.0,
+      "p95": 622.0
     }
   },
   "compute_match": {
     "smc_vs_sc": {
-      "matched": true,
-      "relative_gap": 0.0,
+      "matched": false,
+      "relative_gap": 0.5168664968627694,
       "tol": 0.1,
-      "mean_a": 584.0,
-      "mean_b": 584.0
+      "mean_a": 1555.4,
+      "mean_b": 3219.4
     },
     "smc_vs_greedy": {
       "matched": false,
-      "relative_gap": 0.875,
+      "relative_gap": 0.6003921820753505,
       "tol": 0.1,
-      "mean_a": 584.0,
-      "mean_b": 73.0
+      "mean_a": 1555.4,
+      "mean_b": 621.55
     }
   },
   "vote_sanity_check": {
     "within_combined_ci": true,
-    "delta": 0.5,
+    "delta": 0.05,
     "verdict": "expected (particle correlation)",
     "suspects": []
   },
   "bootstrap": {
     "smc": {
-      "mean": 0.5,
+      "mean": 0.05,
       "lo": 0.0,
-      "hi": 1.0,
-      "n": 2,
+      "hi": 0.15,
+      "n": 20,
       "n_boot": 2000,
       "alpha": 0.05
     },
     "sc": {
-      "mean": 1.0,
-      "lo": 1.0,
-      "hi": 1.0,
-      "n": 2,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 20,
       "n_boot": 2000,
       "alpha": 0.05
     },
     "greedy": {
-      "mean": 0.5,
+      "mean": 0.0,
       "lo": 0.0,
-      "hi": 1.0,
-      "n": 2,
+      "hi": 0.0,
+      "n": 20,
       "n_boot": 2000,
       "alpha": 0.05
     },
     "beam": {
-      "mean": 0.5,
+      "mean": 0.0,
       "lo": 0.0,
-      "hi": 1.0,
-      "n": 2,
+      "hi": 0.0,
+      "n": 20,
       "n_boot": 2000,
       "alpha": 0.05
     },
     "n1": {
-      "mean": 1.0,
-      "lo": 1.0,
-      "hi": 1.0,
-      "n": 2,
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n": 20,
       "n_boot": 2000,
       "alpha": 0.05
     }
@@ -160,24 +160,22 @@
   "gate1": [
     {
       "n_particles": 8,
-      "trigger_rate": 0.0,
-      "triggers": 0,
-      "steps": 53,
-      "ess_min": 8.0,
-      "dipped_below_half": false,
-      "recovered_above_half": false,
+      "trigger_rate": 0.00390625,
+      "triggers": 2,
+      "steps": 512,
+      "ess_min": 1.0642074346542358,
+      "dipped_below_half": true,
+      "recovered_above_half": true,
       "passed": false,
       "failures": [
-        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
-        "ESS never fell below N/2 (4.0); min ESS = 8.00",
-        "ESS never recovered above N/2 after dipping"
+        "trigger rate 0.004 outside [0.05, 0.50] — weights never differentiated"
       ]
     },
     {
       "n_particles": 1,
       "trigger_rate": 0.0,
       "triggers": 0,
-      "steps": 53,
+      "steps": 512,
       "ess_min": 1.0,
       "dipped_below_half": false,
       "recovered_above_half": false,
@@ -190,24 +188,526 @@
     },
     {
       "n_particles": 8,
-      "trigger_rate": 0.0,
-      "triggers": 0,
-      "steps": 53,
-      "ess_min": 7.936821460723877,
-      "dipped_below_half": false,
-      "recovered_above_half": false,
+      "trigger_rate": 0.00390625,
+      "triggers": 2,
+      "steps": 512,
+      "ess_min": 1.063663363456726,
+      "dipped_below_half": true,
+      "recovered_above_half": true,
       "passed": false,
       "failures": [
-        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
-        "ESS never fell below N/2 (4.0); min ESS = 7.94",
-        "ESS never recovered above N/2 after dipping"
+        "trigger rate 0.004 outside [0.05, 0.50] — weights never differentiated"
       ]
     },
     {
       "n_particles": 1,
       "trigger_rate": 0.0,
       "triggers": 0,
-      "steps": 53,
+      "steps": 512,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.00390625,
+      "triggers": 2,
+      "steps": 512,
+      "ess_min": 1.0639748573303223,
+      "dipped_below_half": true,
+      "recovered_above_half": true,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.004 outside [0.05, 0.50] — weights never differentiated"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 512,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.00390625,
+      "triggers": 2,
+      "steps": 512,
+      "ess_min": 1.063705325126648,
+      "dipped_below_half": true,
+      "recovered_above_half": true,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.004 outside [0.05, 0.50] — weights never differentiated"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 512,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.00390625,
+      "triggers": 2,
+      "steps": 512,
+      "ess_min": 1.0633565187454224,
+      "dipped_below_half": true,
+      "recovered_above_half": true,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.004 outside [0.05, 0.50] — weights never differentiated"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 512,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.00390625,
+      "triggers": 2,
+      "steps": 512,
+      "ess_min": 1.0635281801223755,
+      "dipped_below_half": true,
+      "recovered_above_half": true,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.004 outside [0.05, 0.50] — weights never differentiated"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 512,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.00390625,
+      "triggers": 2,
+      "steps": 512,
+      "ess_min": 1.0650477409362793,
+      "dipped_below_half": true,
+      "recovered_above_half": true,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.004 outside [0.05, 0.50] — weights never differentiated"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 512,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.00390625,
+      "triggers": 2,
+      "steps": 512,
+      "ess_min": 1.0638031959533691,
+      "dipped_below_half": true,
+      "recovered_above_half": true,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.004 outside [0.05, 0.50] — weights never differentiated"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 512,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.00390625,
+      "triggers": 2,
+      "steps": 512,
+      "ess_min": 1.1058464050292969,
+      "dipped_below_half": true,
+      "recovered_above_half": true,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.004 outside [0.05, 0.50] — weights never differentiated"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 512,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.00390625,
+      "triggers": 2,
+      "steps": 512,
+      "ess_min": 1.0627460479736328,
+      "dipped_below_half": true,
+      "recovered_above_half": true,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.004 outside [0.05, 0.50] — weights never differentiated"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 512,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.00390625,
+      "triggers": 2,
+      "steps": 512,
+      "ess_min": 1.0635292530059814,
+      "dipped_below_half": true,
+      "recovered_above_half": true,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.004 outside [0.05, 0.50] — weights never differentiated"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 512,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.00390625,
+      "triggers": 2,
+      "steps": 512,
+      "ess_min": 1.0641252994537354,
+      "dipped_below_half": true,
+      "recovered_above_half": true,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.004 outside [0.05, 0.50] — weights never differentiated"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 512,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.00390625,
+      "triggers": 2,
+      "steps": 512,
+      "ess_min": 1.063717007637024,
+      "dipped_below_half": true,
+      "recovered_above_half": true,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.004 outside [0.05, 0.50] — weights never differentiated"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 512,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.00390625,
+      "triggers": 2,
+      "steps": 512,
+      "ess_min": 1.0629832744598389,
+      "dipped_below_half": true,
+      "recovered_above_half": true,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.004 outside [0.05, 0.50] — weights never differentiated"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 512,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.00390625,
+      "triggers": 2,
+      "steps": 512,
+      "ess_min": 1.0634196996688843,
+      "dipped_below_half": true,
+      "recovered_above_half": true,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.004 outside [0.05, 0.50] — weights never differentiated"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 512,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.00390625,
+      "triggers": 2,
+      "steps": 512,
+      "ess_min": 1.0631437301635742,
+      "dipped_below_half": true,
+      "recovered_above_half": true,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.004 outside [0.05, 0.50] — weights never differentiated"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 512,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.00390625,
+      "triggers": 2,
+      "steps": 512,
+      "ess_min": 1.063403606414795,
+      "dipped_below_half": true,
+      "recovered_above_half": true,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.004 outside [0.05, 0.50] — weights never differentiated"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 512,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.00390625,
+      "triggers": 2,
+      "steps": 512,
+      "ess_min": 1.0628620386123657,
+      "dipped_below_half": true,
+      "recovered_above_half": true,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.004 outside [0.05, 0.50] — weights never differentiated"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 512,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.00390625,
+      "triggers": 2,
+      "steps": 512,
+      "ess_min": 1.0631910562515259,
+      "dipped_below_half": true,
+      "recovered_above_half": true,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.004 outside [0.05, 0.50] — weights never differentiated"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 512,
+      "ess_min": 1.0,
+      "dipped_below_half": false,
+      "recovered_above_half": false,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.000 outside [0.05, 0.50] — weights never differentiated",
+        "ESS never fell below N/2 (0.5); min ESS = 1.00",
+        "ESS never recovered above N/2 after dipping"
+      ]
+    },
+    {
+      "n_particles": 8,
+      "trigger_rate": 0.00390625,
+      "triggers": 2,
+      "steps": 512,
+      "ess_min": 1.0639816522598267,
+      "dipped_below_half": true,
+      "recovered_above_half": true,
+      "passed": false,
+      "failures": [
+        "trigger rate 0.004 outside [0.05, 0.50] — weights never differentiated"
+      ]
+    },
+    {
+      "n_particles": 1,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "steps": 512,
       "ess_min": 1.0,
       "dipped_below_half": false,
       "recovered_above_half": false,
@@ -224,131 +724,1301 @@
       "item_id": "syn-00000",
       "method": "smc",
       "seed": 0,
-      "prediction": "2",
+      "prediction": "17",
       "gold": "2",
-      "correct": true,
-      "forward_tokens": 584,
-      "text": " Step 1: 8 - 6 = 2\nStep 2: the answer is 2\n\\boxed{2}\u0003",
+      "correct": false,
+      "forward_tokens": 1551,
+      "text": "�M�� = +�10 6 28� answer� 14 27 an�� +� 17\u0013",
       "diagnostics": {},
-      "vote_prediction": "2",
-      "vote_correct": true
+      "vote_prediction": "17",
+      "vote_correct": false
     },
     {
       "item_id": "syn-00000",
       "method": "sc",
       "seed": 0,
-      "prediction": "2",
+      "prediction": "21",
       "gold": "2",
-      "correct": true,
-      "forward_tokens": 584,
-      "text": " Step 1: 8 - 6 = 2\nStep 2: the answer is 2\n\\boxed{2}\u0003",
+      "correct": false,
+      "forward_tokens": 3215,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
       "diagnostics": {},
-      "vote_prediction": "2",
-      "vote_correct": true
+      "vote_prediction": "21",
+      "vote_correct": false
     },
     {
       "item_id": "syn-00000",
       "method": "greedy",
       "seed": 0,
-      "prediction": "2",
+      "prediction": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
       "gold": "2",
-      "correct": true,
-      "forward_tokens": 73,
-      "text": " Step 1: 8 - 6 = 2\nStep 2: the answer is 2\n\\boxed{2}\u0003",
+      "correct": false,
+      "forward_tokens": 621,
+      "text": " 11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111�������������������������������������������������������������������������",
       "diagnostics": {},
-      "vote_prediction": "2",
-      "vote_correct": true
+      "vote_prediction": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
     },
     {
       "item_id": "syn-00000",
       "method": "beam",
       "seed": 0,
-      "prediction": "2",
+      "prediction": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
       "gold": "2",
-      "correct": true,
-      "forward_tokens": 672,
-      "text": " Step 1: 8 - 6 = 2\nStep 2: the answer is 2\n\\boxed{2}",
+      "correct": false,
+      "forward_tokens": 4968,
+      "text": "Step 11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������",
       "diagnostics": {},
-      "vote_prediction": "2",
-      "vote_correct": true
+      "vote_prediction": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
     },
     {
       "item_id": "syn-00000",
       "method": "n1",
       "seed": 0,
-      "prediction": "2",
+      "prediction": "25",
       "gold": "2",
-      "correct": true,
-      "forward_tokens": 73,
-      "text": " Step 1: 8 - 6 = 2\nStep 2: the answer is 2\n\\boxed{2}\u0003",
+      "correct": false,
+      "forward_tokens": 621,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
       "diagnostics": {},
-      "vote_prediction": "2",
-      "vote_correct": true
+      "vote_prediction": "25",
+      "vote_correct": false
     },
     {
       "item_id": "syn-00001",
       "method": "smc",
       "seed": 0,
-      "prediction": "7",
+      "prediction": "17",
       "gold": "7",
-      "correct": true,
-      "forward_tokens": 584,
-      "text": " Step 1: 4 + 3 = 7\nStep 2: the answer is 7\n\\boxed{7}\u0003",
+      "correct": false,
+      "forward_tokens": 1559,
+      "text": "�M�� = +�10 6 28� answer� 14 27 an�� +� 17\u0013",
       "diagnostics": {},
-      "vote_prediction": "6",
+      "vote_prediction": "17",
       "vote_correct": false
     },
     {
       "item_id": "syn-00001",
       "method": "sc",
       "seed": 0,
-      "prediction": "7",
+      "prediction": "21",
       "gold": "7",
-      "correct": true,
-      "forward_tokens": 584,
-      "text": " Step 1: 4 + 3 = 7\nStep 2: the answer is 7\n\\boxed{7}\u0003",
+      "correct": false,
+      "forward_tokens": 3223,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
       "diagnostics": {},
-      "vote_prediction": "7",
-      "vote_correct": true
+      "vote_prediction": "21",
+      "vote_correct": false
     },
     {
       "item_id": "syn-00001",
       "method": "greedy",
       "seed": 0,
-      "prediction": "6",
+      "prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
       "gold": "7",
       "correct": false,
-      "forward_tokens": 73,
-      "text": " Step 1: 4 + 3 = 6\nStep 2: the answer is 6\n\\boxed{6}\u0003",
+      "forward_tokens": 622,
+      "text": " 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111���������������������������������������������������������������������������",
       "diagnostics": {},
-      "vote_prediction": "6",
+      "vote_prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
       "vote_correct": false
     },
     {
       "item_id": "syn-00001",
       "method": "beam",
       "seed": 0,
-      "prediction": "6",
+      "prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
       "gold": "7",
       "correct": false,
-      "forward_tokens": 584,
-      "text": " Step 1: 4 + 3 = 6\nStep 2: the answer is 6\n\\boxed{6}",
+      "forward_tokens": 4976,
+      "text": "Step 1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111����������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������",
       "diagnostics": {},
-      "vote_prediction": "6",
+      "vote_prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
       "vote_correct": false
     },
     {
       "item_id": "syn-00001",
       "method": "n1",
       "seed": 0,
-      "prediction": "7",
+      "prediction": "25",
       "gold": "7",
-      "correct": true,
-      "forward_tokens": 73,
-      "text": " Step 1: 4 + 3 = 7\nStep 2: the answer is 7\n\\boxed{7}\u0003",
+      "correct": false,
+      "forward_tokens": 622,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
       "diagnostics": {},
-      "vote_prediction": "7",
+      "vote_prediction": "25",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00002",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "1",
+      "correct": false,
+      "forward_tokens": 1551,
+      "text": "�M�� = +�10 6 28� answer� 14 27 an�� +� 17\u0013",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00002",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "21",
+      "gold": "1",
+      "correct": false,
+      "forward_tokens": 3215,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "21",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00002",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "1",
+      "correct": false,
+      "forward_tokens": 621,
+      "text": " 1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111�����������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00002",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "1",
+      "correct": false,
+      "forward_tokens": 4968,
+      "text": "Step 1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111����������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00002",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "25",
+      "gold": "1",
+      "correct": false,
+      "forward_tokens": 621,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "25",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00003",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "14",
+      "correct": false,
+      "forward_tokens": 1559,
+      "text": "�M�� = +�10 6 28� answer� 14 27 an�� +� 17\u0013",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00003",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "21",
+      "gold": "14",
+      "correct": false,
+      "forward_tokens": 3223,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "21",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00003",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "14",
+      "correct": false,
+      "forward_tokens": 622,
+      "text": " 1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111�����������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00003",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "14",
+      "correct": false,
+      "forward_tokens": 4976,
+      "text": "Step 1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111����������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00003",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "25",
+      "gold": "14",
+      "correct": false,
+      "forward_tokens": 622,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "25",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00004",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "18",
+      "correct": false,
+      "forward_tokens": 1559,
+      "text": "�M�� = +�10 6 28� answer� 14 27 an�� +� 17\u0013",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00004",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "21",
+      "gold": "18",
+      "correct": false,
+      "forward_tokens": 3223,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "21",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00004",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "18",
+      "correct": false,
+      "forward_tokens": 622,
+      "text": " 1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111�����������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00004",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "18",
+      "correct": false,
+      "forward_tokens": 4976,
+      "text": "Step 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111�����������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00004",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "25",
+      "gold": "18",
+      "correct": false,
+      "forward_tokens": 622,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "25",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00005",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "13",
+      "correct": false,
+      "forward_tokens": 1551,
+      "text": "�M�� = +�10 6 28� answer� 14 27 an�� +� 17\u0013",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00005",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "21",
+      "gold": "13",
+      "correct": false,
+      "forward_tokens": 3215,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 7�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k13",
+      "diagnostics": {},
+      "vote_prediction": "21",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00005",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "13",
+      "correct": false,
+      "forward_tokens": 621,
+      "text": " 1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111��������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00005",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "13",
+      "correct": false,
+      "forward_tokens": 4968,
+      "text": "Step 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111�����������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00005",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "25",
+      "gold": "13",
+      "correct": false,
+      "forward_tokens": 621,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 7�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k13",
+      "diagnostics": {},
+      "vote_prediction": "25",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00006",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "6",
+      "correct": false,
+      "forward_tokens": 1551,
+      "text": "�M�� = +�10 6 28� answer� 14 27 an�� +� 17\u0013",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00006",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "21",
+      "gold": "6",
+      "correct": false,
+      "forward_tokens": 3215,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "21",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00006",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "6",
+      "correct": false,
+      "forward_tokens": 621,
+      "text": " 1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111��������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00006",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "6",
+      "correct": false,
+      "forward_tokens": 4968,
+      "text": "Step 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111��������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00006",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "25",
+      "gold": "6",
+      "correct": false,
+      "forward_tokens": 621,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "25",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00007",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "2",
+      "correct": false,
+      "forward_tokens": 1551,
+      "text": "�M�� = +�10 6 28� answer� 14 27 an�� +� 17\u0013",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00007",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "21",
+      "gold": "2",
+      "correct": false,
+      "forward_tokens": 3215,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O� 8�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k",
+      "diagnostics": {},
+      "vote_prediction": "21",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00007",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "2",
+      "correct": false,
+      "forward_tokens": 621,
+      "text": " 11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111�������������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00007",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "2",
+      "correct": false,
+      "forward_tokens": 4968,
+      "text": "Step 1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111����������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00007",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "25",
+      "gold": "2",
+      "correct": false,
+      "forward_tokens": 621,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O� 8�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k",
+      "diagnostics": {},
+      "vote_prediction": "25",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00008",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "27",
+      "gold": "17",
+      "correct": false,
+      "forward_tokens": 1559,
+      "text": "�M�� = +�10 6 28� answer� 14 27 an�� +�F\u0013",
+      "diagnostics": {},
+      "vote_prediction": "27",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00008",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "21",
+      "gold": "17",
+      "correct": false,
+      "forward_tokens": 3223,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 7�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k13",
+      "diagnostics": {},
+      "vote_prediction": "21",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00008",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "17",
+      "correct": false,
+      "forward_tokens": 622,
+      "text": " 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111���������������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00008",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "17",
+      "correct": false,
+      "forward_tokens": 4976,
+      "text": "Step 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111��������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00008",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "25",
+      "gold": "17",
+      "correct": false,
+      "forward_tokens": 622,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 7�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k13",
+      "diagnostics": {},
+      "vote_prediction": "25",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00009",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "20",
+      "correct": false,
+      "forward_tokens": 1559,
+      "text": "�M�� = +�10 6 28� answer� 14 27 an�� +� 17\u0013",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00009",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "21",
+      "gold": "20",
+      "correct": false,
+      "forward_tokens": 3223,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "21",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00009",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "20",
+      "correct": false,
+      "forward_tokens": 622,
+      "text": " 1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111�����������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00009",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "20",
+      "correct": false,
+      "forward_tokens": 4976,
+      "text": "Step 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111�����������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00009",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "25",
+      "gold": "20",
+      "correct": false,
+      "forward_tokens": 622,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "25",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00010",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "9",
+      "correct": false,
+      "forward_tokens": 1559,
+      "text": "�M�� = +�10 6 28� answer� 14 27 an�� +� 17\u0013",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00010",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "21",
+      "gold": "9",
+      "correct": false,
+      "forward_tokens": 3223,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "21",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00010",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "9",
+      "correct": false,
+      "forward_tokens": 622,
+      "text": " 11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111�������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00010",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "9",
+      "correct": false,
+      "forward_tokens": 4976,
+      "text": "Step 1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111����������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00010",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "25",
+      "gold": "9",
+      "correct": false,
+      "forward_tokens": 622,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "25",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00011",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "2",
+      "correct": false,
+      "forward_tokens": 1551,
+      "text": "�M�� = +�10 6 28� answer� 14 27 an�� +� 17\u0013",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00011",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "21",
+      "gold": "2",
+      "correct": false,
+      "forward_tokens": 3215,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "21",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00011",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "2",
+      "correct": false,
+      "forward_tokens": 621,
+      "text": " 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111���������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00011",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "2",
+      "correct": false,
+      "forward_tokens": 4968,
+      "text": "Step 11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00011",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "25",
+      "gold": "2",
+      "correct": false,
+      "forward_tokens": 621,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "25",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00012",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "3",
+      "correct": false,
+      "forward_tokens": 1551,
+      "text": "�M�� = +�10 6 28� answer� 14 27 an�� +� 17\u0013",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00012",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "21",
+      "gold": "3",
+      "correct": false,
+      "forward_tokens": 3215,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "21",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00012",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "3",
+      "correct": false,
+      "forward_tokens": 621,
+      "text": " 1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111�����������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00012",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "3",
+      "correct": false,
+      "forward_tokens": 4968,
+      "text": "Step 11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00012",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "25",
+      "gold": "3",
+      "correct": false,
+      "forward_tokens": 621,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "25",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00013",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "26",
+      "correct": false,
+      "forward_tokens": 1559,
+      "text": "�M�� = +�10 6 28� answer� 14 27 an�� +� 17\u0013",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00013",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "21",
+      "gold": "26",
+      "correct": false,
+      "forward_tokens": 3223,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "21",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00013",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "26",
+      "correct": false,
+      "forward_tokens": 622,
+      "text": " 11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111����������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00013",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "26",
+      "correct": false,
+      "forward_tokens": 4976,
+      "text": "Step 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111��������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00013",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "25",
+      "gold": "26",
+      "correct": false,
+      "forward_tokens": 622,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "25",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00014",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "8",
+      "correct": false,
+      "forward_tokens": 1551,
+      "text": "�M�� = +�10 6 28� answer� 14 27 an�� +� 17\u0013",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00014",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "21",
+      "gold": "8",
+      "correct": false,
+      "forward_tokens": 3215,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 7�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O� 8�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "21",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00014",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "8",
+      "correct": false,
+      "forward_tokens": 621,
+      "text": " 11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111�������������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00014",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "8",
+      "correct": false,
+      "forward_tokens": 4968,
+      "text": "Step 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111�����������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00014",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "25",
+      "gold": "8",
+      "correct": false,
+      "forward_tokens": 621,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 7�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O� 8�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "25",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00015",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "17",
+      "correct": true,
+      "forward_tokens": 1559,
+      "text": "�M�� = +�10 6 28� answer� 14 27 an�� +� 17\u0013",
+      "diagnostics": {},
+      "vote_prediction": "17",
       "vote_correct": true
+    },
+    {
+      "item_id": "syn-00015",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "21",
+      "gold": "17",
+      "correct": false,
+      "forward_tokens": 3223,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "21",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00015",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "17",
+      "correct": false,
+      "forward_tokens": 622,
+      "text": " 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00015",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "17",
+      "correct": false,
+      "forward_tokens": 4976,
+      "text": "Step 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111�����������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00015",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "25",
+      "gold": "17",
+      "correct": false,
+      "forward_tokens": 622,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "25",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00016",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "3",
+      "correct": false,
+      "forward_tokens": 1559,
+      "text": "�M�� = +�10 6 28� answer� 14 27 an�� +� 17\u0013",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00016",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "21",
+      "gold": "3",
+      "correct": false,
+      "forward_tokens": 3223,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "21",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00016",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "3",
+      "correct": false,
+      "forward_tokens": 622,
+      "text": " 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00016",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "3",
+      "correct": false,
+      "forward_tokens": 4976,
+      "text": "Step 11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111���������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00016",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "25",
+      "gold": "3",
+      "correct": false,
+      "forward_tokens": 622,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "25",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00017",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "19",
+      "correct": false,
+      "forward_tokens": 1559,
+      "text": "�M�� = +�10 6 28� answer� 14 27 an�� +� 17\u0013",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00017",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "21",
+      "gold": "19",
+      "correct": false,
+      "forward_tokens": 3223,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "21",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00017",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "19",
+      "correct": false,
+      "forward_tokens": 622,
+      "text": " 11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111�������������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00017",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "19",
+      "correct": false,
+      "forward_tokens": 4976,
+      "text": "Step 11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00017",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "25",
+      "gold": "19",
+      "correct": false,
+      "forward_tokens": 622,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "25",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00018",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "11",
+      "correct": false,
+      "forward_tokens": 1559,
+      "text": "�M�� = +�10 6 28� answer� 14 27 an�� +� 17\u0013",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00018",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "21",
+      "gold": "11",
+      "correct": false,
+      "forward_tokens": 3223,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "21",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00018",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "11",
+      "correct": false,
+      "forward_tokens": 622,
+      "text": " 1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111�����������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00018",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "11",
+      "correct": false,
+      "forward_tokens": 4976,
+      "text": "Step 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111�����������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00018",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "25",
+      "gold": "11",
+      "correct": false,
+      "forward_tokens": 622,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "25",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00019",
+      "method": "smc",
+      "seed": 0,
+      "prediction": "17",
+      "gold": "3",
+      "correct": false,
+      "forward_tokens": 1551,
+      "text": "�M�� = +�10 6 28� answer� 14 27 an�� +� 17\u0013",
+      "diagnostics": {},
+      "vote_prediction": "17",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00019",
+      "method": "sc",
+      "seed": 0,
+      "prediction": "21",
+      "gold": "3",
+      "correct": false,
+      "forward_tokens": 3215,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "21",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00019",
+      "method": "greedy",
+      "seed": 0,
+      "prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "3",
+      "correct": false,
+      "forward_tokens": 621,
+      "text": " 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111������������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00019",
+      "method": "beam",
+      "seed": 0,
+      "prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "gold": "3",
+      "correct": false,
+      "forward_tokens": 4968,
+      "text": "Step 1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111����������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������",
+      "diagnostics": {},
+      "vote_prediction": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "vote_correct": false
+    },
+    {
+      "item_id": "syn-00019",
+      "method": "n1",
+      "seed": 0,
+      "prediction": "25",
+      "gold": "3",
+      "correct": false,
+      "forward_tokens": 621,
+      "text": "X�� 22���hb|\bk2DM��a�Ĭl� 14�~� thevɊ\u0007w��tant\u0016� =Nassistant�;A�26 +� 14�\"�boxed\"��� 27Gsw 20 the10 1121�n�\u0016` 6assisy 4��8� 28tan21f? 2G18��{27�27 answer answer�� 23� 1��2� 15�as�> 14�~;assistant�j� 27� 26\u0007t\u0017Ð an\u0012p�\u001101��{ 6�istanؾj\f14:��\u001d +\u0000\u001a2S��ed�,24-sw���F�[��!��V��ި\u001715�}-��\f\u0006B� What� 20�0  12\u0004��\nat�assistant�12BU 2��$at� WhatO�O�\u0013�:(� is-��k�ep)11�s\f#�}oy(*��\u0019��{�edStep\u0017assistant�Jy answer 17<k1",
+      "diagnostics": {},
+      "vote_prediction": "25",
+      "vote_correct": false
     }
   ]
 }

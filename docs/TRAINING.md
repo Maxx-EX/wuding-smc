@@ -215,6 +215,53 @@ show: 4-bit loading and the training loop itself.
 
 ---
 
+## One command on the GPU box: `./train.sh`
+
+```bash
+./train.sh --list            # the presets and what each assumes
+./train.sh small             # 1.5B, the safest first real run
+./train.sh medium            # 7B in 4-bit on 24 GB
+./train.sh large             # 14B in 4-bit on 24 GB
+./train.sh cpu               # no GPU: the same loop on the 1M model
+./train.sh medium --resume   # continue from the newest stepN/
+```
+
+Fetch the weights once into a persistent directory (ModelScope first, then `HF_ENDPOINT` mirror),
+so a paid session never spends its first ten minutes downloading:
+
+```bash
+python3 scripts/fetch_model.py Qwen/Qwen2.5-7B-Instruct --out models/qwen7b
+./train.sh medium --model models/qwen7b
+```
+
+It runs five stages and stops at the first one that is not clean: machine report (python / torch /
+GPU / free VRAM / bf16), preflight on the corpus, training, a self-check of the written checkpoint
+(`train_report.json` + the presence of `prompt_format.json`), evaluation on `<data>_eval.jsonl`
+when that file exists, then export to safetensors / gguf / `.wsmc`. On `CUDA out of memory` it
+halves the batch and doubles accumulation, keeping the effective batch identical, and retries
+once. `logs/` gets one file per stage.
+
+The presets are plain YAML (`configs/presets/*.yaml`) and every flag on the command line
+overrides them, so `./train.sh medium --steps 1200 --lr 1e-4` is the same run with two changes.
+Values are deliberately conservative — a run that finishes beats a run that OOMs at hour three.
+
+| preset | model | batch × accum | VRAM | 600 steps |
+|---|---|---|---|---|
+| `small` | 1.5B | 4 × 8 | ~9 GB | ~1.2 h |
+| `medium` | 7B | 2 × 16 + checkpointing | ~22 GB | ~2.5 h |
+| `large` | 14B | 1 × 32 + checkpointing | ~23 GB | ~4 h |
+
+### Two knobs that decide whether 7B fits on 24 GB
+
+`--grad-checkpointing` recomputes activations in the backward pass: about 40 % less VRAM for
+about 25 % more time, and it is the difference between 7B at seq 512 running and OOMing. It is
+on in `medium` and `large` and off in `small` — at 1.5B the memory is not the binding constraint,
+so paying the 25 % makes no sense.
+
+`--optim paged_adamw_8bit` keeps optimizer state in 8-bit paged memory instead of fp32 on the
+card. For LoRA only the adapters are trainable, so the saving is small but free; `auto` enables
+it under qlora on CUDA and leaves plain AdamW everywhere else.
+
 ## On a V100 (or any pre-Ampere card)
 
 A V100 is sm70: 16 GB, fp16 tensor cores, **no bf16**, and bitsandbytes' NF4 kernels do not work.

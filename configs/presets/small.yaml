@@ -1,0 +1,13 @@
+# 1.5B on 16 GB (V100 / T4 / 4060Ti) or 24 GB (A10 / 4090). The safest first real run.
+model: Qwen/Qwen2.5-1.5B-Instruct
+mode: auto
+steps: 600
+batch-size: 4
+grad-accum: 8
+lr: 0.0002
+max-len: 512
+lora-r: 16
+lora-alpha: 32
+save-every: 100
+probe-rows: 8
+probe-every: 50

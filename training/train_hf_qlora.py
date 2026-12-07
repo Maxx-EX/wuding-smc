@@ -173,6 +173,44 @@ def build_model(args, tokenizer, torch, mode: str):
     return model
 
 
+def apply_preset(args):
+    """Fill unset options from configs/presets/<name>.yaml; anything passed on the CLI wins.
+
+    Presets exist because the same three numbers (steps / batch / grad_accum) are wrong for every
+    model size, and getting them wrong costs either a day or an OOM four hours in.
+    """
+    if not args.preset:
+        return args
+    import yaml
+
+    path = Path(args.preset)
+    if not path.exists():
+        path = ROOT / "configs" / "presets" / f"{args.preset}.yaml"
+    if not path.exists():
+        raise SystemExit(f"--preset {args.preset!r}: no such file ({path})")
+    data = yaml.safe_load(path.read_text()) or {}
+    given = {a[2:].replace("-", "_").split("=")[0] for a in sys.argv[1:] if a.startswith("--")}
+    applied = []
+    for key, value in data.items():
+        attr = key.replace("-", "_")
+        if attr in given:
+            continue
+        if not hasattr(args, attr):
+            raise SystemExit(f"--preset {path.name}: unknown option {key!r}")
+        current = getattr(args, attr)
+        if isinstance(value, str) and isinstance(current, (int, float)) and not isinstance(current, bool):
+            # PyYAML 1.1 reads `2e-4` as the string "2e-4"; fail here rather than inside the
+            # optimizer constructor four minutes in.
+            try:
+                value = float(value)
+            except ValueError:
+                raise SystemExit(f"--preset {path.name}: {key}={value!r} is not a number")
+        setattr(args, attr, value)
+        applied.append(f"{key}={value}")
+    print(f"preset {path.name}: " + ", ".join(applied))
+    return args
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="Qwen/Qwen2.5-1.5B-Instruct",
@@ -194,7 +232,8 @@ def main() -> int:
     ap.add_argument("--lora-alpha", type=int, default=32)
     ap.add_argument("--lora-dropout", type=float, default=0.05)
     ap.add_argument("--seed", type=int, default=11)
-    ap.add_argument("--attn", default="eager")
+    ap.add_argument("--attn", default="auto",
+                    help="auto = sdpa on CUDA, eager on CPU")
     ap.add_argument("--save-every", type=int, default=500)
     ap.add_argument("--limit-rows", type=int, default=None, help="cap the corpus (smoke runs)")
     ap.add_argument("--probe-rows", type=int, default=8,
@@ -208,9 +247,19 @@ def main() -> int:
                     help="reload the written checkpoint and compare its probe loss with the trained one")
     ap.add_argument("--resume-from", default=None,
                     help="a saved stepN/ adapter dir to continue from (4-hour GPU quotas end sessions)")
+    ap.add_argument("--preset", default=None,
+                    help="configs/presets/<name>.yaml (small|medium|large|...); explicit flags win")
+    ap.add_argument("--grad-checkpointing", action="store_true",
+                    help="recompute activations: ~40%% less VRAM, ~25%% slower (needed for 7B on 24G)")
+    ap.add_argument("--optim", choices=("auto", "adamw", "paged_adamw_8bit"), default="auto",
+                    help="auto = paged_adamw_8bit under qlora on CUDA, else adamw")
     ap.add_argument("--no-merge", action="store_true",
                     help="keep the adapter separate instead of merging it into the base")
     args = ap.parse_args()
+    args = apply_preset(args)
+
+    if args.attn == "auto":
+        args.attn = "sdpa" if _cuda_hint() else "eager"
 
     try:
         import torch
@@ -259,6 +308,13 @@ def main() -> int:
     device = torch.device(args.device)
     if args.from_scratch != "none" or mode != "qlora":
         model.to(device)
+
+    if args.grad_checkpointing:
+        # Reentrant checkpointing does not survive a frozen 4-bit base; the non-reentrant path does.
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+        if hasattr(model, "config"):
+            model.config.use_cache = False
+        print("gradient checkpointing: on (~40% less VRAM, ~25% slower)")
 
     if mode != "full":
         from peft import prepare_model_for_kbit_training
@@ -309,7 +365,20 @@ def main() -> int:
           f"{sum(len(e['input_ids']) for e in examples) / len(examples):.0f} tokens")
 
     trainable = [p for p in model.parameters() if p.requires_grad]
-    opt = torch.optim.AdamW(trainable, lr=args.lr)
+    optim_name = args.optim
+    if optim_name == "auto":
+        optim_name = "paged_adamw_8bit" if (mode == "qlora" and device.type == "cuda") else "adamw"
+    if optim_name == "paged_adamw_8bit":
+        try:
+            import bitsandbytes as bnb
+
+            opt = bnb.optim.PagedAdamW8bit(trainable, lr=args.lr)
+            print("optimizer: paged_adamw_8bit (optimizer state stays on the GPU, paged)")
+        except Exception as exc:
+            print(f"note: paged_adamw_8bit unavailable ({exc}) -> AdamW", file=sys.stderr)
+            opt = torch.optim.AdamW(trainable, lr=args.lr)
+    else:
+        opt = torch.optim.AdamW(trainable, lr=args.lr)
     # The scheduler advances once per *optimizer* step, so its horizon is steps // grad_accum.
     # Passing `steps` here silently stretches the cosine by the accumulation factor and the run
     # ends at peak learning rate — which is how a model finishes training in its worst state.

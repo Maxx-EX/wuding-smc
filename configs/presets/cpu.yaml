@@ -1,0 +1,15 @@
+# No GPU at all: the same loop on a tiny model, so the chain can be verified anywhere.
+model: checkpoints/tiny_tok
+from-scratch: qwen2
+tiny-hidden: 128
+tiny-layers: 4
+mode: lora
+steps: 1600
+batch-size: 24
+grad-accum: 1
+lr: 0.003
+max-len: 192
+save-every: 400
+probe-rows: 100
+probe-every: 200
+verify-save: true

@@ -1,0 +1,14 @@
+# 14B in 4-bit on 24 GB: batch 1, heavy accumulation, checkpointing on.
+model: Qwen/Qwen2.5-14B-Instruct
+mode: qlora
+steps: 500
+batch-size: 1
+grad-accum: 32
+lr: 0.0001
+max-len: 384
+lora-r: 16
+lora-alpha: 32
+grad-checkpointing: true
+save-every: 50
+probe-rows: 2
+probe-every: 50
