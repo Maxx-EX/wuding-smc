@@ -215,15 +215,15 @@ show: 4-bit loading and the training loop itself.
 
 ---
 
-## One command on the GPU box: `./train.sh`
+## One command on the GPU box: `python3 train.py`
 
 ```bash
-./train.sh --list            # the presets and what each assumes
-./train.sh small             # 1.5B, the safest first real run
-./train.sh medium            # 7B in 4-bit on 24 GB
-./train.sh large             # 14B in 4-bit on 24 GB
-./train.sh cpu               # no GPU: the same loop on the 1M model
-./train.sh medium --resume   # continue from the newest stepN/
+python3 train.py --list            # the presets and what each assumes
+python3 train.py small             # 1.5B, the safest first real run
+python3 train.py medium            # 7B in 4-bit on 24 GB
+python3 train.py large             # 14B in 4-bit on 24 GB
+python3 train.py cpu               # no GPU: the same loop on the 1M model
+python3 train.py medium --resume   # continue from the newest stepN/
 ```
 
 Fetch the weights once into a persistent directory (ModelScope first, then `HF_ENDPOINT` mirror),
@@ -231,7 +231,7 @@ so a paid session never spends its first ten minutes downloading:
 
 ```bash
 python3 scripts/fetch_model.py Qwen/Qwen2.5-7B-Instruct --out models/qwen7b
-./train.sh medium --model models/qwen7b
+python3 train.py medium --model models/qwen7b
 ```
 
 It runs five stages and stops at the first one that is not clean: machine report (python / torch /
@@ -242,7 +242,7 @@ halves the batch and doubles accumulation, keeping the effective batch identical
 once. `logs/` gets one file per stage.
 
 The presets are plain YAML (`configs/presets/*.yaml`) and every flag on the command line
-overrides them, so `./train.sh medium --steps 1200 --lr 1e-4` is the same run with two changes.
+overrides them, so `python3 train.py medium --steps 1200 --lr 1e-4` is the same run with two changes.
 Values are deliberately conservative — a run that finishes beats a run that OOMs at hour three.
 
 | preset | model | batch × accum | VRAM | 600 steps |

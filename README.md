@@ -27,12 +27,16 @@ Three layers ship together:
 
 ---
 
-## Training a real backbone? One command
+## Training
+
+`train.py` / `run.py` are the real entry points; `train.sh` / `run.sh` are one-line wrappers
+that call them, so the bash and Python paths can never drift (AI Studio's hub refuses to host `.sh`).
+ a real backbone? One command
 
 ```bash
-./train.sh --list      # small (1.5B) / medium (7B on 24 GB) / large (14B) / cpu
-./train.sh medium      # preflight -> train -> self-check -> evaluate -> export
-./train.sh medium --resume    # after a quota kills the session
+python3 train.py --list      # small (1.5B) / medium (7B on 24 GB) / large (14B) / cpu
+python3 train.py medium      # preflight -> train -> self-check -> evaluate -> export
+python3 train.py medium --resume    # after a quota kills the session
 
 python3 scripts/fetch_model.py Qwen/Qwen2.5-7B-Instruct --out models/qwen7b   # modelscope -> hf-mirror
 ```
@@ -47,13 +51,13 @@ One command, from a fresh clone, on any machine with Python >= 3.10:
 
 ```bash
 git clone https://github.com/Maxx-EX/wuding-smc && cd wuding-smc
-./run.sh                 # deps -> 157 tests -> demo -> grid -> gates -> package (~2 min)
-./run.sh --quick         # just deps + tests + demo (~30 s)
-./run.sh --full          # also rebuild the 1M CPU training run and score it (~10 min)
-./run.sh --venv          # do it inside ./.venv
+python3 run.py                 # deps -> 157 tests -> demo -> grid -> gates -> package (~2 min)
+python3 run.py --quick         # just deps + tests + demo (~30 s)
+python3 run.py --full          # also rebuild the 1M CPU training run and score it (~10 min)
+python3 run.py --venv          # do it inside ./.venv
 ```
 
-`run.sh` installs only what is missing, writes one log per step to `logs/`, prints a
+`run.py` installs only what is missing, writes one log per step to `logs/`, prints a
 timed summary, and exits non-zero on the first failure with the failing log tail already
 on screen. `--no-install` refuses to touch pip and fails loudly instead.
 

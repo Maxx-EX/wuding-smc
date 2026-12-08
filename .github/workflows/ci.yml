@@ -60,5 +60,5 @@ jobs:
           python -m pip install --upgrade pip
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements-dev.txt
-      - name: ./run.sh --quick --no-install
-        run: ./run.sh --quick --no-install
+      - name: python3 run.py --quick --no-install
+        run: python3 run.py --quick --no-install

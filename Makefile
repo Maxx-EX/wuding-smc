@@ -14,7 +14,7 @@ help:
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'
 
 oneclick:  ## everything from a fresh clone: deps -> tests -> demo -> grid -> gates -> package
-	./run.sh
+	$(PY) run.py
 
 install:  ## core dependencies (CPU)
 	$(PY) -m pip install -r requirements.txt
@@ -41,7 +41,7 @@ check-data:  ## validate a training file before spending GPU hours
 verify: test demo phase1 gates  ## the full local verification chain
 
 package:  ## zip + manifest + wheel, then verified in a clean-room extract
-	bash scripts/package.sh
+	python3 scripts/package.py
 
 train-tiny:  ## CPU smoke of the full training path: tokenizer -> fine-tune -> merge -> save
 	$(PY) scripts/make_tiny_hf_fixture.py --out checkpoints/tiny_tok
