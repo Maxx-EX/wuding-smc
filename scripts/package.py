@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = {"__pycache__", ".git", ".pytest_cache", "dist", "build", "logs", ".venv"}
-SKIP_SUFFIX = {".pyc", ".log", ".egg-info"}
+SKIP_SUFFIX = {".pyc", ".log", ".zip", ".wsmc", ".gguf"}
 SKIP_REL = {"checkpoints/tiny_hf_cpu"}
 MINI_SKIP = {"checkpoints", "data", "results", "docs", "tests", "SPEC.md", "logs"}
 
