@@ -51,6 +51,13 @@ class GenerationRouter:
             return RouterResult(index=index, tokens=seqs[index], candidates=candidates)
 
         if self.mode == "prob_weighted_sample":
+            # A degenerate weight vector (every particle impossible, or NaNs from a potential)
+            # makes multinomial raise; falling back to max_weight keeps the method total and
+            # says so in the candidate list rather than dying at the last step of a long run.
+            total = float(w.sum().item())
+            if not (total > 0) or not torch.isfinite(w).all():
+                index = int(torch.argmax(log_weights).item())
+                return RouterResult(index=index, tokens=seqs[index], candidates=candidates)
             idx = int(torch.multinomial(w, num_samples=1, generator=generator).item())
             return RouterResult(index=idx, tokens=seqs[idx], candidates=candidates)
 
@@ -77,16 +84,27 @@ class GenerationRouter:
 
     @staticmethod
     def _fuse(seqs: list[list[int]], w: torch.Tensor) -> list[int]:
+        """Token-level weighted vote over particles that still agree with the fused prefix.
+
+        `alive` maintains that agreement as an invariant, so each round costs O(|alive|) instead
+        of re-slicing and comparing the whole prefix of every particle — the old form was
+        O(N*T*T) for a sequence of length T, which at 512 tokens is 260k comparisons per run.
+        """
         max_len = max(len(s) for s in seqs)
+        weights = [float(x) for x in w.tolist()]
         fused: list[int] = []
         alive = list(range(len(seqs)))
         for pos in range(max_len):
             votes: dict[int, float] = {}
             for i in alive:
-                if pos < len(seqs[i]) and seqs[i][:pos] == fused:
-                    votes[seqs[i][pos]] = votes.get(seqs[i][pos], 0.0) + float(w[i].item())
+                if pos < len(seqs[i]):
+                    token = seqs[i][pos]
+                    votes[token] = votes.get(token, 0.0) + weights[i]
             if not votes:
                 break
+            # Ties break toward the smaller token id, which keeps fused output deterministic
+            # across runs and machines (dict order would make it depend on particle order).
             token = max(votes.items(), key=lambda kv: (kv[1], -kv[0]))[0]
             fused.append(token)
+            alive = [i for i in alive if pos < len(seqs[i]) and seqs[i][pos] == token]
         return fused

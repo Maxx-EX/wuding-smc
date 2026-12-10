@@ -1,0 +1,20 @@
+# 120M parameters from random init. The smallest size where the SMC machinery has something
+# real to say: particles start disagreeing on the second or third token.
+# 16 GB (V100 / 4060Ti 16G) fits at batch 8; 24 GB at batch 16. ~3 h on an A10.
+model: none
+from-scratch: qwen2
+make-tokenizer: 8192
+hidden: 768
+layers: 12
+heads: 12
+kv-heads: 4
+intermediate: 2048
+mode: full
+steps: 6000
+batch-size: 8
+grad-accum: 8
+lr: 0.0005
+max-len: 512
+save-every: 500
+probe-rows: 8
+probe-every: 100

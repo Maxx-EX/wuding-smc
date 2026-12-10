@@ -1,0 +1,20 @@
+# 350M parameters from random init, 24 GB only. Gradient checkpointing is off by default at this
+# size (state is ~5.6 GB, activations fit), on if you raise --max-len past 768.
+model: none
+from-scratch: qwen2
+make-tokenizer: 16384
+hidden: 1024
+layers: 24
+heads: 16
+kv-heads: 4
+intermediate: 2816
+mode: full
+optim: adamw8bit
+steps: 8000
+batch-size: 8
+grad-accum: 8
+lr: 0.0004
+max-len: 512
+save-every: 500
+probe-rows: 8
+probe-every: 100

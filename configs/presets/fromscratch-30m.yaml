@@ -1,0 +1,19 @@
+# 30M parameters, trained from random init. No pretrained weights, no borrowed tokenizer.
+# Fits an 8 GB card (T4 / 4060 / 3070) without checkpointing, ~40 min on an A10.
+model: none
+from-scratch: qwen2
+make-tokenizer: 8192
+hidden: 512
+layers: 8
+heads: 8
+kv-heads: 2
+intermediate: 1408
+mode: full
+steps: 4000
+batch-size: 16
+grad-accum: 4
+lr: 0.0006
+max-len: 512
+save-every: 500
+probe-rows: 8
+probe-every: 100

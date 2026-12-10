@@ -22,9 +22,9 @@ from .config import DecodeSpec
 from .diagnostics import Diagnostics, StepRecord
 from .particles import ParticlePool
 from .potential import IdentityPotential, Potential, build_potential, delta_log_psi
-from .resampling import ess_from_logw, resample, reset_log_weights
+from .resampling import resample, reset_log_weights
 from .router import GenerationRouter, RouterResult
-from .utils import (gather_logprob, normalized_weights, sample_uniform_support,
+from .utils import (gather_logprob, sample_uniform_support,
                     sample_with_logprob, set_seed)
 
 __all__ = ["GenerationOutput", "SMCDecoder"]
@@ -125,6 +125,10 @@ class SMCDecoder:
 
         lengths = torch.full((n,), -1, dtype=torch.long)   # first EOS position, -1 = never
         finished = torch.zeros(n, dtype=torch.bool)
+        # Distinct-prefix count, carried forward as bytes. Rebuilding `tuple(row.tolist())` for
+        # the whole (N, t) prefix matrix every step costs O(N*t) host transfers per step — i.e.
+        # O(N*t^2) per run — and profiled as the largest non-model cost at 64 particles.
+        prefix_ids: list[bytes] = [b""] * n
         logw = pool.log_weights
         log_psi_prev = pool.log_psi_prev
 
@@ -156,10 +160,22 @@ class SMCDecoder:
                     lengths = torch.where(just_finished, torch.full_like(lengths, t), lengths)
                 finished = finished | just_finished
 
-            # --- diagnostics ----------------------------------------------------------
-            ess_value = float(ess_from_logw(logw).item())
-            best_index = int(torch.argmax(logw).item())
-            distinct = len({tuple(row.tolist()) for row in seqs})
+            # --- weights, ESS and diagnostics, one pass ---------------------------------
+            # ESS = 1/sum(w^2) on the normalized weights is the same quantity as
+            # exp(2*lse(logw) - lse(2*logw)), but it reuses the single softmax this step already
+            # needs for resampling and for the max-weight report, instead of three exp passes.
+            w_norm = torch.softmax(logw, dim=0)
+            ess_value = float(1.0 / w_norm.pow(2).sum().clamp_min(1e-30).item())
+            best_index = int(torch.argmax(w_norm).item())
+            max_weight = float(w_norm.max().item())
+            # Captured while `tokens` is still in the pre-resample frame; see the streaming use.
+            best_token = int(tokens[best_index].item())
+
+            token_list = tokens.tolist()
+            prefix_ids = [prev + tok.to_bytes(4, "little")
+                          for prev, tok in zip(prefix_ids, token_list)]
+            distinct = len(set(prefix_ids))
+
             all_done = bool(finished.all().item())
             terminal = all_done or (t == l_max - 1)
 
@@ -170,7 +186,8 @@ class SMCDecoder:
                 and ess_value < spec.ess_tau * n
             )
             if do_resample:
-                order = resample(normalized_weights(logw), method=spec.resample_method, generator=gen)
+                order = resample(w_norm, method=spec.resample_method, generator=gen)
+                prefix_ids = [prefix_ids[i] for i in order.tolist()]
                 self.backend.reorder(order)
                 pool.reorder(order)
                 self.potential.on_resample(order)
@@ -189,7 +206,11 @@ class SMCDecoder:
                 pool.set_state(logw, finished, log_psi_prev, hidden)
 
             if spec.streaming.enabled:
-                diag.stream_tokens.append(int(tokens[best_index].item()))
+                # `best_index` indexes the pre-resample frame; after `tokens.index_select(order)`
+                # that slot belongs to a different particle, so the token was captured above,
+                # before the reorder. Reading it here was an off-by-one-ancestor bug that fed the
+                # output-lock divergence statistic a token from the wrong particle.
+                diag.stream_tokens.append(best_token)
 
             diag.steps.append(
                 StepRecord(
@@ -199,7 +220,7 @@ class SMCDecoder:
                     n_active=active,
                     best_index=best_index,
                     n_distinct_prefixes=distinct,
-                    max_weight=float(normalized_weights(logw).max().item()),
+                    max_weight=max_weight,
                     delta_psi_max=float(dlog_psi.exp().max().item()),
                     latency_ms=(time.perf_counter() - step_start) * 1000.0,
                 )

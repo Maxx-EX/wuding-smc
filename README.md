@@ -31,7 +31,26 @@ Three layers ship together:
 
 `train.py` / `run.py` are the real entry points; `train.sh` / `run.sh` are one-line wrappers
 that call them, so the bash and Python paths can never drift (AI Studio's hub refuses to host `.sh`).
- a real backbone? One command
+
+**Train your own model, borrowing nothing.** `--from-scratch qwen2` with `--make-tokenizer`
+learns the vocabulary from your corpus and initialises the weights at random — no checkpoint, no
+downloaded tokenizer, no teacher:
+
+```bash
+python3 train.py fromscratch-120m --data data/my_corpus.jsonl   # 120M params, 24 GB or 16 GB
+python3 train.py --list                                          # every preset, one line each
+```
+
+Size presets: `fromscratch-30m` (8 GB), `fromscratch-120m` (16 GB), `fromscratch-350m` (24 GB),
+`fromscratch-1b` (24 GB, 8-bit optimizer, multi-day). Any shape is expressible directly:
+
+```bash
+python3 training/train_hf_qlora.py --from-scratch qwen2 --make-tokenizer 16384 \
+  --hidden 1024 --layers 24 --heads 16 --kv-heads 4 \
+  --data data/cot_train.jsonl --out checkpoints/mine --steps 8000
+```
+
+**Fine-tune a real backbone instead? One command**
 
 ```bash
 python3 train.py --list      # small (1.5B) / medium (7B on 24 GB) / large (14B) / cpu
@@ -40,6 +59,25 @@ python3 train.py medium --resume    # after a quota kills the session
 
 python3 scripts/fetch_model.py Qwen/Qwen2.5-7B-Instruct --out models/qwen7b   # modelscope -> hf-mirror
 ```
+
+### Which card, which precision
+
+`wuding_smc/hardware.py` decides once, from the device, and prints the decision before step 1.
+Nothing else in the codebase guesses a dtype.
+
+| card | sm | matmul | scaler | attention | 4-bit | from-scratch ceiling |
+|---|---|---|---|---|---|---|
+| A100 / A10 / 4090 / 3090 | 8.0+ | bf16 | no | sdpa | yes | 1B (24 GB) |
+| T4 / RTX 2080 | 7.5 | fp16 | yes | eager | yes | 350M (16 GB) |
+| V100 | 7.0 | fp16 | yes | eager | no | 350M (16 GB) |
+| P100 / 1080 Ti | 6.x | fp32 | no | eager | no | 120M |
+| Apple MPS | – | fp32 | no | eager | no | 30M |
+| CPU | – | fp32 | no | eager | no | the 1M smoke fixture |
+
+fp16 without a scaler underflows to NaN a few hundred steps in; that is why the scaler column is
+not optional. bf16 does not need one because its exponent range matches fp32. Volta has the fp16
+tensor cores but no NF4 kernels, so `--mode auto` resolves to LoRA there instead of QLoRA — and
+says so on stderr rather than failing at load.
 
 Presets are plain YAML in `configs/presets/`; any flag you add overrides them. On
 `CUDA out of memory` the script halves the batch and doubles accumulation and retries once,
@@ -208,6 +246,36 @@ Three invariants the tests pin down, because each silently corrupts the distribu
 2. **Log-weights accumulate in FP32**, never FP16, and reset to exactly `-log N` after resampling.
 3. **Δψ is per particle** (§2.3). A global scalar ψ moves every weight together — indistinguishable from a
    temperature change.
+
+### Where the inner loop spends its time, and what was cut (v1.6.1)
+
+The per-step bookkeeping, not the forward pass, is what limits particle count on a small GPU: at N=64 a full
+sentence was dominated by host-side Python rather than by `model.forward`. Four changes, all behaviour-preserving:
+
+| | before | after |
+|---|---|---|
+| softmax for resampling + softmax for `max_weight` | 2 per step | 1, reused |
+| ESS | `exp(2·lse(log w) − lse(2·log w))` | `1 / Σ w²` on the same normalised weights |
+| distinct-prefix count | rebuild `(N, t)` matrix, hash every row | incrementally maintained `bytes` prefixes, permuted by `order` |
+| `weighted_fusion` | per particle per round `seqs[i][:pos] == fused` → O(N·T²) | `alive` invariant, O(N·T) |
+
+Measured on the CPU table backend (pure bookkeeping, no model in the loop), 128 steps, best of 3:
+
+```
+N=  8   0.229 → 0.200 ms/step   +12.7%
+N= 32   0.282 → 0.211 ms/step   +25.5%
+N= 64   0.369 → 0.230 ms/step   +37.5%
+```
+
+The gain grows with N because the cost that was removed scaled with N·T. `1/Σw²` was checked against the
+log-sum-exp form on 300 random weight vectors: max relative difference 2.6e-6, and it cannot overflow the way
+`exp(2·lse)` does. `tests/test_decoder_opt.py` pins the two things that are easy to get wrong — the streaming
+token recorded under a resample, and the fused-prefix vote against the old O(N·T²) reference.
+
+**One real bug fixed on the way.** The token appended to `stream_tokens` was read as `tokens[argmax(log w)]`
+*after* `index_select(order)` had already permuted `tokens`, so a resample step recorded a different particle's
+token into the §4.2 divergence statistics. It is now captured before reordering; the regression test fails with
+`assert 2 == 3` if that capture is moved back.
 
 ---
 

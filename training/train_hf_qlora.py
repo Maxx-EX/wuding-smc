@@ -57,6 +57,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from wuding_smc.hardware import resolve, memory_budget  # noqa: E402  (needs ROOT on the path)
+
 LOSS_HISTORY_LIMIT = 100_000
 
 
@@ -86,66 +88,159 @@ def build_example(tokenizer, fmt, row: dict, max_len: int) -> dict:
     }
 
 
-def resolve_mode(requested: str, torch) -> str:
+class _NoScaler:
+    """Stands in for a GradScaler when the dtype does not need one (bf16, fp32, MPS, CPU).
+
+    The training loop calls `scale` / `unscale_` / `step` / `update` unconditionally; keeping the
+    same five methods here removes every `if scaler` branch from the hot loop.
+    """
+
+    @staticmethod
+    def is_enabled() -> bool:
+        return False
+
+    @staticmethod
+    def scale(value):
+        return value
+
+    @staticmethod
+    def unscale_(optimizer) -> None:
+        return None
+
+    @staticmethod
+    def step(optimizer) -> None:
+        optimizer.step()
+
+    @staticmethod
+    def update() -> None:
+        return None
+
+
+def resolve_mode(requested: str, torch, plan=None) -> str:
+    """Pick qlora / lora / full. Quantization is a hardware capability, not a preference."""
     if requested != "auto":
         return requested
-    if not torch.cuda.is_available():
+    if plan is None:
+        plan = resolve(torch=torch)
+    if plan.device != "cuda":
+        print(f"note: {plan.device} has no 4-bit path -> LoRA on {plan.amp or 'float32'}",
+              file=sys.stderr)
         return "lora"
-    try:
-        import bitsandbytes  # noqa: F401
-    except Exception:
-        print("note: bitsandbytes unavailable -> AMP LoRA (no quantization)", file=sys.stderr)
-        return "lora"
-    major, minor = cuda_capability(torch)
-    if (major, minor) < (7, 5):
-        print(f"note: compute capability {major}.{minor} (V100 class) has no working NF4 kernels "
-              "in bitsandbytes -> AMP LoRA (no quantization)", file=sys.stderr)
+    if not plan.quant:
+        cc = plan.cc or (0, 0)
+        why = ("bitsandbytes is not installed" if cc >= (7, 5)
+               else f"sm{cc[0]}{cc[1]} has no working NF4 kernels")
+        print(f"note: {why} -> LoRA without quantization (fp32 master weights, "
+              f"{plan.amp} matmuls)", file=sys.stderr)
         return "lora"
     return "qlora"
 
 
-def cuda_capability(torch) -> tuple[int, int]:
-    if not torch.cuda.is_available():
-        return (0, 0)
-    major, minor = torch.cuda.get_device_capability()
-    return int(major), int(minor)
+def build_scratch_config(args, vocab_size: int):
+    """A randomly initialised Qwen2 of any size, from the flags alone.
 
-
-def autocast_dtype(torch):
-    """The half-precision dtype this GPU can actually compute in.
-
-    Volta (V100, sm70) and Turing (T4) have fp16 tensor cores but **no bf16**; Ampere and later
-    have both. `torch.autocast("cuda", dtype=...)` raises on the wrong choice, and bitsandbytes
-    silently degrades, so the dtype is decided once, here, from the device.
+    Nothing is downloaded: this is the "train your own model, no borrowed checkpoint" path.
+    Shape defaults follow the Qwen2 family (head_dim 64, GQA with 4 queries per KV head,
+    SwiGLU at 4x) so an architecture written here can be compared with a released one.
     """
-    if not torch.cuda.is_available():
-        return None
-    try:
-        if torch.cuda.is_bf16_supported():
-            return torch.bfloat16
-    except Exception:  # pragma: no cover - very old torch
-        pass
-    return torch.float16
+    from transformers import Qwen2Config
+
+    hidden = args.hidden or args.tiny_hidden
+    layers = args.layers or args.tiny_layers
+    # The legacy --tiny-* path must keep reproducing the fixture in the docs (4 heads / 2 KV at
+    # hidden 96-128), so its default stays literal; a sized run follows Qwen2's head_dim 64.
+    legacy = args.hidden is None
+    heads = args.heads or (4 if legacy else max(1, hidden // 64))
+    kv_heads = args.kv_heads or (2 if legacy else max(1, heads // 4))
+    if hidden % heads:
+        raise SystemExit(f"--hidden {hidden} is not divisible by --heads {heads}")
+    if heads % kv_heads:
+        raise SystemExit(f"--heads {heads} is not a multiple of --kv-heads {kv_heads}")
+    return Qwen2Config(
+        vocab_size=vocab_size,
+        hidden_size=hidden,
+        intermediate_size=args.intermediate or hidden * 4,
+        num_hidden_layers=layers,
+        num_attention_heads=heads,
+        num_key_value_heads=kv_heads,
+        max_position_embeddings=max(2048, args.max_len * 2),
+        rope_theta=10000.0,
+        tie_word_embeddings=True,
+    )
 
 
-def build_model(args, tokenizer, torch, mode: str):
+def make_tokenizer(data_path, vocab: int, out_dir):
+    """Train a BPE tokenizer on the corpus itself, so from-scratch means from scratch.
+
+    Without this, "no big model" still meant borrowing a tokenizer from one. The vocabulary here
+    is learned from `--data`, saved with the same chat template shape as Qwen2.5, and written with
+    a `config.json` so `AutoTokenizer` resolves the same class on reload as it did here.
+    """
+    from tokenizers import Tokenizer, decoders, models, pre_tokenizers, trainers
+    from transformers import PreTrainedTokenizerFast
+
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    rows = load_rows(Path(data_path))
+    texts = [f"user\n{r['question']}\nassistant\n{r['cot']}" for r in rows[:20000]]
+
+    raw = Tokenizer(models.BPE(unk_token="<|endoftext|>"))
+    raw.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
+    raw.decoder = decoders.ByteLevel()
+    raw.train_from_iterator(texts, trainer=trainers.BpeTrainer(
+        vocab_size=vocab,
+        special_tokens=["<|im_start|>", "<|im_end|>", "<|endoftext|>"],
+        initial_alphabet=pre_tokenizers.ByteLevel.alphabet(),
+        show_progress=False,
+    ))
+
+    fast = PreTrainedTokenizerFast(
+        tokenizer_object=raw,
+        bos_token="<|endoftext|>",
+        eos_token="<|endoftext|>",
+        unk_token="<|endoftext|>",
+        pad_token="<|endoftext|>",
+        chat_template=(
+            "{% for m in messages %}"
+            "<|im_start|>{{ m['role'] }}\n{{ m['content'] }}<|im_end|>\n"
+            "{% endfor %}"
+            "{% if add_generation_prompt %}<|im_start|>assistant\n{% endif %}"
+        ),
+    )
+    fast.save_pretrained(out)
+    # config.json makes AutoTokenizer resolve the same class on reload; without it the wrapper
+    # class differs and the ids differ, which the training-save check catches but too late.
+    (out / "config.json").write_text('{"model_type": "qwen2"}\n')
+    (out / "chat_template.jinja").write_text(str(fast.chat_template))
+
+    # Reload through AutoTokenizer and train with *that* object. The class training uses must be
+    # the class evaluation will use: a file saved with `model_type: qwen2` reloads as
+    # Qwen2Tokenizer, whose byte-level BPE does not match PreTrainedTokenizerFast on the same
+    # tokenizer.json (14 ids vs 8 for one sentence). Returning `fast` is exactly the drift that
+    # once made a checkpoint score 9.33 loss on its own training data.
+    from transformers import AutoTokenizer as _AutoTokenizer
+
+    reloaded = _AutoTokenizer.from_pretrained(str(out))
+    print(f"tokenizer: BPE with {len(reloaded)} tokens trained on {len(texts)} rows -> {out} "
+          f"(class {type(reloaded).__name__})")
+    return reloaded
+
+
+def build_model(args, tokenizer, torch, mode: str, plan=None):
     from transformers import AutoModelForCausalLM
 
     if args.from_scratch == "qwen2":
-        from transformers import Qwen2Config, Qwen2ForCausalLM
+        from transformers import Qwen2ForCausalLM
 
-        cfg = Qwen2Config(
-            vocab_size=len(tokenizer),
-            hidden_size=args.tiny_hidden,
-            intermediate_size=args.tiny_hidden * 4,
-            num_hidden_layers=args.tiny_layers,
-            num_attention_heads=4,
-            num_key_value_heads=2,
-            max_position_embeddings=max(512, args.max_len * 2),
-            tie_word_embeddings=True,
-        )
+        cfg = build_scratch_config(args, len(tokenizer))
         model = Qwen2ForCausalLM(cfg)
-        print(f"from-scratch Qwen2: {sum(p.numel() for p in model.parameters()):,} parameters")
+        params = sum(p.numel() for p in model.parameters())
+        print(f"from-scratch Qwen2: {params:,} parameters "
+              f"(hidden {cfg.hidden_size} x {cfg.num_hidden_layers} layers, "
+              f"{cfg.num_attention_heads} heads / {cfg.num_key_value_heads} kv)")
+        if plan is not None:
+            per_param = 10.0 if args.optim == "adamw8bit" else 16.0
+            print("  " + memory_budget(plan, params, bytes_per_param=per_param))
         return model
 
     kwargs: dict = {"attn_implementation": args.attn, "trust_remote_code": True}
@@ -155,7 +250,7 @@ def build_model(args, tokenizer, torch, mode: str):
         kwargs["quantization_config"] = BitsAndBytesConfig(
             load_in_4bit=True,
             bnb_4bit_quant_type="nf4",
-            bnb_4bit_compute_dtype=autocast_dtype(torch) or torch.float16,
+            bnb_4bit_compute_dtype=plan.torch_dtype() if (plan and plan.amp) else torch.float16,
             bnb_4bit_use_double_quant=True,
         )
         kwargs["device_map"] = "auto"
@@ -216,13 +311,28 @@ def main() -> int:
     ap.add_argument("--model", default="Qwen/Qwen2.5-1.5B-Instruct",
                     help="HF id, or a local dir. With --from-scratch only its tokenizer is used")
     ap.add_argument("--from-scratch", choices=("none", "qwen2"), default="none",
-                    help="qwen2 = random-init tiny Qwen2 (CPU smoke path; needs a tokenizer at --model)")
-    ap.add_argument("--tiny-hidden", type=int, default=96)
-    ap.add_argument("--tiny-layers", type=int, default=2)
+                    help="qwen2 = random-init Qwen2 of any size, no pretrained weights at all")
+    ap.add_argument("--tiny-hidden", type=int, default=96,
+                    help="legacy alias for --hidden (the CPU smoke fixture)")
+    ap.add_argument("--tiny-layers", type=int, default=2, help="legacy alias for --layers")
+    ap.add_argument("--hidden", type=int, default=None, help="from-scratch hidden size")
+    ap.add_argument("--layers", type=int, default=None, help="from-scratch transformer blocks")
+    ap.add_argument("--heads", type=int, default=None,
+                    help="from-scratch query heads (default hidden/64)")
+    ap.add_argument("--kv-heads", type=int, default=None,
+                    help="from-scratch KV heads (default heads/4, i.e. GQA)")
+    ap.add_argument("--intermediate", type=int, default=None,
+                    help="from-scratch SwiGLU width (default 4x hidden)")
+    ap.add_argument("--make-tokenizer", type=int, default=None, metavar="VOCAB",
+                    help="from-scratch: learn a BPE tokenizer on --data with this vocab size, "
+                         "instead of borrowing one from --model")
+    ap.add_argument("--prefer-fp16", action="store_true",
+                    help="use fp16 over bf16 on Ampere+ (for drivers whose bf16 kernels misbehave)")
     ap.add_argument("--data", default=str(ROOT / "data" / "cot_train.jsonl"))
     ap.add_argument("--out", default=str(ROOT / "checkpoints" / "hf_cot"))
     ap.add_argument("--mode", choices=("auto", "qlora", "lora", "full"), default="auto")
-    ap.add_argument("--device", default="cuda" if _cuda_hint() else "cpu")
+    ap.add_argument("--device", default="auto",
+                    help="auto = first usable of cuda / mps / xpu / cpu")
     ap.add_argument("--steps", type=int, default=3000)
     ap.add_argument("--batch-size", type=int, default=4)
     ap.add_argument("--grad-accum", type=int, default=8)
@@ -233,7 +343,7 @@ def main() -> int:
     ap.add_argument("--lora-dropout", type=float, default=0.05)
     ap.add_argument("--seed", type=int, default=11)
     ap.add_argument("--attn", default="auto",
-                    help="auto = sdpa on CUDA, eager on CPU")
+                    help="auto = whatever wuding_smc.hardware resolves for this device")
     ap.add_argument("--save-every", type=int, default=500)
     ap.add_argument("--limit-rows", type=int, default=None, help="cap the corpus (smoke runs)")
     ap.add_argument("--probe-rows", type=int, default=8,
@@ -251,15 +361,14 @@ def main() -> int:
                     help="configs/presets/<name>.yaml (small|medium|large|...); explicit flags win")
     ap.add_argument("--grad-checkpointing", action="store_true",
                     help="recompute activations: ~40%% less VRAM, ~25%% slower (needed for 7B on 24G)")
-    ap.add_argument("--optim", choices=("auto", "adamw", "paged_adamw_8bit"), default="auto",
-                    help="auto = paged_adamw_8bit under qlora on CUDA, else adamw")
+    ap.add_argument("--optim", choices=("auto", "adamw", "adamw8bit", "paged_adamw_8bit"),
+                    default="auto",
+                    help="auto = paged_adamw_8bit under qlora, adamw8bit for a from-scratch CUDA "
+                         "run (halves optimizer state), else adamw")
     ap.add_argument("--no-merge", action="store_true",
                     help="keep the adapter separate instead of merging it into the base")
     args = ap.parse_args()
     args = apply_preset(args)
-
-    if args.attn == "auto":
-        args.attn = "sdpa" if _cuda_hint() else "eager"
 
     try:
         import torch
@@ -270,7 +379,24 @@ def main() -> int:
               "install with: pip install -r requirements-hf.txt", file=sys.stderr)
         return 2
 
-    mode = resolve_mode(args.mode, torch)
+    plan = resolve(torch=torch) if args.device in (None, "auto") else resolve(args.device, torch=torch)
+    if args.prefer_fp16:
+        from wuding_smc.hardware import AMP_FP16, with_amp
+
+        if plan.cc and plan.cc >= (8, 0):
+            plan = with_amp(plan, AMP_FP16)
+    args.device = plan.device
+    if args.attn == "auto":
+        args.attn = plan.attn
+    print("hardware: " + plan.describe())
+
+    mode = resolve_mode(args.mode, torch, plan)
+    if args.from_scratch != "none":
+        # Low-rank adapters assume a pretrained weight matrix to perturb; a random init has none,
+        # so from-scratch is always full-parameter. Saying it out loud beats a silent override.
+        if mode != "full":
+            print(f"note: --from-scratch ignores --mode {mode} -> full parameter training")
+            mode = "full"
     torch.manual_seed(args.seed)
     random.seed(args.seed)
 
@@ -281,7 +407,20 @@ def main() -> int:
               f"{data_path}", file=sys.stderr)
         return 2
 
-    tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
+    if args.make_tokenizer:
+        # Purely from scratch: the vocabulary is learned from the corpus, so nothing at all is
+        # borrowed from a released model — not the weights, not the tokenizer.
+        Path(args.out).mkdir(parents=True, exist_ok=True)
+        tokenizer = make_tokenizer(data_path, args.make_tokenizer, Path(args.out) / "_tokenizer")
+        args.model = str(Path(args.out) / "_tokenizer")
+    else:
+        if args.from_scratch != "none" and not Path(args.model).exists() and "/" not in args.model:
+            print(f"--model {args.model!r} does not exist; with --from-scratch you still need a "
+                  "tokenizer.\n  either pass a tokenizer dir, or use "
+                  f"--make-tokenizer 8192 to learn one from --data",
+                  file=sys.stderr)
+            return 2
+        tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = "right"
@@ -296,7 +435,7 @@ def main() -> int:
     print("prompt format:", fmt.describe())
 
     try:
-        model = build_model(args, tokenizer, torch, mode)
+        model = build_model(args, tokenizer, torch, mode, plan)
     except Exception as exc:
         if mode != "qlora":
             raise
@@ -304,7 +443,7 @@ def main() -> int:
               "  -> retrying as AMP LoRA (fp32 weights, half-precision matmuls, no 4-bit)",
               file=sys.stderr)
         mode = "lora"
-        model = build_model(args, tokenizer, torch, mode)
+        model = build_model(args, tokenizer, torch, mode, plan)
     device = torch.device(args.device)
     if args.from_scratch != "none" or mode != "qlora":
         model.to(device)
@@ -367,15 +506,24 @@ def main() -> int:
     trainable = [p for p in model.parameters() if p.requires_grad]
     optim_name = args.optim
     if optim_name == "auto":
-        optim_name = "paged_adamw_8bit" if (mode == "qlora" and device.type == "cuda") else "adamw"
-    if optim_name == "paged_adamw_8bit":
+        if mode == "qlora" and device.type == "cuda":
+            optim_name = "paged_adamw_8bit"
+        elif mode == "full" and device.type == "cuda" and plan.quant:
+            # From-scratch keeps 2 fp32 Adam moments per parameter; at 1B that is 8 GB of pure
+            # optimizer state, which is the difference between fitting on 24 GB and not.
+            optim_name = "adamw8bit"
+        else:
+            optim_name = "adamw"
+    if optim_name in ("paged_adamw_8bit", "adamw8bit"):
         try:
             import bitsandbytes as bnb
 
-            opt = bnb.optim.PagedAdamW8bit(trainable, lr=args.lr)
-            print("optimizer: paged_adamw_8bit (optimizer state stays on the GPU, paged)")
+            cls = bnb.optim.PagedAdamW8bit if optim_name == "paged_adamw_8bit" else bnb.optim.AdamW8bit
+            opt = cls(trainable, lr=args.lr)
+            print(f"optimizer: {optim_name} (8-bit moments, ~half the optimizer memory)")
         except Exception as exc:
-            print(f"note: paged_adamw_8bit unavailable ({exc}) -> AdamW", file=sys.stderr)
+            print(f"note: {optim_name} unavailable ({type(exc).__name__}: {exc}) -> AdamW",
+                  file=sys.stderr)
             opt = torch.optim.AdamW(trainable, lr=args.lr)
     else:
         opt = torch.optim.AdamW(trainable, lr=args.lr)
@@ -388,13 +536,20 @@ def main() -> int:
 
     # Mixed precision only for the unquantized paths: a 4-bit base already runs its matmuls in
     # the compute dtype, and wrapping it again in autocast is a known source of dtype clashes.
-    amp = autocast_dtype(torch) if (mode in ("lora", "full") and device.type == "cuda") else None
-    try:
-        scaler = torch.amp.GradScaler("cuda", enabled=amp is not None)
-    except (AttributeError, TypeError):  # pragma: no cover - torch < 2.3
-        scaler = torch.cuda.amp.GradScaler(enabled=amp is not None)
+    amp = plan.torch_dtype() if (mode in ("lora", "full") and plan.amp) else None
+    if plan.scaler:
+        try:
+            scaler = torch.amp.GradScaler(plan.device, enabled=True)
+        except (AttributeError, TypeError):  # pragma: no cover - torch < 2.3
+            scaler = torch.cuda.amp.GradScaler(enabled=True)
+    else:
+        scaler = _NoScaler()
     if amp is not None:
-        print(f"mixed precision: autocast {str(amp).split('.')[-1]} + gradient scaling")
+        print(f"mixed precision: autocast {str(amp).split('.')[-1]} "
+              f"({'+ gradient scaling' if plan.scaler else 'no scaler needed'})")
+    if plan.tf32 and device.type == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = True
+        torch.backends.cudnn.allow_tf32 = True
     print(f"schedule: {opt_steps} optimizer steps (grad_accum {args.grad_accum}), "
           f"peak lr {args.lr:g}")
 
@@ -410,7 +565,7 @@ def main() -> int:
         lab = torch.tensor([ex["labels"] + [-100] * (width - len(ex["labels"])) for ex in probe])
         was_training = model.training
         model.eval()
-        with torch.no_grad(), torch.autocast("cuda", dtype=amp, enabled=amp is not None):
+        with torch.no_grad(), torch.autocast(plan.device, dtype=amp, enabled=amp is not None):
             value = float(model(input_ids=ids.to(device), labels=lab.to(device)).loss.item())
         model.train(was_training)
         return value
@@ -438,7 +593,7 @@ def main() -> int:
             "labels": torch.tensor(labels, device=device),
             "attention_mask": torch.tensor(mask, device=device),
         }
-        with torch.autocast("cuda", dtype=amp, enabled=amp is not None):
+        with torch.autocast(plan.device, dtype=amp, enabled=amp is not None):
             loss = model(**tensors).loss / args.grad_accum
         if scaler.is_enabled():
             scaler.scale(loss).backward()

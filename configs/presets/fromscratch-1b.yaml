@@ -1,0 +1,22 @@
+# 1B parameters from random init. This is the largest size that trains on a single 24 GB card
+# without offloading: 8-bit optimizer moments (~2 GB), fp32 master weights (~4 GB), bf16
+# activations with checkpointing on. Expect 3-5 days to a usable loss on one A10 — this preset
+# exists so the shape is right, not because a single session will finish it.
+model: none
+from-scratch: qwen2
+make-tokenizer: 32768
+hidden: 2048
+layers: 24
+heads: 16
+kv-heads: 4
+intermediate: 5632
+mode: full
+optim: adamw8bit
+steps: 20000
+batch-size: 2
+grad-accum: 32
+lr: 0.0002
+max-len: 512
+save-every: 250
+probe-rows: 4
+probe-every: 100

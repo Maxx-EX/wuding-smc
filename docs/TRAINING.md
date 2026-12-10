@@ -313,3 +313,38 @@ schedule — for a 600-step budget the difference is one extra peak-lr segment.
 Hardware. The build host is 2 vCPU / 3 GB with no GPU. A 1B model at 4-bit does not fit in RAM alongside the
 framework, let alone train. The reference backbone exists precisely so that "the pipeline works" can be demonstrated
 honestly instead of asserted.
+
+## Train from scratch, borrowing nothing
+
+`--from-scratch qwen2` builds a Qwen2-shaped model at random init; `--make-tokenizer N` learns the
+BPE vocabulary from `--data`. Together they mean no checkpoint, no downloaded tokenizer and no
+teacher model are involved — the corpus and the flag are the whole input.
+
+```bash
+python3 training/train_hf_qlora.py --from-scratch qwen2 --make-tokenizer 16384 \
+  --hidden 1024 --layers 24 --heads 16 --kv-heads 4 \
+  --data data/cot_train.jsonl --out checkpoints/mine-350m --steps 8000
+```
+
+Presets encode the sizes that fit each card: `fromscratch-30m` (8 GB), `fromscratch-120m` (16 GB),
+`fromscratch-350m` (24 GB), `fromscratch-1b` (24 GB with `--optim adamw8bit`).
+
+Three things that will bite you here:
+
+1. **The tokenizer class must match on both sides.** `make_tokenizer` saves with
+   `{"model_type": "qwen2"}`, so `AutoTokenizer` reloads it as `Qwen2Tokenizer`, whose byte-level
+   BPE does not produce the same ids as the in-memory `PreTrainedTokenizerFast` that trained it.
+   The function therefore reloads through `AutoTokenizer` and returns *that* object, and the
+   post-save check catches any future drift.
+2. **From-scratch forces full-parameter training.** Low-rank adapters exist to perturb a pretrained
+   matrix; on random init there is nothing to perturb. `--mode` is overridden with a printed note.
+3. **1B is a multi-day run on one 24 GB card.** 8-bit Adam moments are what make it fit; expect
+   3-5 days to a usable loss on an A10, which is why the preset exists to get the shape right
+   rather than to finish in a session.
+
+## Which card, which precision
+
+The decision lives in `wuding_smc/hardware.py` and is printed before the first step
+(`hardware: device cuda (NVIDIA A10)  sm86  24.0 GB  matmul bfloat16  no scaler  attention sdpa  4-bit ok  tf32 on`).
+The tests in `tests/test_hardware.py` pin every row of that table with a fake torch, so CI covers
+cards the build host does not have.

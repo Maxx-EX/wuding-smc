@@ -46,7 +46,9 @@ def test_train_lists_every_preset():
     presets = sorted(p.stem for p in (ROOT / "configs" / "presets").glob("*.yaml"))
     for name in presets:
         assert name in out.stdout
-    assert presets == ["cpu", "large", "medium", "small"]
+    # The four pipeline presets plus the from-scratch sizes; adding a preset must not need a test edit.
+    assert {"cpu", "large", "medium", "small"} <= set(presets)
+    assert any(p.startswith("fromscratch-") for p in presets)
 
 
 def test_run_help_exits_zero():
